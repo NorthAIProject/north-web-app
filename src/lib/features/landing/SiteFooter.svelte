@@ -23,6 +23,7 @@
 	<div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 lg:pl-28 lg:pr-8">
 		<p class="text-sm text-muted-foreground">{t('land.footer.tagline')}</p>
 		<div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+			<a href="/connect" class={link}>{t('land.footer.connect')}</a>
 			<a href="/privacy" class={link}>{t('land.footer.privacy')}</a>
 			<a href="/terms" class={link}>{t('land.footer.terms')}</a>
 			<a href="https://github.com/NorthAIProject/north-client" class={['gap-2', link]}>

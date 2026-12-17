@@ -34,14 +34,18 @@ export const actions: Actions = {
 	create: async (event) => {
 		const form = await event.request.formData();
 		const values = { name: text(form, 'name'), kind: formText(form, 'client_kind') };
+		// The Muse card creates an `other` key too, but its issued card must
+		// not repeat the setup prompt, which carries the key inline: Muse is
+		// told to ask for the key through its secure credential prompt.
+		const muse = formText(form, 'flow') === 'muse';
 		try {
 			const { data } = await serverApi(event).POST('/settings/connections', {
 				body: { name: values.name, kind: values.kind as 'claude_code' }
 			});
-			return { form: 'create' as const, issued: data!, kind: values.kind };
+			return { form: 'create' as const, issued: data!, kind: values.kind, muse };
 		} catch (err) {
 			if (isApiError(err) && err.status === 422) {
-				return fail(422, { form: 'create' as const, errors: err.fields, values });
+				return fail(422, { form: 'create' as const, errors: err.fields, values, muse });
 			}
 			throw err;
 		}
@@ -79,7 +83,10 @@ export const actions: Actions = {
 			});
 		} catch (err) {
 			if (isApiError(err) && err.status === 422) {
-				return fail(422, { form: 'calendar' as const, message: err.fields.endpoint || err.message });
+				return fail(422, {
+					form: 'calendar' as const,
+					message: err.fields.endpoint || err.message
+				});
 			}
 			throw err;
 		}
