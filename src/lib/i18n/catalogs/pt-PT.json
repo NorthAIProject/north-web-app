@@ -3983,7 +3983,7 @@
 	"tg.stats.unavailable": "Ainda não consigo ler os teus números neste servidor. Estão todos na aplicação web.",
 	"tg.takenlink": "Este chat já está ligado a outra conta Khepri.",
 	"tg.toomany": "Demasiadas tentativas. Espera um minuto e tenta o teu código outra vez.",
-	"tg.unlinked": "Desligado. Nada do que disseste é apagado — a conversa inteira continua na app web. Para voltares a ligar, pede um código novo em Definições → Ligações de agentes.",
+	"tg.unlinked": "Desligado. Nada do que disseste é apagado — a conversa inteira continua na app web. Para voltares a ligar, pede um código novo em Definições → Liga o teu assistente de IA.",
 	"tg.voice.download": "Não consegui descarregar essa mensagem de voz. Envias outra vez?",
 	"tg.voice.failed": "Não consegui perceber essa mensagem de voz. Tenta outra vez, ou escreve.",
 	"tg.voice.silent": "Não ouvi nada aí. Tentas outra vez?",

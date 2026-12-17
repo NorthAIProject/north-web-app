@@ -3983,7 +3983,7 @@
 	"tg.stats.unavailable": "I cannot read your numbers on this server yet. They are all in the web app.",
 	"tg.takenlink": "This chat is already linked to another Khepri account.",
 	"tg.toomany": "Too many attempts. Wait a minute and try your code again.",
-	"tg.unlinked": "Disconnected. Nothing you have said is deleted — the whole conversation is still in the web app. To connect again, get a new code from Settings → Agent connections.",
+	"tg.unlinked": "Disconnected. Nothing you have said is deleted — the whole conversation is still in the web app. To connect again, get a new code from Settings → Connect your AI assistant.",
 	"tg.voice.download": "I could not download that voice note. Try sending it again?",
 	"tg.voice.failed": "I could not make out that voice note. Try again, or type it.",
 	"tg.voice.silent": "I did not hear anything in that. Try again?",
