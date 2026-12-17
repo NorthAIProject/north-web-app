@@ -736,7 +736,7 @@
 	"conn.url.manual": "Sem navegador nessa máquina?",
 	"conn.url.title": "Cole isto no seu agente",
 	"connect.generic.block": "Dados da conexão",
-	"connect.generic.body": "Aponte-o para a URL do conector por HTTP transmissível e envie sua chave no cabeçalho Authorization.",
+	"connect.generic.body": "Aponte-o para a URL do conector por streamable HTTP e envie sua chave no cabeçalho Authorization.",
 	"connect.generic.title": "Qualquer cliente MCP",
 	"connect.lede": "O Khepri funciona com assistentes de IA compatíveis com MCP, então você pode perguntar sobre seus próprios objetivos, registros e notas pelo assistente que já usa. É opcional; você controla o acesso e pode revogá-lo a qualquer momento.",
 	"connect.muse.message": "Mensagem",
