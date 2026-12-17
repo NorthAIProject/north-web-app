@@ -557,12 +557,24 @@ export const destinations: Destination[] = [
 	},
 	{
 		key: 'nav.agent-connections',
-		label: 'Agent connections',
+		label: 'Connect your AI assistant',
 		href: '/app/settings/connections',
 		icon: PlugIcon,
 		group: 'System',
-		description: 'Tokens for agents that connect over MCP.',
-		keywords: ['mcp', 'api', 'token', 'integration', 'claude', 'agents']
+		description: 'Ask your AI assistant about your goals, check-ins and training.',
+		keywords: [
+			'mcp',
+			'api',
+			'token',
+			'integration',
+			'claude',
+			'chatgpt',
+			'muse',
+			'assistant',
+			'ai',
+			'agents',
+			'connections'
+		]
 	},
 	{
 		key: 'nav.activity-log',

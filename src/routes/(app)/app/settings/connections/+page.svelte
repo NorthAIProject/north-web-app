@@ -1,4 +1,4 @@
-<!-- Agent connections and the model provider (Go: web/settings/connections.templ ConnectionsPage). -->
+<!-- Connect your AI assistant: agent connections and the model provider (Go: web/settings/connections.templ ConnectionsPage). -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
@@ -65,7 +65,9 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('settings.mono')} />
+		<!-- "Connections" stays as the eyebrow: the page also holds Telegram,
+		     the calendar and the model provider. -->
+		<MonoLabel text={i18n.t('settings.kpi.connections')} />
 		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('nav.agent-connections')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{i18n.t('conn.intro')}</p>
 		<a
@@ -145,6 +147,23 @@
 			<Card.Description>{i18n.t('conn.url.desc')}</Card.Description>
 		</Card.Header>
 		<Card.Content>
+			<!-- What a connected assistant can answer. Each example is served by a
+			     real tool in north-client internal/mcpserver/testdata/tools.golden.json;
+			     check that file before adding one. -->
+			<div class="mb-5 border-b border-hairline pb-4">
+				<h3 class="text-sm font-medium">{i18n.t('conn.examples.title')}</h3>
+				<p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+					{i18n.t('conn.examples.intro')}
+				</p>
+				<ul class="mt-2 space-y-1 text-sm leading-relaxed">
+					<!-- list_check_ins -->
+					<li>{i18n.t('conn.examples.mood')}</li>
+					<!-- search_goals (progress and target date) -->
+					<li>{i18n.t('conn.examples.goals')}</li>
+					<!-- get_fitness_summary (recent sessions) -->
+					<li>{i18n.t('conn.examples.training')}</li>
+				</ul>
+			</div>
 			<div class="flex items-center gap-2">
 				<code
 					id="connector-url"
@@ -163,6 +182,12 @@
 					<li>{i18n.t('conn.oauth.step.signin')}</li>
 				</ol>
 			</div>
+			<a
+				href="/connect"
+				class="mt-4 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+			>
+				{i18n.t('conn.guide')} <span aria-hidden="true">→</span>
+			</a>
 		</Card.Content>
 	</Card.Root>
 

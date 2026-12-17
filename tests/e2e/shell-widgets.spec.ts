@@ -30,7 +30,7 @@ function celebrated(user: TestUser): boolean {
 test('a person with no agent sees the connect pill', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/overview');
-	await expect(page.getByRole('link', { name: /Connect your Agent/ }).first()).toHaveAttribute(
+	await expect(page.getByRole('link', { name: /Connect your AI assistant/ }).first()).toHaveAttribute(
 		'href',
 		'/app/settings/connections'
 	);
