@@ -5078,11 +5078,11 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Store readings and workouts read from Apple Health on the phone
-         * @description Replaying a batch is safe: readings are stored as sent and workouts are deduplicated by their Apple Health id, and a workout another provider already sent (the same run from Strava) is recognised by its time and not counted twice.
+         * Store readings and workouts read from the phone's health store (Apple Health or Health Connect)
+         * @description Replaying a batch is safe: readings are stored as sent, replacing the same source's reading for the same metric and start, and workouts are deduplicated by the health store's id, and a workout another provider already sent (the same run from Strava) is recognised by its time and not counted twice.
          */
         post: operations["syncHealth"];
-        /** Delete every reading Apple Health sent; workouts stay in activity history */
+        /** Delete every reading one phone health store sent; workouts stay in activity history */
         delete: operations["forgetHealth"];
         options?: never;
         head?: never;
@@ -9058,6 +9058,8 @@ export interface components {
             connectorUrl: string;
             /** @description The setup for each client, in the order offered, with a placeholder where the key goes. */
             previews: components["schemas"]["ConnectionSetup"][];
+            /** @description What to send Muse, or any agent with a secure credential prompt, so it creates the connector itself. Never contains a key; the agent asks for one through its credential prompt. English in every locale. Optional so a client can meet a server that predates it. */
+            museMessage?: string;
         };
         CreateConnectionRequest: {
             name: string;
@@ -9524,7 +9526,7 @@ export interface components {
             stress?: number;
             sleepQuality?: number;
             tags?: string[];
-            /** @description Where the check-in was filed - ios, siri, widget, notification or web. Anything else is recorded as ios. */
+            /** @description Where the check-in was filed - ios, android, siri, widget, notification or web. Anything else is recorded as ios. */
             source?: string;
         };
         ReportSummary: {
@@ -10827,6 +10829,11 @@ export interface components {
             total: number;
         };
         HealthSyncRequest: {
+            /**
+             * @description The phone health store the batch was read from. Absent means apple_health.
+             * @enum {string}
+             */
+            source?: "apple_health" | "health_connect";
             readings?: components["schemas"]["HealthReading"][];
             workouts?: components["schemas"]["HealthWorkout"][];
         };
@@ -18938,7 +18945,10 @@ export interface operations {
     };
     forgetHealth: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description The health store whose readings to delete. Defaults to apple_health. */
+                source?: "apple_health" | "health_connect";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -18953,6 +18963,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
         };
     };
     getMe: {

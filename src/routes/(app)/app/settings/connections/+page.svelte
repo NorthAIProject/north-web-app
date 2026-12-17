@@ -13,6 +13,14 @@
 	import ConnectCard from '#lib/features/settings/ConnectCard.svelte';
 	import ConnectionStatus from '#lib/features/settings/ConnectionStatus.svelte';
 	import CopyBlock from '#lib/features/settings/CopyBlock.svelte';
+	import { museMessageFor } from '#lib/features/settings/muse.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import {
+		FieldMessage,
+		describedBy,
+		withInvalidFocus
+	} from '#lib/components/ui/field-message/index.js';
 	import ProviderCard from '#lib/features/settings/ProviderCard.svelte';
 	import TelegramCard from '#lib/features/settings/TelegramCard.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -32,8 +40,17 @@
 		form?.form === 'calendar' && 'message' in form ? form.message : ''
 	);
 	const aiFailed = $derived(form?.form === 'ai' && 'errors' in form ? form : undefined);
+	// A key created from the Muse card: its issued card leaves out the setup
+	// prompt, which carries the key inline, because Muse asks for the key
+	// through its own secure credential prompt.
+	const museIssued = $derived(Boolean(issued && form && 'muse' in form && form.muse));
+	const museFailed = $derived(
+		createFailed && 'muse' in createFailed && createFailed.muse ? createFailed : undefined
+	);
 	// A manual-key submission with errors opens the collapsed card again.
-	let manualOpen = $derived(Boolean(createFailed));
+	let manualOpen = $derived(Boolean(createFailed) && !museFailed);
+	// The server's text, or the same template built here for an older server.
+	const museText = $derived(museMessageFor(data.connections));
 
 	const copied = () => {
 		const ph = (window as { posthog?: { capture: (e: string, p: object) => void } }).posthog;
@@ -74,42 +91,48 @@
 						lang="text"
 						body={issued.token}
 					/>
-					<CopyBlock
-						heading={issued.setup.configLabel ?? ''}
-						id="issued-config"
-						lang={issued.setup.configLang ?? ''}
-						body={issued.setup.config ?? ''}
-					/>
-					{#if issued.setup.safe}
+					{#if museIssued}
+						<p class="text-sm leading-relaxed text-muted-foreground">
+							{i18n.t('conn.muse.issued')}
+						</p>
+					{:else}
+						<CopyBlock
+							heading={issued.setup.configLabel ?? ''}
+							id="issued-config"
+							lang={issued.setup.configLang ?? ''}
+							body={issued.setup.config ?? ''}
+						/>
+						{#if issued.setup.safe}
+							<div>
+								<p class="mb-2 text-sm leading-relaxed text-muted-foreground">
+									{issued.setup.safeNote}
+								</p>
+								<CopyBlock
+									heading={issued.setup.safeLabel ?? ''}
+									id="issued-safe"
+									lang={issued.setup.safeLang ?? ''}
+									body={issued.setup.safe}
+								/>
+								<CopyBlock
+									heading={i18n.t('conn.issued.env')}
+									id="issued-export"
+									lang="bash"
+									body={issued.setup.export ?? ''}
+								/>
+							</div>
+						{/if}
 						<div>
 							<p class="mb-2 text-sm leading-relaxed text-muted-foreground">
-								{issued.setup.safeNote}
+								{i18n.t('conn.issued.prompt.note')}
 							</p>
 							<CopyBlock
-								heading={issued.setup.safeLabel ?? ''}
-								id="issued-safe"
-								lang={issued.setup.safeLang ?? ''}
-								body={issued.setup.safe}
-							/>
-							<CopyBlock
-								heading={i18n.t('conn.issued.env')}
-								id="issued-export"
-								lang="bash"
-								body={issued.setup.export ?? ''}
+								heading={i18n.t('conn.issued.prompt')}
+								id="issued-prompt"
+								lang="text"
+								body={issued.setup.prompt ?? ''}
 							/>
 						</div>
 					{/if}
-					<div>
-						<p class="mb-2 text-sm leading-relaxed text-muted-foreground">
-							{i18n.t('conn.issued.prompt.note')}
-						</p>
-						<CopyBlock
-							heading={i18n.t('conn.issued.prompt')}
-							id="issued-prompt"
-							lang="text"
-							body={issued.setup.prompt ?? ''}
-						/>
-					</div>
 				</div>
 			</Card.Content>
 		</Card.Root>
@@ -130,6 +153,68 @@
 				>
 				<CopyButton targetId="connector-url" oncopied={copied} />
 			</div>
+			<!-- Claude and ChatGPT sign in over OAuth: the URL is all they need. -->
+			<div class="mt-5 border-t border-hairline pt-4">
+				<h3 class="text-sm font-medium">{i18n.t('conn.oauth.title')}</h3>
+				<ol class="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">
+					<li>{i18n.t('conn.oauth.step.open')}</li>
+					<li>{i18n.t('conn.oauth.step.add')}</li>
+					<li>{i18n.t('conn.oauth.step.paste')}</li>
+					<li>{i18n.t('conn.oauth.step.signin')}</li>
+				</ol>
+			</div>
+		</Card.Content>
+	</Card.Root>
+
+	<!-- Muse builds the connector itself; it needs a key and a message that holds none. -->
+	<Card.Root id="connect-muse" class="border-hairline bg-surface">
+		<Card.Header>
+			<Card.Title>{i18n.t('conn.muse.title')}</Card.Title>
+			<Card.Description>{i18n.t('conn.muse.desc')}</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			<ol class="list-decimal space-y-5 pl-5 text-sm leading-relaxed">
+				<li>
+					<p>{i18n.t('conn.muse.step.key')}</p>
+					<form
+						method="post"
+						action="?/create"
+						class="mt-3 space-y-3"
+						use:enhance={withInvalidFocus(
+							() =>
+								async ({ update }) =>
+									update({ reset: false })
+						)}
+					>
+						<input type="hidden" name="client_kind" value="other" />
+						<input type="hidden" name="flow" value="muse" />
+						<div class="space-y-2">
+							<Label for="name-muse">{i18n.t('conn.name')}</Label>
+							<Input
+								id="name-muse"
+								name="name"
+								value={museFailed?.values?.name || 'Muse'}
+								required
+								aria-invalid={museFailed?.errors?.name ? true : undefined}
+								aria-describedby={describedBy('name-muse', museFailed?.errors?.name)}
+							/>
+							<FieldMessage id="name-muse" error={museFailed?.errors?.name} />
+						</div>
+						<Button type="submit" variant="outline" size="sm">{i18n.t('conn.muse.create')}</Button>
+					</form>
+				</li>
+				<li>
+					<p class="mb-2">{i18n.t('conn.muse.step.send')}</p>
+					<CopyBlock
+						heading={i18n.t('conn.muse.message')}
+						id="muse-message"
+						lang="text"
+						body={museText}
+					/>
+				</li>
+				<li>{i18n.t('conn.muse.step.paste')}</li>
+			</ol>
+			<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{i18n.t('conn.muse.safety')}</p>
 		</Card.Content>
 	</Card.Root>
 
