@@ -18,6 +18,11 @@ test('connections: the Muse card creates an other key without an inline-key prom
 	await expect(page.getByText('Claude / ChatGPT (sign in)')).toBeVisible();
 	await expect(page.getByText('Choose Add custom connector.')).toBeVisible();
 
+	// What it is for, before how, and the public guide beside it.
+	await expect(page.getByRole('heading', { name: 'What can it do?' })).toBeVisible();
+	await expect(page.getByText('“How has my mood been this week?”')).toBeVisible();
+	await expect(page.getByRole('link', { name: /Full guide/ })).toHaveAttribute('href', '/connect');
+
 	const card = page.locator('#connect-muse');
 	await expect(card.getByText('Connect Muse')).toBeVisible();
 	const message = (await page.locator('#muse-message').textContent()) ?? '';
