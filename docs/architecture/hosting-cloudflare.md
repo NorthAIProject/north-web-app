@@ -44,7 +44,8 @@ in `docs/migration/parity-gaps.md` §3. Go keeps:
 - `/healthz`, `/internal/metrics`
 
 Everything else is SvelteKit, including the near neighbours `/api/<x>` (the BFF
-proxy), `/oauth/authorize*` and `/.well-known/apple-app-site-association`.
+proxy), `/oauth/authorize*`, `/.well-known/apple-app-site-association` and
+`/.well-known/webauthn` (passkey related origins, `WEBAUTHN_RELATED_ORIGINS`).
 
 Two layers enforce this:
 
@@ -100,7 +101,8 @@ If 200 MB clips are ever needed again, the alternative is a presigned PUT straig
 ## Vars and secrets
 
 Plain vars live in `wrangler.jsonc`: `NORTH_API_URL`, `GO_ORIGIN`,
-`APPLE_TEAM_ID`, `APPLE_BUNDLE_ID`, `POSTHOG_HOST`. The only per-environment
+`APPLE_TEAM_ID`, `APPLE_BUNDLE_ID`, `POSTHOG_HOST`. `WEBAUTHN_RELATED_ORIGINS` is not
+set there: its default in `src/env.ts` is the production list. The only per-environment
 value is `POSTHOG_API_KEY`. It is public, so a var works; to keep it out of the
 repo, use `wrangler secret put POSTHOG_API_KEY` **(account)**. Remember that
 `secret put` deploys a new version.

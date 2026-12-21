@@ -47,6 +47,12 @@ export const variables = defineEnvVars({
 			return /^\/assets\/models\/[\w.-]+\.glb$/.test(url) ? url : '';
 		}
 	},
+	// /.well-known/webauthn (src/lib/features/auth/related-origins.ts): the
+	// origins allowed to use passkeys whose relying party is kheprios.com.
+	WEBAUTHN_RELATED_ORIGINS: {
+		description: 'Comma-separated https origins listed in /.well-known/webauthn (WebAuthn Related Origin Requests). Set to an empty string to serve 404.',
+		schema: (value) => (value ?? 'https://kheprios.com,https://rumosol.com').trim()
+	},
 	// /.well-known/apple-app-site-association (north-client internal/auth/aasa.go).
 	// Defaults are the production values from the infra repo's khepri web values.
 	APPLE_TEAM_ID: {
