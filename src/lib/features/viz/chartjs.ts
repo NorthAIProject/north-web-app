@@ -3,7 +3,7 @@
 // (#lib/components/ui/chart, shadcn-svelte Chart on LayerChart). Same ids,
 // classes, colours and flags as Go, so a chart reads the same on both apps.
 
-import type { ChartSpec as UiChartSpec } from '#lib/components/ui/chart/index.js';
+import type { ChartSpec as UiChartSpec, ChartSpecRule } from '#lib/components/ui/chart/index.js';
 
 /** A chart's props plus the id it mounts under (Go chart.Props). */
 export type ChartSpec = UiChartSpec & { id: string };
@@ -188,4 +188,74 @@ export function areaLine(id: string, labels: string[], values: number[], colorVa
 /** viz.StackedBar: series stacked into one bar per label. */
 export function stackedBar(id: string, labels: string[], series: BarSeries[]): ChartSpec {
 	return { ...groupedBar(id, labels, series), stacked: true, showYGrid: false, showYLabels: false };
+}
+
+/** One series of lineWithMarkers. */
+export type MarkedSeries = {
+	/** The series name; carry the unit ("Est. 1RM (kg)"): the summary and table hold bare numbers. */
+	label: string;
+	/** null leaves no mark at that label. */
+	values: (number | null)[];
+	/** A CSS colour; tokens and color-mix() work. */
+	colour: string;
+};
+
+/**
+ * A line with dots laid over it (no Go original; Khepri training stats). Two
+ * uses, one shape: sparse markers on the line's own points (the e1RM line
+ * with its record days) and dense, faint markers under a smoothed line (daily
+ * weigh-ins under the trend). Markers are a series of their own, so the
+ * hidden table gets a column for them and the summary a sentence; their size
+ * and a ring in the page colour set them apart, not only their colour.
+ * The y axis fits the data: a 2 kg change on an 80 kg body is the story.
+ */
+export function lineWithMarkers(
+	id: string,
+	opts: {
+		labels: string[];
+		line: MarkedSeries;
+		markers: MarkedSeries & { radius?: number };
+		/** Dots on every point of the line too (r 2), for sparse series. */
+		lineDots?: boolean;
+		/** Labelled vertical rules, e.g. plan changes; say what they mean in `title`. */
+		rules?: ChartSpecRule[];
+		/** The chart's title for screen readers. */
+		title?: string;
+		class?: string;
+	}
+): ChartSpec {
+	return {
+		id,
+		variant: 'line',
+		class: opts.class ?? 'min-h-48 w-full',
+		label: opts.title,
+		rules: opts.rules,
+		data: {
+			labels: opts.labels,
+			datasets: [
+				{
+					label: opts.line.label,
+					data: opts.line.values,
+					borderWidth: 2,
+					pointRadius: opts.lineDots ? 2 : 0,
+					borderColor: opts.line.colour,
+					backgroundColor: opts.line.colour
+				},
+				{
+					label: opts.markers.label,
+					data: opts.markers.values,
+					showLine: false,
+					pointRadius: opts.markers.radius ?? 4.5,
+					borderColor: opts.markers.colour,
+					backgroundColor: opts.markers.colour
+				}
+			]
+		},
+		showLegend: false,
+		showXGrid: false,
+		showYGrid: true,
+		showXLabels: true,
+		showYLabels: true,
+		beginAtZero: false
+	};
 }

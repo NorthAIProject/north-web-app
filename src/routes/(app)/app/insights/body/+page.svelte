@@ -10,5 +10,5 @@
 </script>
 
 <InsightsPage title={sectionTitle(i18n, 'body')} active="body" range={data.view.range}>
-	<BodyPanels view={data.view} />
+	<BodyPanels view={data.view} trend={data.trend} />
 </InsightsPage>

@@ -8,6 +8,9 @@
 	<SpecChart {...bar('insights-body-water', 'Water', labels, values)} />
 
 	Bars and lines only: those are the only variants Go's viz builders made.
+	A line series with showLine: false is drawn as dots alone (PR markers,
+	raw weigh-ins); then every series takes its own radius and stroke. A
+	line chart can also carry labelled vertical rules (plan changes).
 
 	The chart is role="img", named by `label` (optional title) plus a sentence
 	per series computed from the data; a visually hidden table before it
@@ -42,6 +45,7 @@
 		yMin,
 		yMax,
 		beginAtZero = true,
+		rules = [],
 		label,
 		class: className = ''
 	}: ChartSpec = $props();
@@ -95,6 +99,10 @@
 	const strokeWidth = $derived(first?.borderWidth || 2);
 	const pointRadius = $derived(first?.pointRadius ?? 0);
 	const filled = $derived(data.datasets.some((d) => d.fill));
+	// Dots-only series: every series is drawn with its own marks, by a
+	// component loaded on demand (spec-line-marked.svelte says why).
+	const perSeries = $derived(data.datasets.some((d) => d.showLine === false) || rules.length > 0);
+	const loadMarked = () => import('./spec-line-marked.svelte');
 
 	// Chart.js filled a `min-h-48` box; LayerChart needs a definite height
 	// (its root is height:100%), so a min-height alone also becomes the height.
@@ -186,6 +194,26 @@
 				<ChartTooltip />
 			{/snippet}
 		</AreaChart>
+	{:else if perSeries}
+		{#await loadMarked() then { default: MarkedLine }}
+			<MarkedLine
+				datasets={data.datasets}
+				labels={data.labels}
+				{rules}
+				{colourOf}
+				{curve}
+				data={rows}
+				{series}
+				{yDomain}
+				yNice={yDomain === undefined}
+				{yBaseline}
+				{axis}
+				{grid}
+				{legend}
+				{padding}
+				props={axisProps}
+			/>
+		{/await}
 	{:else}
 		<LineChart
 			data={rows}
