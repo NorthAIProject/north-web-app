@@ -3,7 +3,6 @@
 // centimetres; #lib/units turns them into the person's units.
 
 import type { components } from '#lib/api/generated/schema.js';
-import { formatTime } from '#lib/components/khepri/dates.js';
 import type { Translator } from '#lib/i18n/index.js';
 import type { ChartSpecRule } from '#lib/components/ui/chart/index.js';
 import { lineWithMarkers, type ChartSpec } from '#lib/features/viz/chartjs.js';
@@ -11,7 +10,9 @@ import { massFromKg, massUnit } from '#lib/units.js';
 import type { RangeView } from '../types.js';
 import { liftAnchor } from './links.js';
 
-export { drawable, horizonLiftHref, isReady, liftAnchor, strengthLiftHref } from './links.js';
+export { drawable, horizonLiftHref, isReady, liftAnchor, showsLine, strengthLiftHref } from './links.js';
+export { dayLabel, fullDayLabel } from './format.js';
+import { dayLabel } from './format.js';
 
 type Schemas = components['schemas'];
 export type StrengthStats = Schemas['TrainingStatsStrength'];
@@ -42,16 +43,6 @@ export function statsRangeView(i18n: Pick<Translator, 't'>, key: string | undefi
 		label: i18n.t(`range.${selected}`),
 		options: STATS_RANGES.map((k) => ({ key: k, label: i18n.t(`range.${k}`) }))
 	};
-}
-
-/** A calendar date ("2026-11-20") as "20 Nov" / "Nov 20". Date-only, so read in UTC. */
-export function dayLabel(i18n: Pick<Translator, 'locale'>, date: string): string {
-	return formatTime(i18n.locale, `${date}T00:00:00Z`, 'Jan 2', 'UTC');
-}
-
-/** A calendar date with its year, for tables that span more than one. */
-export function fullDayLabel(i18n: Pick<Translator, 'locale'>, date: string): string {
-	return formatTime(i18n.locale, `${date}T00:00:00Z`, '2 Jan 2006', 'UTC');
 }
 
 /** Sessions since the last record, as words. */

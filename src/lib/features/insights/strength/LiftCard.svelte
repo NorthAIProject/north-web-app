@@ -6,6 +6,8 @@
 
 	A lift with too little history says what is missing instead of drawing a
 	thin chart; so does a ready lift whose window holds fewer than two days.
+	One with a long history but too few recent sessions for a state keeps its
+	line, and the read says what the state still needs.
 -->
 <script lang="ts">
 	import { Card, CardContent, CardHeader, CardTitle } from '#lib/components/ui/card/index.js';
@@ -16,12 +18,12 @@
 	import StatusChip from './StatusChip.svelte';
 	import {
 		dayLabel,
-		drawable,
 		horizonLiftHref,
 		isReady,
 		latestPoint,
 		liftAnchor,
 		liftChart,
+		showsLine,
 		sinceRecordText,
 		type Revision,
 		type StatsLift
@@ -38,7 +40,7 @@
 	const ready = $derived(isReady(lift.state));
 	const latest = $derived(latestPoint(lift));
 	const chart = $derived(
-		ready && drawable(lift.points) ? liftChart(i18n, lift, units, revisions) : null
+		showsLine(lift.state, lift.points) ? liftChart(i18n, lift, units, revisions) : null
 	);
 </script>
 
@@ -56,7 +58,7 @@
 		</div>
 	</CardHeader>
 	<CardContent>
-		{#if ready}
+		{#if ready || chart}
 			<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				{#if latest}
 					<p class="text-sm">

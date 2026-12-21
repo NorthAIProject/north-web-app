@@ -6,6 +6,7 @@ import {
 	isReady,
 	liftAnchor,
 	liftChart,
+	showsLine,
 	sinceRecordText,
 	statsRangeView,
 	statusTone,
@@ -75,6 +76,13 @@ describe('lift state', () => {
 		expect(drawable([])).toBe(false);
 		expect(drawable([1])).toBe(false);
 		expect(drawable([1, 2])).toBe(true);
+	});
+
+	it('keeps the line of a lift with history but too few recent sessions', () => {
+		expect(showsLine('needs_data', Array(6).fill(0))).toBe(true);
+		expect(showsLine('needs_data', Array(5).fill(0))).toBe(false);
+		expect(showsLine('ready', Array(2).fill(0))).toBe(true);
+		expect(showsLine('ready', Array(1).fill(0))).toBe(false);
 	});
 
 	it('maps known statuses to a direction and anything else to neutral', () => {

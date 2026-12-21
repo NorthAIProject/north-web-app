@@ -119,23 +119,26 @@
 </script>
 
 {#if data.labels.length > 0 && data.datasets.length > 0}
-	<table class="sr-only">
-		{#if label}<caption>{label}</caption>{/if}
-		<thead>
-			<tr>
-				<td></td>
-				{#each data.datasets as d, j (j)}<th scope="col">{d.label || `${j + 1}`}</th>{/each}
-			</tr>
-		</thead>
-		<tbody>
-			{#each data.labels as rowLabel, i (i)}
+	<!-- A table ignores width: 1px and spreads to its content, so the hidden box is a div. -->
+	<div class="sr-only">
+		<table>
+			{#if label}<caption>{label}</caption>{/if}
+			<thead>
 				<tr>
-					<th scope="row">{rowLabel}</th>
-					{#each data.datasets as d, j (j)}<td>{cellText(i18n, d.data[i])}</td>{/each}
+					<td></td>
+					{#each data.datasets as d, j (j)}<th scope="col">{d.label || `${j + 1}`}</th>{/each}
 				</tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#each data.labels as rowLabel, i (i)}
+					<tr>
+						<th scope="row">{rowLabel}</th>
+						{#each data.datasets as d, j (j)}<td>{cellText(i18n, d.data[i])}</td>{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 {/if}
 <ChartContainer
 	{id}

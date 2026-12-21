@@ -133,7 +133,7 @@ test.describe('training stats, with history', () => {
 		await expect(
 			squat.getByRole('img', { name: /Barbell Squat, estimated one-rep max by training day/ })
 		).toBeVisible();
-		const table = squat.locator('table.sr-only');
+		const table = squat.locator('.sr-only table');
 		await expect(table.getByRole('columnheader', { name: 'Record (kg)' })).toHaveCount(1);
 		await expect(table.locator('tbody tr')).toHaveCount(8);
 		// The plan written today is listed once, ticked on the line, and named in the summary.
@@ -212,7 +212,7 @@ test.describe('training stats, with history', () => {
 			panel.getByRole('img', { name: /Body weight: daily weigh-ins and trend/ })
 		).toBeVisible();
 		await expect(
-			panel.locator('table.sr-only').getByRole('columnheader', { name: 'Weigh-in (kg)' })
+			panel.locator('.sr-only table').getByRole('columnheader', { name: 'Weigh-in (kg)' })
 		).toHaveCount(1);
 		// No progress check yet: the girths say so.
 		await expect(panel.getByText('No measurements in this period.')).toBeVisible();

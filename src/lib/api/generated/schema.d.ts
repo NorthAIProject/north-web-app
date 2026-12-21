@@ -3749,6 +3749,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/training-stats/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What moved between a month and the one before
+         * @description At most five things that changed by more than their own noise between the month asked for and the month before it, biggest first, with no more than two from one family. A lift's best estimated max must move 2.5 percent (only lifts trained in both periods); a muscle's sets 2 a week on average; planned sessions done 10 percentage points (finished weeks, each in the month its Monday is in); trend weight 0.3 kilograms (the trend at the last weigh-in of each period). A month that is over is compared with the whole month before. The running month is compared over the same number of days from the start of the month before, or with the whole of it when it is shorter; the read says which. A month in which nothing passed its floor is ready with no items and says so; the list is never padded. Each change is a fact with a direction, not a verdict. Magnitudes are in kilograms whatever the person's units; only the sentences are written in their units. Sets and weigh-ins are read over the last year, so an older month has little to compare. Every family, direction, unit and state is an open string.
+         */
+        get: operations["getTrainingStatsChanges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/today/lighter": {
         parameters: {
             query?: never;
@@ -6858,6 +6878,34 @@ export interface components {
             /** @description Code sets when no working set was logged in the weeks returned. Empty when ready. */
             needs: components["schemas"]["HorizonNeed"][];
             /** @description One or more sentences on the last finished week, in the request's language. */
+            read: string;
+        };
+        TrainingStatsChange: {
+            /** @description What moved within the family; a lift's key, a muscle key, sessions or trend_weight. */
+            key: string;
+            /** @description strength, dose, adherence or body. An open string. */
+            family: string;
+            /** @description up or down. An open string. */
+            direction: string;
+            /** @description The size of the change in unit, never negative, to one decimal place. */
+            magnitude: number;
+            /** @description percent (of the earlier best estimated max), sets_per_week, points (percentage points of planned sessions) or kg. An open string. */
+            unit: string;
+            /** @description The change as a sentence, in the request's language and the person's units. */
+            text: string;
+        };
+        TrainingStatsChanges: {
+            /** @description The month compared, YYYY-MM. */
+            month: string;
+            /** @description metric or imperial. */
+            units: string;
+            /** @description ready or needs_data. ready with no items is a month much like the one before. An open string. */
+            state: string;
+            /** @description Code changes_data when nothing was measured in both periods. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description Biggest change first; at most five, at most two of a family. */
+            items: components["schemas"]["TrainingStatsChange"][];
+            /** @description Which stretches are compared, and whether anything moved. */
             read: string;
         };
         TrainingStatsPlanWeek: {
@@ -17218,6 +17266,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainingStatsPlan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    getTrainingStatsChanges: {
+        parameters: {
+            query?: {
+                /** @description The month to read, YYYY-MM, in the person's zone. When absent, the current month, or the one before it during the current month's first six days. The current month asked for by name in those days needs data. A month that has not started is refused. */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsChanges"];
                 };
             };
             401: components["responses"]["Unauthorized"];

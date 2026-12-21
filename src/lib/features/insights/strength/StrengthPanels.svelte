@@ -1,34 +1,60 @@
 <!--
-	The training stats page's panels. Each metric family is one <section>
-	with its own h2, stacked in this order; strength is the first. Training
-	balance, plan against outcome and the monthly changes join as sections of
-	their own when their endpoints ship.
+	Is it working: each lift's estimated max over the chosen period. This is
+	the one section of the training stats page the range selector controls,
+	so the selector sits in its heading rather than in the page's.
 -->
 <script lang="ts">
+	import RangeTabs from '#lib/components/khepri/RangeTabs.svelte';
 	import { Card, CardContent } from '#lib/components/ui/card/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import PanelEmpty from '../PanelEmpty.svelte';
+	import type { RangeView } from '../types.js';
 	import LiftCard from './LiftCard.svelte';
-	import { dayLabel, type StrengthStats } from './view.js';
+	import PanelError from './PanelError.svelte';
+	import StatsSection from './StatsSection.svelte';
+	import { dayLabel } from './format.js';
+	import type { StrengthStats } from './view.js';
 
-	let { strength, focus }: { strength: StrengthStats; focus?: string | null } = $props();
+	let {
+		strength,
+		focus,
+		range,
+		hrefFor
+	}: {
+		/** Null when the read failed: the section says so and the page stands. */
+		strength: StrengthStats | null;
+		focus?: string | null;
+		range: RangeView;
+		hrefFor: (key: string) => string;
+	} = $props();
 
 	const i18n = useI18n();
 	// Plan changes are the person's, not a lift's: listed once here, and drawn
 	// as a dashed tick on every line they fall inside.
-	const revisions = $derived(strength.revisions ?? []);
+	const revisions = $derived(strength?.revisions ?? []);
 </script>
 
-<div class="space-y-10">
-	<section class="space-y-4" aria-labelledby="stats-strength-title" data-testid="stats-strength">
-		<div>
-			<h2 id="stats-strength-title" class="text-base font-medium">
-				{i18n.t('insights.strength.title')}
-			</h2>
-			<p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-				{i18n.t('insights.strength.desc')}
-			</p>
+<StatsSection
+	id="stats-strength"
+	testid="stats-strength"
+	title={i18n.t('insights.strength.title')}
+	desc={i18n.t('insights.strength.desc')}
+>
+	{#snippet controls()}
+		<div class="flex flex-col gap-1 md:items-end" data-testid="stats-range">
+			<RangeTabs
+				label={i18n.t('insights.strength.range.label')}
+				value={range.key}
+				options={range.options}
+				{hrefFor}
+				class="-mx-1"
+			/>
+			<p class="text-xs text-muted-foreground">{i18n.t('insights.strength.range.note')}</p>
 		</div>
+	{/snippet}
+	{#if !strength}
+		<PanelError />
+	{:else}
 		{#if revisions.length > 0 && strength.lifts.length > 0}
 			<div class="text-sm text-muted-foreground" data-testid="stats-revisions">
 				<p class="flex items-center gap-2">
@@ -63,5 +89,5 @@
 				{/each}
 			</div>
 		{/if}
-	</section>
-</div>
+	{/if}
+</StatsSection>
