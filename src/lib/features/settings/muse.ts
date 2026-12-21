@@ -5,10 +5,18 @@
 // (north-client internal/connections/setup.go museMessage). This copy exists
 // for the public /connect page, which has no session to ask with, and for a
 // web app deployed ahead of the server. Keep the two word for word.
-import { productName, siteUrl } from '#lib/brand.js';
+import { productName } from '#lib/brand.js';
 
-/** The MCP endpoint on the production host. Settings shows the server's own. */
-export const connectorUrl = `${siteUrl}/mcp`;
+/**
+ * The MCP endpoint on the production host, used by /connect and as the
+ * fallback in museMessage. Settings shows the server's own.
+ *
+ * Its own literal, not built from brand.ts siteUrl: connectors people have
+ * already set up point here, so moving the site must not move this URL. It
+ * changes only when the Go server's MCP endpoint (north-client
+ * connections.ConnectorURL) does.
+ */
+export const connectorUrl = 'https://kheprios.com/mcp';
 
 /**
  * Never holds a key, real or placeholder: the agent asks for one through its
