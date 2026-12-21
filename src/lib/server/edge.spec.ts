@@ -31,6 +31,7 @@ describe('isGoPath', () => {
 			'/oauth/authorize',
 			'/oauth/authorize/resume',
 			'/.well-known/apple-app-site-association',
+			'/.well-known/webauthn',
 			'/login',
 			'/mcpx',
 			'/healthzz'
