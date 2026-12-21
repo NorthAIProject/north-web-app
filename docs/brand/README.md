@@ -98,7 +98,8 @@ Save-Data, iOS Low Power Mode, missing WebGL or a model that fails to load
 keep the flat SVG. Promoted to production on 2026-11-13 by the owner,
 before a device check. Motion values live in
 `design/emblem-motion.json`; see
-`docs/architecture/decisions/0005-emblem-3d-experiment.md`.
+`docs/architecture/decisions/0005-emblem-3d-experiment.md`. Retired on the
+web 2026-12-21 (ADR 0005 superseded): the login screen shows the flat SVG.
 
 ## Mascot
 
@@ -124,7 +125,8 @@ Its colours are the brand tokens, never new ones. It never spins, talks,
 waves or leaves those ranges. Reduced motion, Save-Data, iOS Low Power Mode,
 missing WebGL or a model that fails to load keep the flat idle art. Promoted to
 production on 2026-11-13 by the owner, before a device check. Motion values live in `design/mascot-motion.json`;
-see `docs/architecture/decisions/0006-mascot-3d-experiment.md`.
+see `docs/architecture/decisions/0006-mascot-3d-experiment.md`. Retired on
+the web 2026-12-21 (ADR 0006 superseded): onboarding shows the flat idle art.
 
 Only the **idle** pose exists. It was cut from the brand reference image with
 macOS Vision subject lifting and is used as is; nothing was redrawn or

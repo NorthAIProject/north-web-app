@@ -1,6 +1,6 @@
 # ADR 0005: 3D emblem as a beta-only experiment
 
-- Status: accepted; promoted to production 2026-11-13
+- Status: superseded 2026-12-21. The model shows the retired Khepri character and there is no budget for paid 3D, so the web shows only the flat emblem (model deleted, `EMBLEM_3D_MODEL_URL` empty).
 - Date: 2026-11-13
 - Tracking: north-web-app#7
 
