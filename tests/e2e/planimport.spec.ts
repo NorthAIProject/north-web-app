@@ -1,4 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { parse, stringify } from 'devalue';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { api, createUser, signIn, webUrl, type TestUser } from './helpers';
 
@@ -27,7 +29,7 @@ test('meal plan import: upload, review, remove a food, save', async ({ page, req
 	const user = await createUser(request);
 	await withTarget(request, user);
 	await signIn(page, user, '/app/nutrition/import');
-	await expect(page.getByRole('heading', { name: 'Import a meal plan' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Import a plan' })).toBeVisible();
 
 	await page.locator('input[type=file]').setInputFiles(csv);
 	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
@@ -55,6 +57,78 @@ test('meal plan import: upload, review, remove a food, save', async ({ page, req
 	await page.waitForURL(/\/app\/nutrition\/plans\/[0-9a-f-]{36}/);
 	const plans = await api(request, user, 'GET', '/nutrition/plans');
 	expect(plans.plans.map((p: { name: string }) => p.name)).toContain('Imported e2e plan');
+});
+
+const workoutCsv = 'day,exercise,sets,reps\nMonday,Goblet Squat,3,8\nMonday,Push-up,3,10';
+
+/** Fills in what the meal fixture leaves open, and saves it. */
+async function saveMealPlan(page: Page, name: string) {
+	await page.locator('input[name=name]').fill(name);
+	await page.locator('[data-slot=popover-trigger][role=combobox]').nth(1).click();
+	await page.getByRole('option', { name: /^Mid carb/ }).click();
+	await expect(page.getByRole('option')).toHaveCount(0);
+	const foods = page.locator('[data-slot=popover-trigger][role=combobox]');
+	for (let i = 2; i < (await foods.count()); i++) {
+		await foods.nth(i).click();
+		await page.getByRole('option', { name: "Save as my own food (file's macros)" }).click();
+		// The next list must not open over this one closing.
+		await expect(page.getByRole('option')).toHaveCount(0);
+	}
+	await page.getByRole('button', { name: 'Save plan' }).click();
+}
+
+test('a meal plan picked from Training is imported as a meal plan', async ({ page, request }) => {
+	const user = await createUser(request);
+	await withTarget(request, user);
+	await signIn(page, user, '/app/training/import');
+	await page.locator('input[type=file]').setInputFiles(csv);
+	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
+	await expect(page.getByText("This is a meal plan. Once saved, it's in Nutrition.")).toBeVisible();
+	await saveMealPlan(page, 'From Training');
+	await page.waitForURL(/\/app\/nutrition\/plans\/[0-9a-f-]{36}/);
+});
+
+test('a file with both plans: each is reviewed and saved in turn', async ({ page, request }) => {
+	const user = await createUser(request);
+	await withTarget(request, user);
+	await signIn(page, user, '/app/nutrition/import');
+
+	// Only the model finds two plans in one file, and the test server's is a
+	// fake: read each kind from its own sheet and answer with both.
+	const read = async (name: string, body: Buffer) => {
+		const res = await page.request.post('/app/nutrition/import', {
+			headers: { origin: webUrl, 'x-sveltekit-action': 'true', accept: 'application/json' },
+			multipart: { file: { name, mimeType: 'text/csv', buffer: body } }
+		});
+		return (parse((await res.json()).data) as { found: Record<string, unknown> }).found;
+	};
+	const { workout } = await read('workout.csv', Buffer.from(workoutCsv));
+	const { meal } = await read('meal.csv', readFileSync(csv));
+	await page.route('**/app/nutrition/import', async (route) => {
+		if (route.request().method() !== 'POST') return route.fallback();
+		const res = await route.fetch();
+		const answer = await res.json();
+		await route.fulfill({ response: res, json: { ...answer, data: stringify({ found: { workout, meal } }) } });
+	});
+
+	await page.locator('input[type=file]').setInputFiles(csv);
+	await expect(page.getByText('This file has a workout plan and a meal plan.')).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
+
+	// Refused for want of a carb type: still here, with the other plan waiting.
+	await page.getByRole('button', { name: 'Save plan' }).click();
+	await expect(page.getByRole('button', { name: 'Skip this plan' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
+
+	await saveMealPlan(page, 'Both: meals');
+	await expect(page.getByRole('heading', { name: 'Check your workout plan' })).toBeVisible();
+	await page.locator('input[name=name]').fill('Both: training');
+	await page.getByRole('button', { name: 'Save plan' }).click();
+	await page.waitForURL(/\/app\/training\/[0-9a-f-]{36}$/);
+	await expect(page.getByRole('heading', { name: 'Both: training' })).toBeVisible();
+
+	const plans = await api(request, user, 'GET', '/nutrition/plans');
+	expect(plans.plans.map((p: { name: string }) => p.name)).toContain('Both: meals');
 });
 
 test('meal plan import refuses a missing file', async ({ page, request }) => {

@@ -202,7 +202,7 @@ test('plans list, following another plan', async ({ page, request }) => {
 test('import: upload a sheet, review, remove a row, save', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/training/import');
-	await expect(page.getByRole('heading', { name: 'Import a workout plan' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Import a plan' })).toBeVisible();
 	const csv = [
 		'day,exercise,sets,reps,load,rest,notes',
 		'Monday,Goblet Squat,3,8,,90,',
