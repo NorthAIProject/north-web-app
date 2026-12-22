@@ -26,7 +26,7 @@ test('connections: the Muse card creates an other key without an inline-key prom
 	const card = page.locator('#connect-muse');
 	await expect(card.getByText('Connect Muse')).toBeVisible();
 	const message = (await page.locator('#muse-message').textContent()) ?? '';
-	expect(message).toContain('Create a custom connector named Khepri.');
+	expect(message).toContain('Create a custom connector named Rumosol.');
 	expect(message).toContain('/mcp');
 	expect(message).toContain('secure credential prompt');
 	expect(message).not.toContain('nk_');
@@ -55,16 +55,16 @@ test('connections: the Muse card creates an other key without an inline-key prom
 
 test('/connect renders signed out and links to settings', async ({ page }) => {
 	await page.goto('/connect');
-	await expect(page).toHaveTitle('Connect your AI assistant · Khepri');
+	await expect(page).toHaveTitle('Connect your AI assistant · Rumosol');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connect your AI assistant');
 	await expect(page.locator('#connect-url')).toHaveText('https://kheprios.com/mcp');
 	const message = (await page.locator('#connect-muse-message').textContent()) ?? '';
 	expect(message).toContain(
-		'Create a custom connector named Khepri. It is a remote MCP server using streamable HTTP at https://kheprios.com/mcp.'
+		'Create a custom connector named Rumosol. It is a remote MCP server using streamable HTTP at https://kheprios.com/mcp.'
 	);
 	expect(message).not.toContain('nk_');
 	await expect(page.locator('#connect-details')).toContainText('Authorization: Bearer <your key>');
-	await expect(page.getByText('Sign in to Khepri and approve. No key needed.')).toBeVisible();
+	await expect(page.getByText('Sign in to Rumosol and approve. No key needed.')).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Open connection settings' })).toHaveAttribute(
 		'href',
 		'/app/settings/connections'

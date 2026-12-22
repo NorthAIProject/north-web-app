@@ -1,5 +1,5 @@
 // What to send Muse, or any agent with a secure credential prompt, so it
-// builds a connector to Khepri itself.
+// builds a connector to Rumosol itself.
 //
 // The server sends the same text as `museMessage` on GET /settings/connections
 // (north-client internal/connections/setup.go museMessage). This copy exists

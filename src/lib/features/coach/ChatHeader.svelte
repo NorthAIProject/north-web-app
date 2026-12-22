@@ -1,6 +1,6 @@
 <!--
 	The Muse header (Go: chatHeader): a 56px bar with the thread-list toggle
-	and delete on the left, "New chat" on the right, and Khepri's avatar
+	and delete on the left, "New chat" on the right, and Rumosol's avatar
 	hanging over the transcript with a name-and-status pill.
 
 	Invariant: the one mascot that reacts to the coach lives here. Its phase
@@ -79,7 +79,7 @@
 		</div>
 		<div class="muse-pill">
 			<span class="muse-pill-name">
-				Khepri
+				Rumosol
 				{#if reflection}
 					<Badge variant="secondary" class="ml-1.5 align-middle">{i18n.t('chat.reflection')}</Badge>
 				{/if}

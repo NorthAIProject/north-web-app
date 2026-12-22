@@ -1,7 +1,7 @@
 <!--
 	The message box (Go: composer + ComposerError). Enter sends, shift+Enter
 	makes a new line. A photo shows as a thumbnail and any other file as its
-	name. Focus here is what "Khepri is listening" means (data-muse-listen).
+	name. Focus here is what "Rumosol is listening" means (data-muse-listen).
 -->
 <script lang="ts">
 	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';

@@ -20,7 +20,7 @@ function destination(href: string | undefined): string {
 /**
  * Opens a nudge (marks it read, credits the channel) and redirects where it
  * points. A nudge dismissed meanwhile, or a bad id, lands on /app rather than
- * an error: the person tapped something Khepri sent them.
+ * an error: the person tapped something Rumosol sent them.
  */
 export async function openAndRedirect(event: RequestEvent, from: 'bell' | 'push'): Promise<never> {
 	requireSession(event);

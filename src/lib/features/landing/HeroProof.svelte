@@ -147,7 +147,7 @@
 							<span class="text-hairline" aria-hidden="true">·</span>
 							<MonoLabel text={t.surface} />
 							{#if !t.fromUser}
-								<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Khepri</span>
+								<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Rumosol</span>
 							{/if}
 						</div>
 						<p class="mt-1.5 text-sm leading-relaxed text-foreground/90">{t.body}</p>

@@ -1,6 +1,6 @@
 <!--
 	The marketing header (north-client ui.Navbar). `/` is public and renders for
-	everyone, so signedIn swaps "Sign in / Get started" for "Open Khepri".
+	everyone, so signedIn swaps "Sign in / Get started" for "Open Rumosol".
 	max-w-6xl matches the landing content column. Below sm the X link and the
 	ghost Sign in drop out so the primary call to action fits at 320 px in every
 	language ("Iniciar sesión" alone is 110 px); /signup links to sign-in.

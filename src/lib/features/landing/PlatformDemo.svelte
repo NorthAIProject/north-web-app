@@ -121,7 +121,7 @@
 										>
 											{#if !m.fromUser}
 												<div class="pb-1">
-													<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Khepri</span>
+													<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Rumosol</span>
 												</div>
 											{/if}
 											{m.body}

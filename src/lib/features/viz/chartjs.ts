@@ -201,7 +201,7 @@ export type MarkedSeries = {
 };
 
 /**
- * A line with dots laid over it (no Go original; Khepri training stats). Two
+ * A line with dots laid over it (no Go original; Rumosol training stats). Two
  * uses, one shape: sparse markers on the line's own points (the e1RM line
  * with its record days) and dense, faint markers under a smoothed line (daily
  * weigh-ins under the trend). Markers are a series of their own, so the

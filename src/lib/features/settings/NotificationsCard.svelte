@@ -1,4 +1,4 @@
-<!-- What Khepri may say when nobody asked it anything (Go: settings.notificationsCard). -->
+<!-- What Rumosol may say when nobody asked it anything (Go: settings.notificationsCard). -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { Button } from '#lib/components/ui/button/index.js';

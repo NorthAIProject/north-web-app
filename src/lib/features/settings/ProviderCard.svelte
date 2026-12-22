@@ -1,5 +1,5 @@
 <!--
-	Who answers the coach: Khepri's own providers or the person's key (Go:
+	Who answers the coach: Rumosol's own providers or the person's key (Go:
 	settings.providerCard). Local state only says which half of the form shows;
 	which provider is used is decided on the server, from the stored credential.
 -->

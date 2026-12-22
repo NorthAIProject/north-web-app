@@ -10,9 +10,9 @@ People working on their own training, nutrition, sleep and mood who want one coa
 
 ## Product Purpose
 
-Khepri is an operating system for personal growth: one AI coach with one long-term memory across web, iOS, Telegram and MCP. It holds goals, training, nutrition plans, photos, documents and every check-in, and turns them into plans, nudges and insights. Success is a user who comes back daily because the coach already knows the context, not because the app nags.
+Rumosol is an operating system for personal growth: one AI coach with one long-term memory across web, iOS, Telegram and MCP. It holds goals, training, nutrition plans, photos, documents and every check-in, and turns them into plans, nudges and insights. Success is a user who comes back daily because the coach already knows the context, not because the app nags.
 
-The web app at kheprios.com has two surfaces: the authenticated product (`/app/*`, the primary surface) and the public brand surface (landing, legal, auth, invites), which follows the brand register.
+The web app at rumosol.com (and, for now, kheprios.com) has two surfaces: the authenticated product (`/app/*`, the primary surface) and the public brand surface (landing, legal, auth, invites), which follows the brand register.
 
 ## Brand Personality
 

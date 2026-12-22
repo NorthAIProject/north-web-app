@@ -1,4 +1,4 @@
-<!-- The privacy policy (north-client web/legal/privacy.templ). Public: somebody deciding whether to trust Khepri with their health data has to be able to read it before signing up. -->
+<!-- The privacy policy (north-client web/legal/privacy.templ). Public: somebody deciding whether to trust Rumosol with their health data has to be able to read it before signing up. -->
 <script lang="ts">
 	import LegalDocument from '#lib/features/legal/LegalDocument.svelte';
 	import LegalSection from '#lib/features/legal/LegalSection.svelte';
@@ -10,7 +10,7 @@
 
 <LegalDocument title="Privacy policy">
 	<p class="lead">
-		Khepri holds an unusual amount of information about the people who use it — what they weigh, how
+		Rumosol holds an unusual amount of information about the people who use it — what they weigh, how
 		they slept, where they ran, and what they wrote in a journal at eleven at night. This page says
 		exactly what is stored, where it goes, and how to get it back or delete it.
 	</p>
@@ -71,13 +71,13 @@
 		</p>
 		<p>
 			You can withdraw that consent at any time by deleting the data or your account. Withdrawal
-			does not undo processing that already happened, and Khepri stops working in any meaningful way
+			does not undo processing that already happened, and Rumosol stops working in any meaningful way
 			without it — a coach with no health data is a chat window.
 		</p>
 	</LegalSection>
 	<LegalSection heading="Where your data goes">
 		<p>
-			Khepri is not advertising-funded and sells nothing to anyone. Data reaches other companies
+			Rumosol is not advertising-funded and sells nothing to anyone. Data reaches other companies
 			only where the product cannot work otherwise:
 		</p>
 		<ul>
@@ -85,7 +85,7 @@
 				<strong>AI providers.</strong> This is the disclosure that matters most, and nothing goes to
 				them until you allow it. The app asks you first, and you can change your answer at any time
 				in Settings under AI Data Sharing. If you decline, AI features stay off and the rest of
-				Khepri keeps working.
+				Rumosol keeps working.
 				<p>
 					What is sent, to answer you and to run the coach, reports, meal and training plans: your
 					messages and the context assembled for them, which can include your name, age and time
@@ -100,7 +100,7 @@
 				</p>
 				<p>
 					Anthropic is held to protection of your data equal to what this policy describes. It
-					receives your data only to provide these features, and Khepri does not sell it or use it
+					receives your data only to provide these features, and Rumosol does not sell it or use it
 					for advertising. You may supply your own API key instead, in which case your data goes
 					first to your provider under your own agreement with them.
 				</p>
@@ -171,7 +171,7 @@
 			cross-site request forgery, and you can see your account's sign-in history.
 		</p>
 		<p>
-			Khepri is built and run by a very small team. It is not independently audited and holds no
+			Rumosol is built and run by a very small team. It is not independently audited and holds no
 			security certification. If that is not an acceptable custodian for your health data, the
 			honest advice is not to store it here.
 		</p>
