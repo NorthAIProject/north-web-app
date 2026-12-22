@@ -30,10 +30,10 @@ test('apple-app-site-association names the iOS apps', async ({ request }) => {
 	expect(body.applinks.details[0].components[0]['/']).toBe('/i/*');
 });
 
-test('favicon.ico points at the SVG mark', async ({ request }) => {
+test('favicon.ico points at the .ico mark', async ({ request }) => {
 	const res = await request.get('/favicon.ico', { maxRedirects: 0 });
 	expect(res.status()).toBe(301);
-	expect(res.headers()['location']).toBe('/assets/brand/favicon.svg');
+	expect(res.headers()['location']).toBe('/assets/brand/favicon.ico');
 });
 
 test('service worker registers for the whole site', async ({ page }) => {
@@ -49,5 +49,5 @@ test('unknown address renders the error page', async ({ page }) => {
 	const res = await page.goto('/definitely-not-a-page');
 	expect(res?.status()).toBe(404);
 	await expect(page.getByText('404 · Page not found')).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Go to Khepri' })).toHaveAttribute('href', '/');
+	await expect(page.getByRole('link', { name: 'Go to Rumosol' })).toHaveAttribute('href', '/');
 });

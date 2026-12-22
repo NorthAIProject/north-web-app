@@ -53,7 +53,7 @@ describe('onboarding mascot', () => {
 		const body = render(Page, { props: { data, form: null } as never }).body;
 		expect(body).not.toContain('mascot-3d');
 		expect(body).toContain('north-mascot');
-		expect(body).toContain('/assets/brand/solar/mascot/khepri-idle-320.webp');
+		expect(body).toContain('/assets/brand/solar/mascot/rumosol-idle-320.webp');
 	});
 
 	it('mounts the 3D mascot only when a model URL is set', async () => {

@@ -26,7 +26,7 @@ describe('AuthShell emblem', () => {
 		state.page.data.emblem3dModel = null;
 		const body = html();
 		expect(body).not.toContain('emblem-3d');
-		expect(body).toContain('/assets/brand/solar/khepri-emblem-small.svg');
+		expect(body).toContain('/assets/brand/solar/rumosol-emblem-small.svg');
 		expect(body).toContain('<p>form</p>');
 	});
 

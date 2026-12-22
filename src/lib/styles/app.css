@@ -433,7 +433,7 @@ html:has([data-landing]) {
   }
 }
 
-/* Khepri companion poses. Attribute selectors sit outside @layer so they are
+/* Rumosol companion poses. Attribute selectors sit outside @layer so they are
    not fighting utilities; the Mascot component only writes data-state. */
 .north-mascot {
   perspective: 28rem;
@@ -441,6 +441,34 @@ html:has([data-landing]) {
 
 .north-mascot img {
   transform-origin: 50% 62%;
+}
+
+/* The mascot is navy with a pale gold orb, and the orb washes out on ivory:
+   in light mode it always stands on a dark plate, the app icon's Midnight to
+   Obsidian (docs/brand/README.md). The dark theme already is that ground. */
+html:not(.dark) .north-mascot,
+html:not(.dark) .mascot-plate,
+html:not(.dark) .muse-avatar {
+  background: radial-gradient(circle at 50% 40%, #121c2b, #0b111c);
+}
+html:not(.dark) .north-mascot {
+  border-radius: 24%;
+}
+/* Room inside the plate. On the image, because a percentage padding on the
+   box would be measured against whatever contains it. */
+html:not(.dark) .north-mascot img {
+  width: 86%;
+  height: 86%;
+  margin: 7%;
+}
+/* The coach avatar is its own round plate. */
+html:not(.dark) .muse-avatar .north-mascot {
+  background: none;
+}
+html:not(.dark) .muse-avatar .north-mascot img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
 }
 
 /* working wears the idle pose; the host's ring says "busy" (.muse-ring). */
@@ -852,10 +880,10 @@ html:has([data-landing]) {
   width: 7rem;
   height: 7rem;
   margin-bottom: 0.75rem;
-  background: url('/assets/brand/solar/khepri-emblem-light.svg') center / contain no-repeat;
+  background: url('/assets/brand/solar/rumosol-emblem-light.svg') center / contain no-repeat;
 }
 .dark .emblem-3d {
-  background-image: url('/assets/brand/solar/khepri-emblem-dark.svg');
+  background-image: url('/assets/brand/solar/rumosol-emblem-dark.svg');
 }
 .emblem-3d[data-live] {
   background-image: none;
@@ -880,7 +908,7 @@ html:has([data-landing]) {
   position: relative;
   width: 10rem;
   height: 10rem;
-  background: url('/assets/brand/solar/mascot/khepri-idle-320.webp') center / contain no-repeat;
+  background: url('/assets/brand/solar/mascot/rumosol-idle-320.webp') center / contain no-repeat;
 }
 .mascot-3d[data-live] {
   background-image: none;
