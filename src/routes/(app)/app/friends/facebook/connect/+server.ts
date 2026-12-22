@@ -22,5 +22,6 @@ export const GET: RequestHandler = async (event) => {
 		secure: secureCookies(event.url),
 		sameSite: 'lax'
 	});
-	redirect(302, start!.url);
+	// Facebook's consent page, built by north-client.
+	redirect(302, start!.url, { external: true });
 };
