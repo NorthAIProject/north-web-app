@@ -117,7 +117,6 @@
 	"appearance.switch.system": "Appearance: system. Switch to light.",
 	"appearance.system": "System",
 	"auth.alt.google": "Continue with Google",
-	"auth.alt.google.elsewhere": "Google sign-in opens kheprios.com, our earlier address. You will be signed in there, not here.",
 	"auth.alt.or": "or",
 	"auth.alt.passkey": "Use a passkey",
 	"auth.api.apple": "Apple sign-in could not be completed.",

@@ -117,7 +117,6 @@
 	"appearance.switch.system": "Apariencia: sistema. Cambiar a claro.",
 	"appearance.system": "Sistema",
 	"auth.alt.google": "Continuar con Google",
-	"auth.alt.google.elsewhere": "El acceso con Google abre kheprios.com, nuestra dirección anterior. Iniciarás sesión allí, no aquí.",
 	"auth.alt.or": "o",
 	"auth.alt.passkey": "Usar una llave de acceso",
 	"auth.api.apple": "No se pudo completar el inicio de sesión con Apple.",

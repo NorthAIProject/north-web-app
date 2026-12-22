@@ -116,6 +116,7 @@ describe('runPasskey', () => {
 describe('messages and links', () => {
 	it('maps a cancelled ceremony', () => {
 		expect(passkeyErrorMessage({ name: 'NotAllowedError' })).toBe('Passkey was cancelled.');
+		expect(passkeyErrorMessage({ name: 'SecurityError' })).toContain('cannot use passkeys on this address');
 		expect(passkeyErrorMessage(new Error('boom'))).toBe('boom');
 		expect(passkeyErrorMessage(undefined)).toBe('Passkey failed. Please try again.');
 	});
