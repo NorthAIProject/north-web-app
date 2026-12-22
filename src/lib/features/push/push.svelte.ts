@@ -15,7 +15,7 @@ export type PushState = 'checking' | 'unsupported' | 'install' | 'denied' | 'rea
 export const PUSH_HINTS: Record<PushState, string> = {
 	checking: '',
 	unsupported: 'This browser cannot receive notifications.',
-	install: 'Add Khepri to your Home Screen first — Safari only delivers notifications to installed apps.',
+	install: 'Add Rumosol to your Home Screen first — Safari only delivers notifications to installed apps.',
 	denied: 'Notifications are blocked for this site. Allow them in your browser settings to turn this on.',
 	ready: 'A short note when you have not checked in, a goal is due, or it is a training day.',
 	subscribed: 'This device gets nudges. Quiet hours still apply.',

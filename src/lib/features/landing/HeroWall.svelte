@@ -58,7 +58,7 @@
 		<div class="flex h-full flex-col">
 			<div class="flex items-center gap-[0.45em]">
 				<BrandMark size="size-[1.4em]" />
-				<span class="font-mono text-[0.62em] uppercase tracking-[0.14em] text-agent">Khepri</span>
+				<span class="font-mono text-[0.62em] uppercase tracking-[0.14em] text-agent">Rumosol</span>
 			</div>
 			<p class="mt-[0.9em] text-[1.12em] font-medium leading-snug tracking-[-0.01em] text-balance">{c.body}</p>
 			<div class="mt-auto">
@@ -190,7 +190,10 @@
 		{:else}
 			<div class="flex h-full flex-col items-center">
 				<div
-					class="flex min-h-0 w-full flex-1 items-center justify-center rounded-[0.8em] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--north-signal)_18%,transparent),transparent_70%)]"
+					class={[
+						'flex min-h-0 w-full flex-1 items-center justify-center rounded-[0.8em] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--north-signal)_18%,transparent),transparent_70%)]',
+						c.plate && 'mascot-plate'
+					]}
 				>
 					<img src={c.image} alt="" loading="lazy" decoding="async" class="max-h-[85%] max-w-[85%] object-contain" />
 				</div>

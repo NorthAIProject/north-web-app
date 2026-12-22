@@ -1,5 +1,5 @@
 /**
- * Public state API for the Khepri companion (NOR-51): a port of north-client
+ * Public state API for the Rumosol companion (NOR-51): a port of north-client
  * web/assets/js/shared/mascot/alpine.js.
  *
  * The still is the mascot: Mascot.svelte only writes `data-state`, and CSS in

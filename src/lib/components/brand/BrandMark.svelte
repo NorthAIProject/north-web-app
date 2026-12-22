@@ -1,7 +1,7 @@
 <!--
-	The Khepri emblem at UI sizes (16–32 px): the silhouette cut, whose
-	contours survive at that scale. Gold wings on the dark shell, navy wings
-	on ivory, where Solar Gold washes out. docs/brand/README.md has the rules.
+	The Rumosol emblem at UI sizes (16–32 px): the small cut, just the ring,
+	its arrowhead and the sun, which survive at that scale. Ivory ring on the
+	dark shell, navy ring on ivory. docs/brand/README.md has the rules.
 -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
@@ -10,7 +10,7 @@
 </script>
 
 <img
-	src="/assets/brand/solar/khepri-emblem-small-light.svg"
+	src="/assets/brand/solar/rumosol-emblem-small-light.svg"
 	alt=""
 	width="32"
 	height="32"
@@ -18,7 +18,7 @@
 	decoding="async"
 />
 <img
-	src="/assets/brand/solar/khepri-emblem-small.svg"
+	src="/assets/brand/solar/rumosol-emblem-small.svg"
 	alt=""
 	width="32"
 	height="32"

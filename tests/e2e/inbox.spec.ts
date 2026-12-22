@@ -6,7 +6,7 @@ import { api, createUser, signIn } from './helpers';
 test('inbox renders empty and refuses an empty capture', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/inbox');
-	await expect(page).toHaveTitle(/Inbox · Khepri/);
+	await expect(page).toHaveTitle(/Inbox · Rumosol/);
 	await expect(page.getByText('Nothing waiting.')).toBeVisible();
 	await page.getByRole('button', { name: 'Save to Inbox' }).click();
 	await expect(page.locator('#text')).toHaveAttribute('aria-invalid', 'true');

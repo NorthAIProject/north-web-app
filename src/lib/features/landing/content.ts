@@ -121,7 +121,7 @@ export function surfaces(t: T): Surface[] {
 		{
 			key: 'web',
 			name: 'Web',
-			chrome: 'north.app/coach',
+			chrome: 'rumosol.com/coach',
 			gap: t('land.surf.web.gap'),
 			messages: [
 				{ fromUser: true, body: t('land.surf.web.1') },
@@ -131,7 +131,7 @@ export function surfaces(t: T): Surface[] {
 		{
 			key: 'telegram',
 			name: 'Telegram',
-			chrome: 'Khepri · online',
+			chrome: 'Rumosol · online',
 			gap: t('land.surf.tg.gap'),
 			messages: [
 				{ fromUser: true, body: t('land.surf.tg.1') },
@@ -151,7 +151,7 @@ export function surfaces(t: T): Surface[] {
 		{
 			key: 'whatsapp',
 			name: 'WhatsApp',
-			chrome: 'Khepri',
+			chrome: 'Rumosol',
 			gap: t('land.surf.wa.gap'),
 			messages: [
 				{ fromUser: false, body: t('land.surf.wa.1') },

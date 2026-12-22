@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-// Khepri's service worker: an offline shell, and the ear for Web Push.
+// Rumosol's service worker: an offline shell, and the ear for Web Push.
 // A port of north-client web/pwa/sw.js; SvelteKit registers it for scope "/"
 // (as /service-worker.js), which takes over any browser that still has the Go
 // app's /sw.js registered for the same scope — and with it that
@@ -49,8 +49,8 @@ const SHELL = [
 	'/assets/fonts/geist/geist-mono-variable.woff2',
 	'/assets/fonts/marcellus/marcellus-regular.woff2',
 	'/assets/brand/favicon.svg',
-	'/assets/brand/solar/khepri-emblem-small.svg',
-	'/assets/brand/solar/khepri-emblem-small-light.svg',
+	'/assets/brand/solar/rumosol-emblem-small.svg',
+	'/assets/brand/solar/rumosol-emblem-small-light.svg',
 	'/assets/brand/pwa-192.png',
 	'/assets/brand/pwa-512.png'
 ];
@@ -167,10 +167,10 @@ sw.addEventListener('push', (event) => {
 	try {
 		data = event.data ? pushPayload(event.data.json()) : {};
 	} catch {
-		data = { title: 'Khepri', body: event.data ? event.data.text() : '' };
+		data = { title: 'Rumosol', body: event.data ? event.data.text() : '' };
 	}
 
-	const title = data.title || 'Khepri';
+	const title = data.title || 'Rumosol';
 	const options: NotificationOptions & { renotify?: boolean; actions?: { action: string; title: string }[] } = {
 		body: data.body || '',
 		icon: '/assets/brand/pwa-192.png',
@@ -209,7 +209,7 @@ function notificationTarget(action: string, data: unknown, origin: string): stri
 	return url.href;
 }
 
-// Focus a window that already has Khepri open and send it to target, or open a
+// Focus a window that already has Rumosol open and send it to target, or open a
 // new one. A window the worker does not control cannot be navigated (navigate
 // rejects), and one that cannot be focused is no use either; both fall
 // through to the next window and finally to a fresh one, so a tap always lands

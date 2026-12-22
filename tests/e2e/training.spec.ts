@@ -76,7 +76,7 @@ test('the intake shows field errors and keeps answers', async ({ page, request }
 	// No goal: the service refuses it in words beside the field.
 	await open(page.getByLabel('Mon', { exact: true }), page.locator('button[role="checkbox"][data-state="checked"]#intake-Monday'));
 	await page.getByRole('button', { name: 'Build my plan' }).click();
-	await expect(page.getByText('Tell Khepri what you are training for.')).toBeVisible();
+	await expect(page.getByText('Tell Rumosol what you are training for.')).toBeVisible();
 	await expect(page.getByLabel('Mon', { exact: true })).toBeChecked();
 });
 

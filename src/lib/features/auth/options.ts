@@ -1,4 +1,5 @@
 import type { Api } from '#lib/api/client.js';
+import { passkeysRefused } from '#lib/rumosol-exceptions.js';
 import type { components } from '#lib/api/generated/schema.js';
 
 // Which optional sign-in methods north-client has configured (GET
@@ -13,8 +14,9 @@ export const noAuthOptions: AuthOptions = { google: false, passkey: false, passw
  * The options, or every optional method off when the API cannot say. A page
  * that fails to learn about Google should still offer the password form.
  */
-export async function fetchAuthOptions(api: Api): Promise<AuthOptions> {
-	return (await fetchAuthOptionsOrUnknown(api)) ?? noAuthOptions;
+export async function fetchAuthOptions(api: Api, url: URL): Promise<AuthOptions> {
+	const options = (await fetchAuthOptionsOrUnknown(api)) ?? noAuthOptions;
+	return passkeysRefused(url) ? { ...options, passkey: false } : options;
 }
 
 /**

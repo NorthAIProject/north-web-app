@@ -1,4 +1,4 @@
-// The locales Khepri serves, mirroring north-client's internal/shared/i18n.
+// The locales Rumosol serves, mirroring north-client's internal/shared/i18n.
 // English is the reference catalogue; every other one carries the same keys.
 
 export const locales = ['en', 'pt-PT', 'pt-BR', 'es'] as const;

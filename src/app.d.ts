@@ -9,6 +9,8 @@ declare global {
 			requestId?: string;
 		}
 		interface Locals {
+			/** Where north-client answers this request (server/config.ts). Set by the hook. */
+			apiBaseUrl: string;
 			/**
 			 * The signed-in session: north-client's bearer and, on page
 			 * requests, the account behind it. Absent for visitors.

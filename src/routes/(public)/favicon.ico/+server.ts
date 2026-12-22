@@ -1,8 +1,9 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-// Browsers ask for /favicon.ico whatever the page declares. The mark is an
-// SVG, so the old path just points at it (north-client cmd/web mountAssets).
+// Browsers and crawlers ask for /favicon.ico whatever the page declares, and
+// some of them only read a real .ico (16, 32 and 48 px), so the old path
+// points at one rather than at the SVG.
 export const GET: RequestHandler = () => {
-	redirect(301, '/assets/brand/favicon.svg');
+	redirect(301, '/assets/brand/favicon.ico');
 };

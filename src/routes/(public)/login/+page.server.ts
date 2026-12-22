@@ -14,7 +14,7 @@ export const load: PageServerLoad = async (event) => {
 	if (locals.session?.user) redirect(303, safeNext(url.searchParams.get('next'), '/app'));
 	return {
 		next: safeNext(url.searchParams.get('next'), ''),
-		authOptions: await fetchAuthOptions(serverApi(event)),
+		authOptions: await fetchAuthOptions(serverApi(event), event.url),
 		// A Google round trip that failed comes back here with its reason.
 		googleError: googleErrorKeys[url.searchParams.get('google') ?? ''] ?? ''
 	};

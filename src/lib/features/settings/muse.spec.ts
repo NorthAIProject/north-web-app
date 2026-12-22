@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { connectorUrl, museMessage, museMessageFor } from './muse';
 
 describe('Muse setup message', () => {
-	it('names Khepri, the URL and where the key goes', () => {
+	it('names Rumosol, the URL and where the key goes', () => {
 		const msg = museMessage('https://khepri.example.com/mcp');
-		expect(msg).toContain('custom connector named Khepri');
+		expect(msg).toContain('custom connector named Rumosol');
 		expect(msg).toContain('https://khepri.example.com/mcp');
 		expect(msg).toContain('"Authorization: Bearer <key>"');
 		expect(msg).toContain('secure credential prompt');
@@ -34,7 +34,7 @@ describe('Muse setup message', () => {
 	it('matches the template the server sends word for word', () => {
 		// north-client internal/settings/testdata/connections.golden.json begins with this.
 		expect(museMessage('https://kheprios.com/mcp')).toMatch(
-			/^Create a custom connector named Khepri\. It is a remote MCP server using streamable HTTP at https:\/\/kheprios\.com\/mcp\. /
+			/^Create a custom connector named Rumosol\. It is a remote MCP server using streamable HTTP at https:\/\/kheprios\.com\/mcp\. /
 		);
 	});
 });

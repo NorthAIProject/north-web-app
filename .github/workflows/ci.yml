@@ -1,5 +1,5 @@
 # Checks every push and pull request; a push to main also deploys the Worker
-# that serves kheprios.com (docs/architecture/hosting-cloudflare.md).
+# that serves kheprios.com and rumosol.com (docs/architecture/hosting-cloudflare.md).
 #
 # The deploy needs two repository secrets: CLOUDFLARE_API_TOKEN (a token from
 # the "Edit Cloudflare Workers" template) and CLOUDFLARE_ACCOUNT_ID. Each
@@ -103,10 +103,12 @@ jobs:
         run: bunx wrangler deploy --message "${GITHUB_SHA::7}" --tag "${GITHUB_SHA::7}"
       - name: Smoke test
         run: |
-          for path in / /login /healthz; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "https://kheprios.com$path")
-            echo "$path $code"
-            [ "$code" = 200 ] || exit 1
+          for host in kheprios.com rumosol.com; do
+            for path in / /login /healthz; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://$host$path")
+              echo "$host$path $code"
+              [ "$code" = 200 ] || exit 1
+            done
           done
       # The beta Worker (wrangler.jsonc env.beta, ADR 0005): the same build on
       # its workers.dev URL, for trying experiments. Deployed after production

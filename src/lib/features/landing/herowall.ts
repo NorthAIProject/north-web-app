@@ -1,5 +1,5 @@
 // The hero's card wall (north-client web/landing/herowall.go): a fan of small
-// cards along the bottom of the hero, each a fragment of what Khepri keeps — a
+// cards along the bottom of the hero, each a fragment of what Rumosol keeps — a
 // memory, a streak, a check-in, a plan. Decorative, so it is aria-hidden and
 // holds nothing focusable. The geometry lives in app.css under .hero-wall.
 
@@ -29,6 +29,8 @@ export type WallCard = {
 	image?: string;
 	/** Image fills the card rather than sitting on it. */
 	cover?: boolean;
+	/** Dark ground in light mode: the mascot's orb washes out on ivory. */
+	plate?: boolean;
 };
 
 /** Every card the wall can show; wallFront and wallBack decide where each sits. */
@@ -48,14 +50,14 @@ export function wallDeck(t: T): WallCard[] {
 		{ kind: 'sleep', label: t('land.wall.sleep'), title: '84', body: '7h 32m', meta: t('land.wall.sleep.sub') },
 		{ kind: 'lift', label: t('land.wall.lift'), title: t('land.wall.lift.title'), meta: t('land.wall.lift.sub') },
 		{ kind: 'quote', body: t('land.wall.quote'), meta: t('land.wall.quote.meta') },
-		{ kind: 'image', label: t('land.wall.icon'), image: '/assets/brand/hero/khepri-app-icon.webp' },
+		{ kind: 'image', label: t('land.wall.icon'), image: '/assets/brand/hero/rumosol-app-icon.webp' },
 		{
 			kind: 'plan',
 			label: t('land.wall.plan'),
 			title: t('land.wall.plan.title'),
 			lines: [t('land.wall.plan.1'), t('land.wall.plan.2'), t('land.wall.plan.3')]
 		},
-		{ kind: 'image', label: t('land.wall.mascot'), image: '/assets/brand/hero/khepri-mascot.webp' },
+		{ kind: 'image', label: t('land.wall.mascot'), image: '/assets/brand/hero/rumosol-mascot.webp', plate: true },
 		{ kind: 'image', label: t('land.wall.poster'), image: '/assets/video/north-hero-poster.webp', cover: true },
 		{ kind: 'telegram', body: t('land.wall.tg.user'), meta: t('land.wall.tg.reply') }
 	];

@@ -28,7 +28,7 @@
 				     landing says the name in its own voice. Decorative to a screen
 				     reader; the navbar already names the product. -->
 				<img
-					src="/assets/brand/solar/khepri-emblem-light.svg"
+					src="/assets/brand/solar/rumosol-emblem-light.svg"
 					alt=""
 					width="72"
 					height="72"
@@ -36,7 +36,7 @@
 					fetchpriority="high"
 				/>
 				<img
-					src="/assets/brand/solar/khepri-emblem-dark.svg"
+					src="/assets/brand/solar/rumosol-emblem-dark.svg"
 					alt=""
 					width="72"
 					height="72"

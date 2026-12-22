@@ -1,5 +1,5 @@
 <!--
-	How to connect an AI assistant to Khepri over MCP. Public, so somebody can
+	How to connect an AI assistant to Rumosol over MCP. Public, so somebody can
 	read what connecting involves before signing up; the keys themselves are
 	made in /app/settings/connections. No tool list here: the assistant reads
 	that from the server once it is connected.

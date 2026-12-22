@@ -129,7 +129,7 @@ test('a write waits for approval; Yes runs it and the reply resumes', async ({ p
 	await signIn(page, user, `/app/chat/${id}`);
 
 	const card = page.getByTestId('approval-card');
-	await expect(card.getByText('Khepri wants to change something')).toBeVisible();
+	await expect(card.getByText('Rumosol wants to change something')).toBeVisible();
 	await expect(page.getByTestId('composer')).toHaveCount(0);
 	await card.getByRole('button', { name: 'Yes, go ahead' }).click();
 

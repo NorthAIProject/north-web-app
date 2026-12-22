@@ -1,6 +1,6 @@
 <!--
 	The document title and its link-preview twins (north-client layout.Base):
-	"Privacy · Khepri", or just "Khepri" for the home page.
+	"Privacy · Rumosol", or just "Rumosol" for the home page.
 -->
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';

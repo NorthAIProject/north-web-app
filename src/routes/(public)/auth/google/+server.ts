@@ -1,5 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { isApiError } from '#lib/api/errors.js';
+import { googleElsewhere } from '#lib/rumosol-exceptions.js';
 import { serverApi } from '#lib/server/api.js';
 import { googleRedirectUri, writeGoogleState } from '#lib/server/google.js';
 import { safeNext } from '#lib/server/redirect.js';
@@ -11,6 +12,9 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async (event) => {
 	const { url, locals, cookies } = event;
 	if (locals.session?.user) redirect(303, '/app');
+
+	const elsewhere = googleElsewhere(url);
+	if (elsewhere) redirect(303, elsewhere + url.pathname + url.search, { external: [elsewhere] });
 
 	const { data: start } = await serverApi(event)
 		.POST('/auth/google/start', { body: { redirectUri: googleRedirectUri(url) } })

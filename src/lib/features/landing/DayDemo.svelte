@@ -1,5 +1,5 @@
 <!--
-	What a day looks like inside Khepri, drawn as a static mock-up of the real
+	What a day looks like inside Rumosol, drawn as a static mock-up of the real
 	screen (north-client web/landing/product.templ dayDemo). Static on purpose —
 	no data, no script — so it renders instantly and never shows a visitor
 	someone else's numbers.
