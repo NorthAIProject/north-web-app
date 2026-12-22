@@ -4,7 +4,7 @@
 	the pressed button's name=action says what it asked for.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type ActionResult } from '$app/forms';
 	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
@@ -36,7 +36,16 @@
 		stated
 	} from './view.js';
 
-	let { view }: { view: MealReview } = $props();
+	type Props = {
+		view: MealReview;
+		/** Sentences about the file, shown above the plan. */
+		notes?: string[];
+		/** Takes the server's answer instead of the page it would lead to. */
+		onresult?: (result: ActionResult) => void | Promise<void>;
+		/** Passes over this plan, when another waits. */
+		onskip?: () => void;
+	};
+	let { view, notes = [], onresult, onskip }: Props = $props();
 	const i18n = useI18n();
 
 	const draft = $derived<MealDraft>(view.draft);
@@ -67,6 +76,11 @@
 		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('planimport.meal.heading')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('planimport.meal.intro')}</p>
 	</header>
+	{#each notes as note (note)}
+		<Alert.Root>
+			<Alert.Description>{note}</Alert.Description>
+		</Alert.Root>
+	{/each}
 	{#if view.error}
 		<Alert.Root variant="destructive">
 			<Alert.Description>{say(i18n, view.error)}</Alert.Description>
@@ -78,8 +92,9 @@
 		class="space-y-6"
 		use:enhance={() => {
 			busy = true;
-			return async ({ update }) => {
-				await update({ reset: false });
+			return async ({ result, update }) => {
+				if (onresult) await onresult(result);
+				else await update({ reset: false });
 				busy = false;
 			};
 		}}
@@ -356,7 +371,11 @@
 		{/if}
 
 		<div class="flex flex-wrap items-center justify-end gap-2">
-			<Button href="/app/nutrition/plans" variant="ghost">{i18n.t('planimport.cancel_import')}</Button>
+			{#if onskip}
+				<Button variant="ghost" onclick={onskip}>{i18n.t('planimport.skip')}</Button>
+			{:else}
+				<Button href="/app/nutrition/plans" variant="ghost">{i18n.t('planimport.cancel_import')}</Button>
+			{/if}
 			<Button type="submit" variant="outline" name="action" value="update" formnovalidate disabled={busy}>
 				{i18n.t('planimport.meal.recalculate')}
 			</Button>

@@ -1,4 +1,4 @@
-// Server side of the meal plan import pages (north-client
+// Server side of the plan import pages (north-client
 // internal/planimport/handler.go and generate_handler.go), over the JSON API.
 
 import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
@@ -7,6 +7,7 @@ import { isApiError } from '#lib/api/errors.js';
 import { apiWithBody, overageOf } from '#lib/features/nutrition/server.js';
 import type { components } from '#lib/api/generated/schema.js';
 import { applyMealAction, mealFromForm, normalize, type MealDraft } from './form.js';
+import type { ParsedPlans, PlanKind } from './queue.js';
 import { formText } from '#lib/forms.js';
 
 /**
@@ -33,8 +34,8 @@ export function messageOf(err: unknown): Message {
 	return { key: 'planimport.err.failed' };
 }
 
-/** POST /app/nutrition/import: read the uploaded file into a draft. */
-export async function parseUpload(event: RequestEvent) {
+/** POST /app/training/import and /app/nutrition/import: read whatever plans the uploaded file holds. */
+export async function parseUpload(event: RequestEvent, expected: PlanKind) {
 	const form = await event.request.formData();
 	const file = form.get('file');
 	if (!(file instanceof File) || file.size === 0 && !file.name) {
@@ -44,11 +45,13 @@ export async function parseUpload(event: RequestEvent) {
 	body.set('file', file, file.name);
 	try {
 		const { api } = apiWithBody(event);
-		const { data } = await api.POST('/nutrition/import/parse', {
+		const { data } = await api.POST('/plans/import/parse', {
+			params: { query: { expect: expected } },
 			body: body as never,
 			bodySerializer: (b: unknown) => b as FormData
 		});
-		return { review: { draft: normalize(data!) } satisfies MealReview };
+		const { workout, meal, unread } = data!;
+		return { found: { workout, meal: meal && { draft: normalize(meal) }, unread } satisfies ParsedPlans };
 	} catch (err) {
 		if (!isApiError(err)) throw err;
 		return fail(err.status || 500, { upload: { error: messageOf(err) } satisfies UploadRefusal });

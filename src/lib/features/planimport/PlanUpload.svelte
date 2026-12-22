@@ -1,6 +1,6 @@
 <!--
-	The meal plan upload page (north-client web/planimport/upload.templ,
-	UploadPage with Kind Meal). Choosing or dropping a file submits the form.
+	The plan upload page, for a plan of either kind. Choosing or dropping a file
+	submits the form.
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
@@ -11,16 +11,20 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { tf } from '#lib/features/nutrition/view.js';
 	import { useI18n } from '#lib/i18n/index.js';
+	import type { PlanKind } from './queue.js';
 	import type { Message } from './server.js';
 	import { say } from './view.js';
 
-	let { error }: { error?: Message } = $props();
+	let { expected, error }: { expected: PlanKind; error?: Message } = $props();
 	const i18n = useI18n();
 
 	// planimport.Accepted; the server checks the bytes either way.
 	const accept = '.pdf,.docx,.txt,.md,.csv,.tsv,.xlsx,.json,.jpg,.jpeg,.png,.webp,.heic,image/*';
 	// The literal headers internal/planimport matches: never translated.
-	const columns = 'day, meal, food, quantity, unit, protein, carbs, fat';
+	const workoutColumns = 'day, exercise, sets, reps, load, rest, notes';
+	const mealColumns = 'day, meal, food, quantity, unit, protein, carbs, fat';
+
+	const workout = $derived(expected === 'workout');
 
 	let over = $state(false);
 	let busy = $state(false);
@@ -38,10 +42,10 @@
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
 		<MonoLabel text={i18n.t('planimport.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('planimport.upload.title.meal')}</h1>
+		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('planimport.upload.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">
-			{i18n.t('planimport.upload.intro')}
-			{' ' + i18n.t('planimport.upload.intro.meal')}
+			{i18n.t('planimport.upload.intro.any')}
+			{' ' + i18n.t('planimport.upload.intro')}
 		</p>
 	</header>
 	{#if error}
@@ -54,7 +58,7 @@
 			<form
 				bind:this={formEl}
 				method="post"
-				action="/app/nutrition/import"
+				action={workout ? '/app/training/import' : '/app/nutrition/import'}
 				enctype="multipart/form-data"
 				ondragover={(e) => {
 					e.preventDefault();
@@ -102,10 +106,10 @@
 			</form>
 			<div class="text-muted-foreground space-y-1 text-xs">
 				<p>{i18n.t('planimport.upload.formats')}</p>
-				<p>{tf(i18n, 'planimport.upload.sheets', columns)}</p>
+				<p>{tf(i18n, 'planimport.upload.sheets', workoutColumns, mealColumns)}</p>
 				<p>{i18n.t('planimport.upload.blank')}</p>
 			</div>
 		</Card.Content>
 	</Card.Root>
-	<Button href="/app/nutrition/plans" variant="ghost">{i18n.t('planimport.cancel')}</Button>
+	<Button href={workout ? '/app/training' : '/app/nutrition/plans'} variant="ghost">{i18n.t('planimport.cancel')}</Button>
 </div>

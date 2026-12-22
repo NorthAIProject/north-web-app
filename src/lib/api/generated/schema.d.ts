@@ -841,6 +841,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/plans/import/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read whatever plans a file holds
+         * @description Writes nothing. The file decides whether it is a workout plan, a meal plan or both, so a client never asks. Each draft is the one its own importer returns and is saved by the same commit. A file that is neither is a 422 with the reason in fields.file.
+         */
+        post: operations["parsePlanImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/training/import/parse": {
         parameters: {
             query?: never;
@@ -8650,6 +8670,13 @@ export interface components {
             /** Format: uuid */
             planId: string;
         };
+        /** @description At least one of workout and meal is present. */
+        PlanImportDrafts: {
+            workout?: components["schemas"]["WorkoutImportDraft"];
+            meal?: components["schemas"]["MealImportDraft"];
+            /** @description Why the file's second plan could not be read, to show beside the first. Absent otherwise. */
+            unread?: string;
+        };
         WorkoutImportDraft: {
             name: string;
             days: components["schemas"]["WorkoutImportDay"][];
@@ -8674,6 +8701,8 @@ export interface components {
             notes: string;
             /** @description What reading the file noticed about this row. */
             flags?: string[];
+            /** @description The catalog exercise the name was read as. Send it back unchanged, or leave it out once the person changes the name. Without it, saving matches the name itself. */
+            catalogSlug?: string;
         };
         MealImportDraft: {
             name: string;
@@ -9528,8 +9557,8 @@ export interface components {
             name: string;
             weeksTotal: number;
             days: components["schemas"]["DaySummary"][];
-            /** @enum {string} */
-            source: "ai" | "edited";
+            /** @description ai or edited today. Open string on purpose: a closed enum here made one imported plan break the whole plan list ("Training did not load"). */
+            source: string;
             /** @description Where the plan came from: ai, edited or imported. Open-ended; treat an unknown value as edited. source stays within ai and edited for older clients, so an imported plan reports source edited. */
             origin?: string;
             /** Format: date-time */
@@ -9606,8 +9635,8 @@ export interface components {
             days: components["schemas"]["TrainingDay"][];
             /** @description Where the plan no longer fits its intake, in words for the person. */
             problems: string[];
-            /** @enum {string} */
-            source: "ai" | "edited";
+            /** @description ai or edited today. Open string on purpose: a closed enum here made one imported plan break the whole plan list ("Training did not load"). */
+            source: string;
             /** @description Where the plan came from: ai, edited or imported. Open-ended; treat an unknown value as edited. source stays within ai and edited for older clients, so an imported plan reports source edited. */
             origin?: string;
             /** Format: date-time */
@@ -9880,7 +9909,7 @@ export interface components {
         CheckInReply: {
             /** @description daily, or pattern when the note names a pattern in the person's check-ins. Open-ended; treat a value you do not know as daily. */
             kind: string;
-            /** @description At most two sentences and 200 characters, plain text. */
+            /** @description One or two sentences of plain text, usually under 200 characters and never over 280. */
             text: string;
         };
         CheckInMoment: {
@@ -12723,6 +12752,43 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             422: components["responses"]["ValidationError"];
+        };
+    };
+    parsePlanImport: {
+        parameters: {
+            query?: {
+                /** @description The kind to try first, workout or meal: the screen the file was picked from. A wrong guess costs time, never the import. */
+                expect?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description PDF (up to 20 pages), DOCX, TXT, MD, CSV, TSV, XLSX (first sheet), JSON, or a JPG, PNG, WEBP or HEIC photo. Up to 10 MB.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The drafts to review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanImportDrafts"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     parseWorkoutImport: {
