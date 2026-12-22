@@ -20,5 +20,7 @@ export const GET: RequestHandler = async (event) => {
 		if (isApiError(err) && err.status === 404) error(404, 'Not found.');
 		throw err;
 	}
-	redirect(302, authorizeUrl);
+	// Strava's consent page, built by north-client. SvelteKit refuses to leave
+	// the site without the flag.
+	redirect(302, authorizeUrl, { external: true });
 };
