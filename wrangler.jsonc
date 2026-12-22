@@ -20,7 +20,8 @@
 	// rumosol.com is the same site under its new name (2026-12), with the same
 	// Worker-less routes and www rule on its own zone. Both addresses serve the
 	// app; nothing redirects kheprios.com yet. NORTH_API_URL and GO_ORIGIN stay
-	// on kheprios.com, and so do the Worker's name and the passkey relying party.
+	// on kheprios.com; for a visit to rumosol.com src/lib/server/config.ts moves
+	// both to that zone. The Worker's name and the passkey relying party stay too.
 	"routes": [
 		{ "pattern": "kheprios.com/*", "zone_name": "kheprios.com" },
 		{ "pattern": "rumosol.com/*", "zone_name": "rumosol.com" }

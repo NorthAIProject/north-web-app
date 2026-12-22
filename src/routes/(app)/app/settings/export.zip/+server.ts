@@ -1,17 +1,23 @@
 import { error, redirect } from '@sveltejs/kit';
-import { apiBaseUrl } from '#lib/server/config.js';
+import { clientAddress } from '#lib/server/api.js';
 import type { RequestHandler } from './$types';
 
 // Go: export.Handler on GET /app/settings/export.zip. The archive streams
 // straight through from the API's GET /account/export; a spent quota answers
 // 429 with the API's message as plain text, as the Go page did.
-export const GET: RequestHandler = async ({ locals, fetch }) => {
+export const GET: RequestHandler = async (event) => {
+	const { locals, fetch } = event;
 	const token = locals.session?.token;
 	// Signed out goes to the login page, as everything under /app does.
 	if (!token) redirect(303, `/login?next=${encodeURIComponent('/app/settings/export.zip')}`);
 
-	const upstream = await fetch(`${apiBaseUrl()}/account/export`, {
-		headers: { Authorization: `Bearer ${token}`, Accept: 'application/zip' }
+	const address = clientAddress(event);
+	const upstream = await fetch(`${locals.apiBaseUrl}/account/export`, {
+		headers: {
+			Authorization: `Bearer ${token}`,
+			Accept: 'application/zip',
+			...(address ? { 'X-Real-IP': address } : {})
+		}
 	});
 	if (upstream.status === 429) {
 		let message = 'You have exported your data a few times just now. Try again shortly.';
