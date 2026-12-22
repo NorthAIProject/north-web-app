@@ -97,10 +97,10 @@
 		"/(public)/forgot-password": 317454,
 		"/(public)/i/[code]": 296258,
 		"/(public)/i/c/[code]": 296284,
-		"/(public)/login": 322577,
-		"/(public)/oauth/authorize": 327202,
+		"/(public)/login": 322288,
+		"/(public)/oauth/authorize": 327309,
 		"/(public)/reset-password": 317571,
-		"/(public)/signup": 326324
+		"/(public)/signup": 326035
 	},
-	"totalJs": 4963546
+	"totalJs": 4962705
 }
