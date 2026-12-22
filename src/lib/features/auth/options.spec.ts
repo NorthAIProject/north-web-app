@@ -22,12 +22,23 @@ describe('auth options', () => {
 		expect(await fetchAuthOptionsOrUnknown(down)).toBeNull();
 		expect(await fetchAuthOptionsOrUnknown(api(() => Promise.resolve({})))).toBeNull();
 		// The sign-in pages still read "unknown" as every optional method off.
-		expect(await fetchAuthOptions(down)).toEqual(noAuthOptions);
+		expect(await fetchAuthOptions(down, new URL('https://kheprios.com/login'))).toEqual(noAuthOptions);
 	});
 
 	it('hides password reset only when the API says it is off', () => {
 		expect(passwordResetOffered(on)).toBe(true);
 		expect(passwordResetOffered(off)).toBe(false);
 		expect(passwordResetOffered(null)).toBe(true);
+	});
+
+	it('hides passkeys on rumosol.com only', async () => {
+		const passkeysOn = api(() => Promise.resolve({ data: { ...on, passkey: true } }));
+		for (const [site, passkey] of [
+			['https://rumosol.com', false],
+			['https://kheprios.com', true],
+			['http://localhost:5173', true]
+		] as const) {
+			expect(await fetchAuthOptions(passkeysOn, new URL('/login', site))).toEqual({ ...on, passkey });
+		}
 	});
 });

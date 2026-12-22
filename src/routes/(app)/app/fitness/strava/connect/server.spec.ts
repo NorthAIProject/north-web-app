@@ -8,7 +8,8 @@ import { GET } from './+server.js';
 const consent = 'https://www.strava.com/oauth/authorize?client_id=1';
 
 describe('GET /app/fitness/strava/connect', () => {
-	it.each(['https://kheprios.com', 'https://rumosol.com'])(
+	// rumosol.com does not get this far yet: src/lib/rumosol-exceptions.spec.ts.
+	it.each(['https://kheprios.com', 'http://localhost:5173'])(
 		'leaves %s for Strava and comes back to the same address',
 		async (origin) => {
 			post.mockResolvedValue({ data: { authorizeUrl: consent } });

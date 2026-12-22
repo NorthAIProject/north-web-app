@@ -1,5 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { isApiError } from '#lib/api/errors.js';
+import { stravaElsewhere } from '#lib/rumosol-exceptions.js';
 import { serverApi } from '#lib/server/api.js';
 import type { RequestHandler } from './$types';
 
@@ -8,6 +9,8 @@ import type { RequestHandler } from './$types';
 // by the API against this person, so no cookie is needed here.
 export const GET: RequestHandler = async (event) => {
 	if (!event.locals.session) redirect(303, `/login?next=${encodeURIComponent(event.url.pathname)}`);
+	// The page says why before anyone leaves.
+	if (stravaElsewhere(event.url)) redirect(303, '/app/fitness/strava/elsewhere');
 	const callbackUrl = new URL('/app/fitness/strava/callback', event.url.origin).toString();
 	let authorizeUrl: string;
 	try {

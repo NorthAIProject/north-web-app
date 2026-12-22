@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
+	import { googleElsewhere } from '#lib/rumosol-exceptions.js';
 	import GoogleIcon from './GoogleIcon.svelte';
 	import OrDivider from './OrDivider.svelte';
 	import PasskeyButton from './PasskeyButton.svelte';
@@ -36,6 +38,9 @@
 				<GoogleIcon />
 				{i18n.t('auth.alt.google')}
 			</Button>
+			{#if googleElsewhere(page.url)}
+				<p class="text-xs text-muted-foreground">{i18n.t('auth.alt.google.elsewhere')}</p>
+			{/if}
 		{/if}
 		{#if showPasskey}
 			<PasskeyButton mode="login" label={i18n.t('auth.alt.passkey')} {next} {fields} onerror={onpasskeyerror} />

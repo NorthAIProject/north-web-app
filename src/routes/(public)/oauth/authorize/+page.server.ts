@@ -10,6 +10,7 @@ import {
 } from '#lib/server/oauth.js';
 import { writeSession } from '#lib/server/session.js';
 import { fetchAuthOptions } from '#lib/features/auth/options.js';
+import { googleElsewhere } from '#lib/rumosol-exceptions.js';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 import { formText } from '#lib/forms.js';
 
@@ -53,11 +54,14 @@ export const load: PageServerLoad = async (event) => {
 	}
 
 	const request = await loadRequest(event, requestId);
+	const authOptions = await fetchAuthOptions(api, url);
 	return {
 		request,
 		mode: url.searchParams.get('mode') === 'login' ? ('login' as const) : ('signup' as const),
 		email: locals.session?.user?.email ?? '',
-		authOptions: await fetchAuthOptions(api),
+		// The request is bound to this site by a cookie, so a Google round trip
+		// that ends on another site could not come back to it.
+		authOptions: googleElsewhere(url) ? { ...authOptions, google: false } : authOptions,
 		resume: resumePath(request.id)
 	};
 };
