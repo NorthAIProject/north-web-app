@@ -1,4 +1,4 @@
-// Khepri web (SvelteKit) on Cloudflare Workers with static assets.
+// Rumosol web (SvelteKit) on Cloudflare Workers with static assets.
 // Hosting plan, routing and cut-over: docs/architecture/hosting-cloudflare.md.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
@@ -17,7 +17,14 @@
 	// Worker-less routes (docs/architecture/hosting-cloudflare.md), so they never
 	// reach this Worker. www is not routed here: a zone redirect rule sends it to
 	// the apex, where the session cookie and the passkey relying party live.
-	"routes": [{ "pattern": "kheprios.com/*", "zone_name": "kheprios.com" }],
+	// rumosol.com is the same site under its new name (2026-12), with the same
+	// Worker-less routes and www rule on its own zone. Both addresses serve the
+	// app; nothing redirects kheprios.com yet. NORTH_API_URL and GO_ORIGIN stay
+	// on kheprios.com, and so do the Worker's name and the passkey relying party.
+	"routes": [
+		{ "pattern": "kheprios.com/*", "zone_name": "kheprios.com" },
+		{ "pattern": "rumosol.com/*", "zone_name": "rumosol.com" }
+	],
 	// The workers.dev URL stays up for trying a build.
 	"workers_dev": true,
 	"vars": {
