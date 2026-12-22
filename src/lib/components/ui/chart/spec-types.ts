@@ -22,7 +22,23 @@ export type ChartSpecDataset = {
 	fill?: boolean;
 	/** Dot radius on a line; 0 (the Go default) shows dots only on hover. */
 	pointRadius?: number;
+	/**
+	 * false draws this series as dots only, no line (Chart.js showLine): PR
+	 * markers over an e1RM line, raw weigh-ins under a trend. Setting it on
+	 * any series makes every series of a line chart read its own pointRadius,
+	 * borderWidth and borderColor instead of the first series'.
+	 */
+	showLine?: boolean;
 };
+
+/**
+ * A vertical rule at a point on the x axis: a plan change on an e1RM line.
+ * `at` is a label index and may fall between two (1.5 is halfway from the
+ * second label to the third); `label` is the short word drawn beside it.
+ * Line charts only. Rules are not in the hidden table: whoever adds them puts
+ * what they mean into the chart's `label`.
+ */
+export type ChartSpecRule = { at: number; label: string };
 
 /**
  * Every show* flag defaults to false, exactly like the Go struct's zero value
@@ -45,6 +61,8 @@ export type ChartSpec = {
 	yMin?: number;
 	yMax?: number;
 	beginAtZero?: boolean;
+	/** Vertical rules over a line chart (see ChartSpecRule). */
+	rules?: ChartSpecRule[];
 	/** The chart's title for screen readers; the series summary follows it. */
 	label?: string;
 	class?: string;

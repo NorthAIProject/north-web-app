@@ -245,7 +245,10 @@
 							{/if}
 						</div>
 						<p class="text-xs text-muted-foreground tabular-nums">
-							{i18n.tf('fitness.strength.best', kg(i18n, e.bestKg), kg(i18n, e.e1rmKg))}
+							<!-- 0: no set gives an estimate (over twelve reps, or bodyweight). -->
+							{e.e1rmKg > 0
+								? i18n.tf('fitness.strength.best', kg(i18n, e.bestKg), kg(i18n, e.e1rmKg))
+								: i18n.tf('fitness.strength.best.only', kg(i18n, e.bestKg))}
 						</p>
 					</li>
 				{/each}

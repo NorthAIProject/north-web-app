@@ -3649,6 +3649,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/training-stats/strength": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Each lift's estimated max over time, with its records marked
+         * @description The lifts trained on the most days, at most eight, each with the best estimated one-rep max of every training day in the window, which of those days were records, and the state the lift is in. The state is read by the rule GET /horizon reads `plateau` by, from the same series: Horizon shows where a lift is heading, this shows where it has been. The one difference is when a state appears. Horizon gives none until it can also forecast the lift (six sessions over four weeks, the last within three); here six sessions in the last six weeks are enough. So a lift can have a state here while Horizon still says insufficient, and the two never give different states. Estimated maxes count sets of twelve reps or fewer and credit up to four reps in reserve. A record day holds a set the records list counts as a personal record (the same rule as /lifts/stats and awards), judged over the last year whatever the window; the first set a lift is logged with is its baseline. Arithmetic, with no model call. Weights are kilograms whatever the person's units; only the sentences are written in their units. Every status and state is an open string.
+         */
+        get: operations["getTrainingStatsStrength"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/training-stats/strength/{key}/rep-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The heaviest set at each rep count for one lift
+         * @description The heaviest loaded working set done for exactly 1, 2 … 12 reps, over everything the person has logged. Warm-ups and bodyweight sets are left out; a drop set counts. When the same weight was done for the same reps more than once, the date is the first time. A rep count never done has no row.
+         */
+        get: operations["getTrainingStatsRepRecords"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/training-stats/body": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Body weight with its trend, and girth measurements
+         * @description Weight as one point per day weighed (the mean of that day's readings, from weights typed in, synced from any phone or scale, or entered with a progress check: the readings GET /horizon forecasts from), with the trend under the day-to-day noise and how fast that trend is moving. The trend is an exponentially weighted average that moves a tenth of the way toward each new reading; it is computed from before the window opens, so it is the same line whatever range is asked for. The rate needs five days weighed in the last two weeks, covering at least a week. Girths come from progress checks. Weights are kilograms and girths centimetres whatever the person's units; only the sentences are written in their units.
+         */
+        get: operations["getTrainingStatsBody"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/training-stats/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sets per muscle against the plan, push against pull, and weekly load
+         * @description Working sets per muscle for each of the last weeks, the running one included, beside what the plan asked of that muscle. A set counts 1 toward a muscle its exercise drives and 0.4 toward one that assists, done and planned alike, so both are fractional; the muscles card of /lifts/stats counts driven muscles only, in whole sets, and so reads differently. Planned sets come from the plan version in force that week at that week's volume (hold, build or deload), with a band of 0.8 to 1.2 times around them. A plan exercise that lists no muscles takes the catalog's; one the catalog does not know is left out of the planned figures and said so in the read. Weeks are Monday to Monday in the person's zone. Pairs count each working set once, by its exercise's first primary muscle: push is chest, delts, triceps, quads and calves; pull is lats, rhomboids, traps, biceps, forearms, hamstrings, glutes and erectors; upper is chest, delts, triceps, lats, rhomboids, traps, biceps, forearms, serratus and neck; lower is quads, hamstrings, glutes, calves, adductors and erectors; abs are on neither side of either. Load compares a week's working sets with the person's own 28-day weighted average and says nothing about what any amount of training does. The reads describe the last finished week. Arithmetic, with no model call. Nothing is recorded by reading. Every state, position and key is an open string.
+         */
+        get: operations["getTrainingStatsBalance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/training-stats/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The plan against what was done, week by week
+         * @description Planned and finished sessions for each of the last weeks, the running one included, counted the way GET /insights/training counts plan adherence, so the weeks add up to that figure over the same days. A week is on target when every planned session was done. Weeks counted are finished weeks whose plan asked for at least one session: a week that ended before the person's first plan, a rest week and the running week are left out rather than failed, and the week the first plan was written in counts from that day. Prescribed sets are the week's sets at its volume, from the plan version in force that week; a done set is a working set of the prescribed exercise or of the substitute it names, capped at the prescribed count for each exercise. Without a plan the answer is still 200, with hasPlan false and no weeks. Nothing is recorded by reading. Every state and kind is an open string.
+         */
+        get: operations["getTrainingStatsPlan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/training-stats/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What moved between a month and the one before
+         * @description At most five things that changed by more than their own noise between the month asked for and the month before it, biggest first, with no more than two from one family. A lift's best estimated max must move 2.5 percent (only lifts trained in both periods); a muscle's sets 2 a week on average; planned sessions done 10 percentage points (finished weeks, each in the month its Monday is in); trend weight 0.3 kilograms (the trend at the last weigh-in of each period). A month that is over is compared with the whole month before. The running month is compared over the same number of days from the start of the month before, or with the whole of it when it is shorter; the read says which. A month in which nothing passed its floor is ready with no items and says so; the list is never padded. Each change is a fact with a direction, not a verdict. Magnitudes are in kilograms whatever the person's units; only the sentences are written in their units. Sets and weigh-ins are read over the last year, so an older month has little to compare. Every family, direction, unit and state is an open string.
+         */
+        get: operations["getTrainingStatsChanges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/today/lighter": {
         parameters: {
             query?: never;
@@ -6632,6 +6752,253 @@ export interface components {
                 lastReps: number;
             }[];
         };
+        TrainingStatsStrengthPoint: {
+            /**
+             * Format: date
+             * @description The person's calendar date.
+             */
+            date: string;
+            /** @description The day's best estimated one-rep max, in kilograms. */
+            e1rmKg: number;
+            /** @description True on a day holding a personal record, by the same rule as the /lifts/stats records list. */
+            pr: boolean;
+        };
+        TrainingStatsLift: {
+            key: string;
+            name: string;
+            /** @description The catalog slug. Absent for a lift typed in by hand. */
+            slug?: string;
+            /** @description progressing, holding, plateau, sliding or insufficient, by the rule GET /horizon reads a lift's `plateau` by. An open string. */
+            status: string;
+            statusText: string;
+            /** @description Sessions since the lift's last record, or since its first session when it has had none. Counted over the last year, not the window. */
+            exposuresSincePr: number;
+            /** @description The trend over the last eight weeks, in percent of the estimated max per week. Null when state is needs_data. */
+            slopePctPerWeek: number | null;
+            /** @description ready or needs_data. An open string. Points are sent either way. */
+            state: string;
+            /** @description What is missing when state is needs_data; codes lift_sessions or lift_recent. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description The training days inside the window, oldest first. */
+            points: components["schemas"]["TrainingStatsStrengthPoint"][];
+            /** @description One sentence on what the chart shows, in the request's language and the person's units. */
+            read: string;
+        };
+        TrainingStatsStrength: {
+            /** @description The window the points cover; week, month, quarter or year. */
+            range: string;
+            /** @description metric or imperial; the units the sentences are written in. Numbers are always kilograms. */
+            units: string;
+            /** @description Most-trained first, at most eight. Empty when nothing has been logged. */
+            lifts: components["schemas"]["TrainingStatsLift"][];
+            /** @description The days the plan changed inside the window, oldest first. Empty without a plan. */
+            revisions: components["schemas"]["TrainingStatsRevision"][];
+        };
+        TrainingStatsRevision: {
+            /**
+             * Format: date
+             * @description The person's calendar date. A switch is dated to the Monday of the week it first shows in.
+             */
+            date: string;
+            /** @description generated (a new plan, written or imported), edited (a change to a plan; several on one day are one) or switched (going back to an older plan). An open string. */
+            kind: string;
+            /** @description The change in the request's language, naming the plan. */
+            text: string;
+        };
+        TrainingStatsMuscleDose: {
+            /** @description A muscle key, as in the exercise catalog. An open string. */
+            muscle: string;
+            label: string;
+            /** @description Working sets done, to one decimal place. */
+            sets: number;
+            /** @description 0.8 times planned. Null in a week with no plan. */
+            plannedLow: number | null;
+            /** @description Sets the plan asked of the muscle that week; 0 when it asked none. Null in a week with no plan. */
+            planned: number | null;
+            /** @description 1.2 times planned. Null in a week with no plan. */
+            plannedHigh: number | null;
+            /** @description Sets of the week before. */
+            previousSets: number;
+        };
+        TrainingStatsBalanceWeek: {
+            /**
+             * Format: date
+             * @description The week's Monday in the person's zone.
+             */
+            weekStart: string;
+            /** @description Every muscle trained or planned in any week returned, in the same order each week. */
+            muscles: components["schemas"]["TrainingStatsMuscleDose"][];
+        };
+        TrainingStatsPairSide: {
+            /** @description push, pull, upper or lower. An open string. */
+            key: string;
+            label: string;
+            /** @description Working sets, over the weeks returned, of exercises whose first primary muscle is on this side. */
+            sets: number;
+        };
+        TrainingStatsPair: {
+            /** @description push_pull or upper_lower. An open string. */
+            key: string;
+            a: components["schemas"]["TrainingStatsPairSide"];
+            b: components["schemas"]["TrainingStatsPairSide"];
+            /** @description The two counts and their ratio, beside the ratio of the plan as written when there is one. */
+            read: string;
+        };
+        TrainingStatsLoadWeek: {
+            /** Format: date */
+            weekStart: string;
+            /** @description Working sets in the week. */
+            sets: number;
+            /** @description A usual week's sets; seven times the 28-day weighted average of daily sets at the end of the week. 0 before the first set. */
+            baseline: number;
+        };
+        TrainingStatsLoad: {
+            /** @description ready or needs_data. An open string. Weekly is sent either way. */
+            state: string;
+            /** @description Code load_days when there are under 28 days of training history, load_recent when there are but none of the training is recent. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description The weeks returned, oldest first. */
+            weekly: components["schemas"]["TrainingStatsLoadWeek"][];
+            /** @description below, steady or above; the last finished week against its baseline, below under 0.8 times and above over 1.2 times. Empty when state is needs_data. An open string. */
+            position: string;
+            read: string;
+        };
+        TrainingStatsBalance: {
+            /** @description metric or imperial. */
+            units: string;
+            /** @description Oldest first, ending with the running week. */
+            weeks: components["schemas"]["TrainingStatsBalanceWeek"][];
+            /** @description push_pull, then upper_lower. */
+            pairs: components["schemas"]["TrainingStatsPair"][];
+            load: components["schemas"]["TrainingStatsLoad"];
+            /** @description Working sets, over the weeks returned, of exercises with no known muscles. They are in no muscle's count. */
+            unmappedSets: number;
+            /** @description ready or needs_data. An open string. */
+            state: string;
+            /** @description Code sets when no working set was logged in the weeks returned. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description One or more sentences on the last finished week, in the request's language. */
+            read: string;
+        };
+        TrainingStatsChange: {
+            /** @description What moved within the family; a lift's key, a muscle key, sessions or trend_weight. */
+            key: string;
+            /** @description strength, dose, adherence or body. An open string. */
+            family: string;
+            /** @description up or down. An open string. */
+            direction: string;
+            /** @description The size of the change in unit, never negative, to one decimal place. */
+            magnitude: number;
+            /** @description percent (of the earlier best estimated max), sets_per_week, points (percentage points of planned sessions) or kg. An open string. */
+            unit: string;
+            /** @description The change as a sentence, in the request's language and the person's units. */
+            text: string;
+        };
+        TrainingStatsChanges: {
+            /** @description The month compared, YYYY-MM. */
+            month: string;
+            /** @description metric or imperial. */
+            units: string;
+            /** @description ready or needs_data. ready with no items is a month much like the one before. An open string. */
+            state: string;
+            /** @description Code changes_data when nothing was measured in both periods. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description Biggest change first; at most five, at most two of a family. */
+            items: components["schemas"]["TrainingStatsChange"][];
+            /** @description Which stretches are compared, and whether anything moved. */
+            read: string;
+        };
+        TrainingStatsPlanWeek: {
+            /** Format: date */
+            weekStart: string;
+            /** @description Plan days in the week. 0 in a week with no plan. */
+            planned: number;
+            /** @description Plan days finished. */
+            done: number;
+            setsPrescribed: number;
+            /** @description Never more than setsPrescribed. */
+            setsDone: number;
+            /** @description True when planned is above 0 and done reaches it. */
+            onTarget: boolean;
+        };
+        TrainingStatsPlan: {
+            hasPlan: boolean;
+            /** @description ready or needs_data. An open string. */
+            state: string;
+            /** @description Code plan without a plan, plan_weeks before the first finished week on one. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description Oldest first, ending with the running week. Empty without a plan. */
+            weeks: components["schemas"]["TrainingStatsPlanWeek"][];
+            /** @description Finished sessions as a percentage of planned, over the weeks counted. Null when none are counted. */
+            sessionsPct: number | null;
+            /** @description Done sets as a percentage of prescribed, over the weeks counted. Null when nothing was prescribed in them. */
+            setsPct: number | null;
+            weeksOnTarget: number;
+            /** @description Finished weeks whose plan asked for at least one session. */
+            weeksCounted: number;
+            /** @description The days the plan changed inside the weeks returned, oldest first. */
+            revisions: components["schemas"]["TrainingStatsRevision"][];
+            read: string;
+        };
+        TrainingStatsRepRecord: {
+            /** @description 1 to 12. */
+            reps: number;
+            weightKg: number;
+            /**
+             * Format: date
+             * @description The day the weight was first done for these reps.
+             */
+            date: string;
+        };
+        TrainingStatsRepRecords: {
+            /** @description metric or imperial. Numbers are always kilograms. */
+            units: string;
+            key: string;
+            /** @description The name on the lift's newest set. */
+            name: string;
+            /** @description Fewest reps first. Empty for a lift with no loaded working set of twelve reps or fewer. */
+            rows: components["schemas"]["TrainingStatsRepRecord"][];
+        };
+        TrainingStatsWeightPoint: {
+            /** Format: date */
+            date: string;
+            kg: number;
+        };
+        TrainingStatsWeight: {
+            /** @description ready or needs_data. An open string. Raw and trend are sent either way. */
+            state: string;
+            /** @description What is missing when state is needs_data. Code weigh_ins when fewer than five days were weighed in the last two weeks, weigh_in_span when there are five but they cover under a week. Empty when ready. */
+            needs: components["schemas"]["HorizonNeed"][];
+            /** @description One point per day weighed inside the window; the mean of that day's readings. */
+            raw: components["schemas"]["TrainingStatsWeightPoint"][];
+            /** @description The trend on each of the days in raw. */
+            trend: components["schemas"]["TrainingStatsWeightPoint"][];
+            /** @description How fast the trend is moving now, in kilograms per week; negative when falling. Null when state is needs_data. */
+            ratePerWeekKg: number | null;
+            /** @description One sentence on what the chart shows, in the request's language and the person's units. */
+            read: string;
+        };
+        TrainingStatsGirthPoint: {
+            /** Format: date */
+            date: string;
+            cm: number;
+        };
+        TrainingStatsMeasurement: {
+            /** @description waist, hips, chest, thigh or arm. An open string. */
+            key: string;
+            label: string;
+            /** @description Oldest first; never empty. */
+            points: components["schemas"]["TrainingStatsGirthPoint"][];
+        };
+        TrainingStatsBody: {
+            /** @description The window the points cover; week, month, quarter or year. */
+            range: string;
+            /** @description metric or imperial; the units the sentences are written in. Numbers are always kilograms and centimetres. */
+            units: string;
+            weight: components["schemas"]["TrainingStatsWeight"];
+            /** @description One entry for each girth measured inside the window, in the order waist, hips, chest, thigh, arm. */
+            measurements: components["schemas"]["TrainingStatsMeasurement"][];
+        };
         LighterDay: {
             /** @description Ask now — a low morning, a session still to do, no answer yet. */
             offered: boolean;
@@ -7476,8 +7843,11 @@ export interface components {
             volumeKg: number;
             /** @description The heaviest set by estimated max, e.g. "105 kg × 5". Absent for bodyweight. */
             best?: string;
+            /** @description The best estimated one-rep max. Counts sets of twelve reps or fewer and credits up to four reps in reserve; 0 when no set gives an estimate. */
             e1rmKg: number;
+            /** @description Volume last time. Absent when the exercise was not done before with a load. */
             previousVolumeKg?: number;
+            /** @description Absent, with changeE1rmKg, unless both sessions give an estimate. */
             previousE1rmKg?: number;
             changeE1rmKg?: number;
         };
@@ -7497,19 +7867,23 @@ export interface components {
             reps: number;
             volumeKg: number;
             bestWeightKg: number;
+            /** @description The best estimated one-rep max. Counts sets of twelve reps or fewer and credits up to four reps in reserve; 0 when no set gives an estimate. */
             bestE1rmKg: number;
             /** Format: date */
             lastOn: string;
-            /** @description The best estimated max on each day it was trained, oldest first. */
+            /** @description The best estimated max on each day that gives one, oldest first. */
             trend: components["schemas"]["LiftDayValue"][];
         };
+        /** @description A set that raised its exercise's best estimated max. Judged by the adjusted estimate the forecast and the training stats use: only sets of twelve reps or fewer count, and up to four reps in reserve are credited as reps. A warm-up, a bodyweight set or a longer set never sets a record. */
         LiftRecord: {
             exerciseName: string;
             /** Format: date */
             date: string;
             weightKg: number;
             reps: number;
+            /** @description The set's adjusted estimated max. With reps in reserve logged it is higher than Epley's formula on the reps alone. */
             e1rmKg: number;
+            /** @description The adjusted estimated max it beat. */
             previousE1rmKg: number;
         };
         BodyMap: {
@@ -11019,6 +11393,8 @@ export interface components {
         };
     };
     parameters: {
+        /** @description The window to return: week (7 days), month (30), quarter (90) or year (12 calendar months), ending today in the person's zone. Anything else, or nothing, is quarter. The window only cuts the points sent; states, records, rates and reads are the same whatever it is. */
+        TrainingStatsRange: string;
         MCPRequestID: string;
         /** @description next for next week; this week otherwise. */
         WeekParam: "next";
@@ -16767,6 +17143,154 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HorizonNextSets"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    getTrainingStatsStrength: {
+        parameters: {
+            query?: {
+                /** @description The window to return: week (7 days), month (30), quarter (90) or year (12 calendar months), ending today in the person's zone. Anything else, or nothing, is quarter. The window only cuts the points sent; states, records, rates and reads are the same whatever it is. */
+                range?: components["parameters"]["TrainingStatsRange"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsStrength"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getTrainingStatsRepRecords: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The lift's key from GET /training-stats/strength — its catalog slug, or its name in lower case. */
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsRepRecords"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getTrainingStatsBody: {
+        parameters: {
+            query?: {
+                /** @description The window to return: week (7 days), month (30), quarter (90) or year (12 calendar months), ending today in the person's zone. Anything else, or nothing, is quarter. The window only cuts the points sent; states, records, rates and reads are the same whatever it is. */
+                range?: components["parameters"]["TrainingStatsRange"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsBody"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getTrainingStatsBalance: {
+        parameters: {
+            query?: {
+                /** @description How many weeks to return, ending with the running one. */
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsBalance"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    getTrainingStatsPlan: {
+        parameters: {
+            query?: {
+                /** @description How many weeks to return, ending with the running one. */
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsPlan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    getTrainingStatsChanges: {
+        parameters: {
+            query?: {
+                /** @description The month to read, YYYY-MM, in the person's zone. When absent, the current month, or the one before it during the current month's first six days. The current month asked for by name in those days needs data. A month that has not started is refused. */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingStatsChanges"];
                 };
             };
             401: components["responses"]["Unauthorized"];
