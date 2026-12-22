@@ -6,41 +6,36 @@ vi.mock('#lib/server/api.js', () => ({ serverApi: () => ({ POST: post }) }));
 import { GET as startGoogle } from '../routes/(public)/auth/google/+server.js';
 import { GET as connectStrava } from '../routes/(app)/app/fitness/strava/connect/+server.js';
 import { load as stravaPage } from '../routes/(app)/app/fitness/strava/elsewhere/+page.server.js';
-import { googleElsewhere, passkeysRefused, stravaElsewhere } from './rumosol-exceptions.js';
+import { stravaElsewhere } from './rumosol-exceptions.js';
 
 const event = (href: string, session?: object) =>
 	({ url: new URL(href), locals: { session }, cookies: { set: vi.fn<() => void>() } }) as never;
 
 describe('rumosol.com exceptions', () => {
 	it('apply to rumosol.com and nowhere else', () => {
-		const rumosol = new URL('https://rumosol.com/login');
-		expect([googleElsewhere(rumosol), stravaElsewhere(rumosol), passkeysRefused(rumosol)]).toEqual([
-			'https://kheprios.com',
-			'https://kheprios.com',
-			true
-		]);
+		expect(stravaElsewhere(new URL('https://rumosol.com/login'))).toBe('https://kheprios.com');
 		for (const site of [
 			'https://kheprios.com',
 			'http://localhost:5173',
 			'https://rumosol.com.evil.test'
 		]) {
-			const url = new URL(site);
-			expect([googleElsewhere(url), stravaElsewhere(url), passkeysRefused(url)]).toEqual([
-				'',
-				'',
-				false
-			]);
+			expect(stravaElsewhere(new URL(site))).toBe('');
 		}
 	});
 
-	it('sends Google sign-in to kheprios.com with next, before asking the API for anything', async () => {
+	it('starts Google sign-in on rumosol.com itself', async () => {
+		const consent = 'https://accounts.google.com/o/oauth2/auth?state=s';
+		post.mockResolvedValueOnce({ data: { state: 's', url: consent } });
 		await expect(async () =>
-			startGoogle(event('https://rumosol.com/auth/google?next=%2Fapp%2Fgoals'))
+			startGoogle(event('https://rumosol.com/auth/google'))
 		).rejects.toMatchObject({
-			status: 303,
-			location: 'https://kheprios.com/auth/google?next=%2Fapp%2Fgoals'
+			status: 302,
+			location: consent
 		});
-		expect(post).not.toHaveBeenCalled();
+		expect(post).toHaveBeenCalledWith('/auth/google/start', {
+			body: { redirectUri: 'https://rumosol.com/auth/google/callback' }
+		});
+		post.mockClear();
 	});
 
 	it('explains Strava before anyone leaves', async () => {

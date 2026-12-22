@@ -9,7 +9,7 @@ import { formText } from '#lib/forms.js';
 // GET /signup (Go: auth.Handler.showSignup).
 export const load: PageServerLoad = async (event) => {
 	if (event.locals.session?.user) redirect(303, '/app');
-	return { authOptions: await fetchAuthOptions(serverApi(event), event.url) };
+	return { authOptions: await fetchAuthOptions(serverApi(event)) };
 };
 
 // POST /signup (Go: auth.Handler.submitSignup): every field problem at once,
