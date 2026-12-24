@@ -11,7 +11,7 @@ async function settle(request: APIRequestContext, user: TestUser) {
 test('overview renders the command center and its panels', async ({ page, request }) => {
 	const user = await createUser(request, { name: 'Ana Overview' });
 	await signIn(page, user, '/app/overview');
-	await expect(page).toHaveTitle(/Overview · Khepri/);
+	await expect(page).toHaveTitle(/Overview · Rumosol/);
 	await expect(page.getByRole('heading', { name: 'Hello, Ana' })).toBeVisible();
 	await expect(page.getByRole('navigation', { name: 'Time period' })).toBeVisible();
 	await expect(page.getByText('Briefing', { exact: true })).toBeVisible();

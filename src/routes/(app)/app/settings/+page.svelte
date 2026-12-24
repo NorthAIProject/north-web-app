@@ -72,7 +72,7 @@
 
 	<YourDataCard email={data.profile.email} deleteError={failed('delete')?.message ?? ''} />
 
-	<!-- The one place about Khepri rather than the person; it sits last. -->
+	<!-- The one place about Rumosol rather than the person; it sits last. -->
 	<Card.Root class="border-hairline bg-surface">
 		<Card.Content>
 			<div class="flex items-center gap-4">

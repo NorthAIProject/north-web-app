@@ -1,11 +1,11 @@
 <!--
-	Asks before Khepri changes anything (Go: ApprovalCard). One create_watch
+	Asks before Rumosol changes anything (Go: ApprovalCard). One create_watch
 	whose arguments parse reads as a standing task; anything else shows the
 	calls in words.
 
 	The tools run inside the decide request, which can take minutes for a new
 	training plan, and finish server-side even if this request is dropped.
-	So while it runs both buttons are disabled and the header says Khepri is
+	So while it runs both buttons are disabled and the header says Rumosol is
 	at work; and if the request fails without an answer (a timeout, a dropped
 	connection) or answers that the approval is already being resolved, the
 	card keeps polling the conversation until the turn has moved on, then the

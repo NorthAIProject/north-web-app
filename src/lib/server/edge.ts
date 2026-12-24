@@ -6,7 +6,8 @@
 //
 // Prefixes are matched exactly, because neighbours belong to SvelteKit:
 // /api/<x> is this app's proxy, /oauth/authorize is the consent page, and
-// /.well-known/apple-app-site-association is served here.
+// /.well-known/apple-app-site-association and /.well-known/webauthn are
+// served here.
 
 const goExact = new Set(['/mcp', '/healthz', '/oauth/token', '/oauth/register', '/oauth/revoke']);
 

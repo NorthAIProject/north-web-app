@@ -34,14 +34,14 @@ test('upload a clip, watch it, then read the result', async ({ page, request }) 
 	await page.locator('#video').setInputFiles(clip);
 	await page.getByRole('button', { name: 'Analyse my form' }).click();
 	await page.waitForURL(/\/app\/form\/[0-9a-f-]{36}$/);
-	await expect(page.getByText('Khepri is watching your set.')).toBeVisible();
+	await expect(page.getByText('Rumosol is watching your set.')).toBeVisible();
 	await expect(page.locator('video')).toHaveAttribute('src', /north-media/);
 
 	// The worker finishes; the page notices on its next poll without a reload.
 	const id = page.url().split('/').pop()!;
 	sql(`UPDATE form_analyses SET status='done', analysis='${JSON.stringify(finished)}'::jsonb WHERE id='${id}'`);
 	await expect(page.getByRole('heading', { name: 'Goblet squat' })).toBeVisible({ timeout: 10_000 });
-	await expect(page.getByText('What Khepri saw')).toBeVisible();
+	await expect(page.getByText('What Rumosol saw')).toBeVisible();
 	await expect(page.getByText('Clear footage')).toHaveCount(0);
 	await expect(page.getByText('2 things to work on')).toBeVisible();
 	await expect(page.getByText('Fix before adding load')).toBeVisible();
@@ -86,7 +86,7 @@ test('failed and unclear analyses say so', async ({ page, request }) => {
 	sql(`UPDATE form_analyses SET status='done', error='', analysis='${JSON.stringify(unclear)}'::jsonb WHERE id='${id}'`);
 	await page.goto(`/app/form/${id}`);
 	await expect(page.getByText('Unclear footage')).toBeVisible();
-	await expect(page.getByText('Khepri could not see the movement clearly enough')).toBeVisible();
+	await expect(page.getByText('Rumosol could not see the movement clearly enough')).toBeVisible();
 });
 
 test('a file that is not a video is refused with the reason', async ({ page, request }) => {
@@ -94,7 +94,7 @@ test('a file that is not a video is refused with the reason', async ({ page, req
 	await signIn(page, user, '/app/form');
 	await page.locator('#video').setInputFiles({ name: 'notes.mp4', mimeType: 'video/mp4', buffer: Buffer.from('not a video at all') });
 	await page.getByRole('button', { name: 'Analyse my form' }).click();
-	await expect(page.getByText('That does not look like a video Khepri can read.')).toBeVisible();
+	await expect(page.getByText('That does not look like a video Rumosol can read.')).toBeVisible();
 	await expect(page).toHaveURL(/\/app\/form$/);
 });
 

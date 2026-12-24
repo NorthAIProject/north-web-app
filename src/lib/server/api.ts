@@ -1,6 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { createApi, type Api } from '#lib/api/client.js';
-import { apiBaseUrl } from './config';
 
 type ApiEvent = Pick<RequestEvent, 'fetch' | 'locals'> &
 	Partial<Pick<RequestEvent, 'getClientAddress'>>;
@@ -9,7 +8,9 @@ type ApiEvent = Pick<RequestEvent, 'fetch' | 'locals'> &
 export function serverApi(event: ApiEvent): Api {
 	return createApi({
 		fetch: event.fetch,
-		baseUrl: apiBaseUrl(),
+		// From locals, not event.url: a load that reads the URL runs again on every
+		// navigation, and nearly every load comes through here.
+		baseUrl: event.locals.apiBaseUrl,
 		token: event.locals.session?.token,
 		locale: event.locals.locale,
 		clientAddress: clientAddress(event)

@@ -5,7 +5,7 @@
 
 /** What a shared invite says before its link (Go: inviteText). */
 export const inviteText =
-	"I'm using Khepri to keep my goals, training and check-ins going. Join me:";
+	"I'm using Rumosol to keep my goals, training and check-ins going. Join me:";
 
 export type ShareLinks = { x: string; facebook: string };
 

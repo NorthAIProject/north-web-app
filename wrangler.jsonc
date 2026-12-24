@@ -1,4 +1,4 @@
-// Khepri web (SvelteKit) on Cloudflare Workers with static assets.
+// Rumosol web (SvelteKit) on Cloudflare Workers with static assets.
 // Hosting plan, routing and cut-over: docs/architecture/hosting-cloudflare.md.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
@@ -17,7 +17,15 @@
 	// Worker-less routes (docs/architecture/hosting-cloudflare.md), so they never
 	// reach this Worker. www is not routed here: a zone redirect rule sends it to
 	// the apex, where the session cookie and the passkey relying party live.
-	"routes": [{ "pattern": "kheprios.com/*", "zone_name": "kheprios.com" }],
+	// rumosol.com is the same site under its new name (2026-12), with the same
+	// Worker-less routes and www rule on its own zone. Both addresses serve the
+	// app; nothing redirects kheprios.com yet. NORTH_API_URL and GO_ORIGIN stay
+	// on kheprios.com; for a visit to rumosol.com src/lib/server/config.ts moves
+	// both to that zone. The Worker's name and the passkey relying party stay too.
+	"routes": [
+		{ "pattern": "kheprios.com/*", "zone_name": "kheprios.com" },
+		{ "pattern": "rumosol.com/*", "zone_name": "rumosol.com" }
+	],
 	// The workers.dev URL stays up for trying a build.
 	"workers_dev": true,
 	"vars": {
@@ -31,15 +39,15 @@
 		"APPLE_BUNDLE_ID": "com.fernandocorreia.khepri,com.fernandocorreia.khepri.beta",
 		"POSTHOG_HOST": "https://eu.i.posthog.com",
 		// POSTHOG_API_KEY is set per environment (it is public, but differs by project).
-		// The 3D emblem (login) and mascot (onboarding), ADRs 0005 and 0006.
-		// Promoted to production 2026-11-13; empty turns either off.
-		"EMBLEM_3D_MODEL_URL": "/assets/models/emblem-47d19e3b.glb",
-		"MASCOT_3D_MODEL_URL": "/assets/models/mascot-03301e1f.glb"
+		// The 3D emblem (login) and mascot (onboarding), ADRs 0005 and 0006, are
+		// retired (both ADRs superseded): empty keeps the flat emblem and mascot.
+		"EMBLEM_3D_MODEL_URL": "",
+		"MASCOT_3D_MODEL_URL": ""
 	},
 	"env": {
 		// The beta channel (ADR 0005): the same build as production on its own
 		// workers.dev URL, no custom domain. It exists to try experiments on a
-		// device before production sees them; today the 3D emblem and mascot.
+		// device before production sees them.
 		// Vars are not inherited from the top level, so they are repeated here.
 		// No POSTHOG_API_KEY: beta reports nothing.
 		"beta": {
@@ -52,10 +60,9 @@
 				"APPLE_TEAM_ID": "84X9WYBF36",
 				"APPLE_BUNDLE_ID": "com.fernandocorreia.khepri,com.fernandocorreia.khepri.beta",
 				"POSTHOG_HOST": "https://eu.i.posthog.com",
-				// static/assets/models/README.md says how to cut a new one.
-				"EMBLEM_3D_MODEL_URL": "/assets/models/emblem-47d19e3b.glb",
-				// The 3D mascot on /app/onboarding (ADR 0006).
-				"MASCOT_3D_MODEL_URL": "/assets/models/mascot-03301e1f.glb"
+				// Retired like production's (ADRs 0005 and 0006 superseded).
+				"EMBLEM_3D_MODEL_URL": "",
+				"MASCOT_3D_MODEL_URL": ""
 			}
 		}
 	}

@@ -68,12 +68,12 @@ test('onboarding: completes and lands on the done page, as Go does', async ({ pa
 
 	await page.getByText('Fitness', { exact: true }).click();
 	await page.getByLabel('One goal you are working toward right now').fill('Run 5k');
-	await page.getByRole('button', { name: 'Start with Khepri' }).click();
+	await page.getByRole('button', { name: 'Start with Rumosol' }).click();
 
 	await expect(page).toHaveURL(/\/app\/onboarding\/done/);
-	await expect(page.getByText('Khepri knows where to start, Ana')).toBeVisible();
+	await expect(page.getByText('Rumosol knows where to start, Ana')).toBeVisible();
 	await expect(
-		page.getByRole('link', { name: 'Read what Khepri said' }).or(page.getByRole('button', { name: 'Talk to Khepri' }))
+		page.getByRole('link', { name: 'Read what Rumosol said' }).or(page.getByRole('button', { name: 'Talk to Rumosol' }))
 	).toBeVisible();
 
 	// Finished: the questionnaire is gone and the app opens.
@@ -107,7 +107,7 @@ test('forgot password: the same success copy for any address', async ({ page, re
 	await page.getByLabel('Email').fill(user.email);
 	await page.getByRole('button', { name: 'Send reset link' }).click();
 	await expect(page.getByText('If an account exists for that address, we sent a reset link.')).toBeVisible();
-	await expect(page.getByText(/Check your inbox for a message from Khepri/)).toBeVisible();
+	await expect(page.getByText(/Check your inbox for a message from Rumosol/)).toBeVisible();
 });
 
 test('reset password: the emailed link path renders, and a bad token is refused', async ({ page }) => {

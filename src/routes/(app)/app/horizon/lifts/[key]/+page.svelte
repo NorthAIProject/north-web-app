@@ -9,6 +9,7 @@
 	import FanChart from '#lib/features/horizon/FanChart.svelte';
 	import { fan } from '#lib/features/horizon/fan.js';
 	import { weeksAhead } from '#lib/features/horizon/view.js';
+	import { strengthLiftHref } from '#lib/features/insights/strength/links.js';
 	import { localToday } from '#lib/features/progress/view.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
@@ -48,6 +49,11 @@
 		{#if ready && lift.plateauText}
 			<p class="mt-1 text-sm text-muted-foreground">{lift.plateauText}</p>
 		{/if}
+		<a
+			href={strengthLiftHref(data.lift.key)}
+			class="mt-2 inline-flex min-h-6 items-center rounded-sm text-sm text-signal-text underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+			data-testid="horizon-lift-stats">{i18n.t('horizon.lift.stats')}</a
+		>
 	</header>
 
 	<section class="rounded-2xl border border-hairline bg-surface p-5">

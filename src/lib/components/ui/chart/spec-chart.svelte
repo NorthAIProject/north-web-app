@@ -8,6 +8,9 @@
 	<SpecChart {...bar('insights-body-water', 'Water', labels, values)} />
 
 	Bars and lines only: those are the only variants Go's viz builders made.
+	A line series with showLine: false is drawn as dots alone (PR markers,
+	raw weigh-ins); then every series takes its own radius and stroke. A
+	line chart can also carry labelled vertical rules (plan changes).
 
 	The chart is role="img", named by `label` (optional title) plus a sentence
 	per series computed from the data; a visually hidden table before it
@@ -42,6 +45,7 @@
 		yMin,
 		yMax,
 		beginAtZero = true,
+		rules = [],
 		label,
 		class: className = ''
 	}: ChartSpec = $props();
@@ -95,6 +99,10 @@
 	const strokeWidth = $derived(first?.borderWidth || 2);
 	const pointRadius = $derived(first?.pointRadius ?? 0);
 	const filled = $derived(data.datasets.some((d) => d.fill));
+	// Dots-only series: every series is drawn with its own marks, by a
+	// component loaded on demand (spec-line-marked.svelte says why).
+	const perSeries = $derived(data.datasets.some((d) => d.showLine === false) || rules.length > 0);
+	const loadMarked = () => import('./spec-line-marked.svelte');
 
 	// Chart.js filled a `min-h-48` box; LayerChart needs a definite height
 	// (its root is height:100%), so a min-height alone also becomes the height.
@@ -111,23 +119,26 @@
 </script>
 
 {#if data.labels.length > 0 && data.datasets.length > 0}
-	<table class="sr-only">
-		{#if label}<caption>{label}</caption>{/if}
-		<thead>
-			<tr>
-				<td></td>
-				{#each data.datasets as d, j (j)}<th scope="col">{d.label || `${j + 1}`}</th>{/each}
-			</tr>
-		</thead>
-		<tbody>
-			{#each data.labels as rowLabel, i (i)}
+	<!-- A table ignores width: 1px and spreads to its content, so the hidden box is a div. -->
+	<div class="sr-only">
+		<table>
+			{#if label}<caption>{label}</caption>{/if}
+			<thead>
 				<tr>
-					<th scope="row">{rowLabel}</th>
-					{#each data.datasets as d, j (j)}<td>{cellText(i18n, d.data[i])}</td>{/each}
+					<td></td>
+					{#each data.datasets as d, j (j)}<th scope="col">{d.label || `${j + 1}`}</th>{/each}
 				</tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#each data.labels as rowLabel, i (i)}
+					<tr>
+						<th scope="row">{rowLabel}</th>
+						{#each data.datasets as d, j (j)}<td>{cellText(i18n, d.data[i])}</td>{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 {/if}
 <ChartContainer
 	{id}
@@ -186,6 +197,26 @@
 				<ChartTooltip />
 			{/snippet}
 		</AreaChart>
+	{:else if perSeries}
+		{#await loadMarked() then { default: MarkedLine }}
+			<MarkedLine
+				datasets={data.datasets}
+				labels={data.labels}
+				{rules}
+				{colourOf}
+				{curve}
+				data={rows}
+				{series}
+				{yDomain}
+				yNice={yDomain === undefined}
+				{yBaseline}
+				{axis}
+				{grid}
+				{legend}
+				{padding}
+				props={axisProps}
+			/>
+		{/await}
 	{:else}
 		<LineChart
 			data={rows}

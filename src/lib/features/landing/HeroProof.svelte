@@ -145,7 +145,7 @@
 							<span class="text-muted-foreground text-xs">{t.date}</span>
 							<span class="text-muted-foreground text-xs">{t.surface}</span>
 							{#if !t.fromUser}
-								<span class="text-xs text-agent">Khepri</span>
+								<span class="text-xs text-agent">Rumosol</span>
 							{/if}
 						</div>
 						<p class="mt-1.5 text-sm leading-relaxed text-foreground/90">{t.body}</p>

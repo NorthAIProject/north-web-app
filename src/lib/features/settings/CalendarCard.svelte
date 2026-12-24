@@ -1,6 +1,6 @@
 <!--
-	Khepri reaching somebody's own calendar over MCP (Go: settings.calendarCard).
-	The outbound direction: a credential Khepri uses to call out.
+	Rumosol reaching somebody's own calendar over MCP (Go: settings.calendarCard).
+	The outbound direction: a credential Rumosol uses to call out.
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';

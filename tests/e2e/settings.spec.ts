@@ -108,7 +108,7 @@ test('notifications, defaults and diets save', async ({ page, request }) => {
 test('connections: create shows the token once, status, revoke', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/settings/connections');
-	await expect(page.getByRole('heading', { level: 1, name: 'Agent connections' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Connect your AI assistant' })).toBeVisible();
 	await expect(page.getByText('Nothing connected yet.')).toBeVisible();
 	await page.screenshot({ path: `${shots}/settings-connections.png`, fullPage: true });
 

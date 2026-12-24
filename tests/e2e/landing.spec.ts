@@ -6,7 +6,7 @@ import { createUser, signIn, webUrl } from './helpers';
 
 test('landing renders for a visitor with signup calls to action', async ({ page }) => {
 	await page.goto('/');
-	await expect(page).toHaveTitle('Khepri');
+	await expect(page).toHaveTitle('Rumosol');
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Most AI forgets you by Tuesday.');
 	// Hero and final CTA both send a stranger to sign up.
 	const create = page.getByRole('link', { name: 'Create your account' });
@@ -17,8 +17,9 @@ test('landing renders for a visitor with signup calls to action', async ({ page 
 	await expect(page.locator('footer a[href="/privacy"]')).toBeVisible();
 	await expect(page.getByLabel('Language')).toBeVisible();
 	// Link previews.
-	await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Khepri');
-	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://kheprios.com/assets/brand/og-card.png');
+	await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Rumosol');
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rumosol.com/');
+	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://rumosol.com/assets/brand/og-card.png');
 	await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
 	// The hero wall: 14 back + 15 front cards, plus the two-card phone pair.
 	await expect(page.locator('.hero-wall-slot')).toHaveCount(31);
@@ -29,7 +30,7 @@ test('landing tells a signed-in visitor to open the app', async ({ page, request
 	await signIn(page, user);
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Create your account' })).toHaveCount(0);
-	const open = page.getByRole('main').getByRole('link', { name: 'Open Khepri' });
+	const open = page.getByRole('main').getByRole('link', { name: 'Open Rumosol' });
 	await expect(open.first()).toHaveAttribute('href', '/app');
 	// Every plan button and the setter CTA also lead back into the app.
 	await expect(page.getByRole('link', { name: 'Start free' })).toHaveCount(0);

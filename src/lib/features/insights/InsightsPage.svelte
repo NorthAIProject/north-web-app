@@ -22,13 +22,21 @@
 		title,
 		active,
 		range,
+		intro,
 		hrefFor,
 		children,
 		after
 	}: {
 		title: string;
 		active: SectionKey;
-		range: RangeView;
+		/**
+		 * The range the panels read, with its selector in the header. A page
+		 * whose panels read different windows leaves it out, gives an intro of
+		 * its own, and places the selector beside the panels it controls.
+		 */
+		range?: RangeView;
+		/** The line under the title; defaults to the range's ("How it has been going, …"). */
+		intro?: string;
 		/** The page URL for a range option; defaults to this path + ?range=. */
 		hrefFor?: (key: string) => string;
 		children: Snippet;
@@ -48,16 +56,18 @@
 			<div>
 				<h1 class="text-2xl font-medium tracking-tight">{title}</h1>
 				<p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
-					{i18n.tf('insights.intro', range.label)}
+					{intro ?? (range ? i18n.tf('insights.intro', range.label) : '')}
 				</p>
 			</div>
-			<RangeTabs
-				label={i18n.t('insights.nav.period')}
-				value={range.key}
-				options={range.options}
-				hrefFor={optionHref}
-				class="-mx-1"
-			/>
+			{#if range}
+				<RangeTabs
+					label={i18n.t('insights.nav.period')}
+					value={range.key}
+					options={range.options}
+					hrefFor={optionHref}
+					class="-mx-1"
+				/>
+			{/if}
 		</div>
 		<nav aria-label={i18n.t('insights.nav.sections')} class="-mx-1 flex gap-1 overflow-x-auto">
 			{#each sections as s (s.key)}

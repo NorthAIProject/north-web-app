@@ -2,6 +2,7 @@
 
 import type { Component } from 'svelte';
 import BrainIcon from '@lucide/svelte/icons/brain';
+import ChartSplineIcon from '@lucide/svelte/icons/chart-spline';
 import DumbbellIcon from '@lucide/svelte/icons/dumbbell';
 import FootprintsIcon from '@lucide/svelte/icons/footprints';
 import GaugeIcon from '@lucide/svelte/icons/gauge';
@@ -22,6 +23,7 @@ export type SectionKey =
 	| 'mind'
 	| 'progress'
 	| 'training'
+	| 'strength'
 	| 'nutrition'
 	| 'sleep'
 	| 'cardio'
@@ -38,6 +40,7 @@ export const sections: Section[] = [
 	{ key: 'mind', href: '/app/insights/mind', icon: BrainIcon },
 	{ key: 'progress', href: '/app/insights/progress', icon: TargetIcon },
 	{ key: 'training', href: '/app/insights/training', icon: DumbbellIcon },
+	{ key: 'strength', href: '/app/insights/strength', icon: ChartSplineIcon },
 	{ key: 'nutrition', href: '/app/insights/nutrition', icon: UtensilsIcon },
 	{ key: 'sleep', href: '/app/insights/sleep', icon: MoonIcon },
 	{ key: 'cardio', href: '/app/insights/cardio', icon: FootprintsIcon },

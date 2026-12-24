@@ -200,7 +200,10 @@ export async function runPasskey(run: PasskeyRun): Promise<string> {
 
 /** The message to show for a failed ceremony (passkey.js's catch). */
 export function passkeyErrorMessage(err: unknown): string {
-	if (err && typeof err === 'object' && (err as { name?: string }).name === 'NotAllowedError') return 'Passkey was cancelled.';
+	const name = err && typeof err === 'object' ? (err as { name?: string }).name : undefined;
+	if (name === 'NotAllowedError') return 'Passkey was cancelled.';
+	// Passkeys belong to kheprios.com; a browser without related origins refuses them on rumosol.com.
+	if (name === 'SecurityError') return 'This browser cannot use passkeys on this address. Sign in another way.';
 	if (err instanceof Error && err.message) return err.message;
 	return 'Passkey failed. Please try again.';
 }

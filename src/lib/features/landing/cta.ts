@@ -14,7 +14,7 @@ export function cta(signedIn: boolean, t: T): Cta {
 
 /**
  * A pricing card keeps its own wording for strangers — "Start free", "Go Pro" —
- * and says "Open Khepri" to a signed-in visitor, for whom every plan button
+ * and says "Open Rumosol" to a signed-in visitor, for whom every plan button
  * otherwise reads like a second signup.
  */
 export function planCta(signedIn: boolean, label: string, t: T): string {

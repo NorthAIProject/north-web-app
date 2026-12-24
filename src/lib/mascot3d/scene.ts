@@ -4,8 +4,8 @@
  * Loaded with a dynamic import from mount.ts after first paint, never on the
  * server. Motion comes from mascot-motion.ts (pure data and arithmetic); this
  * file only applies the values to the model's joint nodes (Mascot_body,
- * Mascot_core, Mascot_head, Mascot_eyes, Mascot_pupils; see
- * scripts/brand/mascot_3d.py). ADR 0006 has the rules.
+ * Mascot_core, Mascot_head, Mascot_eyes, Mascot_pupils). ADR 0006 (superseded)
+ * has the rules.
  */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';

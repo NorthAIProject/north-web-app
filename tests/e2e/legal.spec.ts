@@ -4,9 +4,9 @@ import { webUrl } from './helpers';
 // The policies (north-client web/legal): public, English in every language.
 
 for (const [path, title, heading] of [
-	['/privacy', 'Privacy · Khepri', 'Privacy policy'],
-	['/terms', 'Terms · Khepri', 'Terms of service'],
-	['/facebook-data', 'Facebook data · Khepri', 'Your Facebook data in Khepri']
+	['/privacy', 'Privacy · Rumosol', 'Privacy policy'],
+	['/terms', 'Terms · Rumosol', 'Terms of service'],
+	['/facebook-data', 'Facebook data · Rumosol', 'Your Facebook data in Rumosol']
 ] as const) {
 	test(`${path} renders signed out`, async ({ page }) => {
 		await page.goto(path);

@@ -15,7 +15,7 @@
 
 	// Go: web/mcpauth/consent.templ + account.templ. The one page that is an
 	// advertisement, a signup form and an install step at once: somebody who
-	// never heard of Khepri pasted its MCP URL into their agent.
+	// never heard of Rumosol pasted its MCP URL into their agent.
 	let { data, form }: PageProps = $props();
 	const i18n = useI18n();
 

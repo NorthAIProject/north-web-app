@@ -4,7 +4,7 @@
 	on every Remove; here the draft lives in the page, and only Save posts it.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type ActionResult } from '$app/forms';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -16,7 +16,17 @@
 	import type { WorkoutDraft } from './types.js';
 	import { WEEKDAYS } from './weekday.js';
 
-	let { draft: initial, error = '' }: { draft: WorkoutDraft; error?: string } = $props();
+	type Props = {
+		draft: WorkoutDraft;
+		error?: string;
+		/** Sentences about the file, shown above the plan. */
+		notes?: string[];
+		/** Takes the server's answer instead of the page it would lead to. */
+		onresult?: (result: ActionResult) => void | Promise<void>;
+		/** Passes over this plan, when another waits. */
+		onskip?: () => void;
+	};
+	let { draft: initial, error = '', notes = [], onresult, onskip }: Props = $props();
 	const i18n = useI18n();
 
 	// svelte-ignore state_referenced_locally
@@ -61,6 +71,11 @@
 			<p class="text-muted-foreground mt-2 text-sm">{i18n.t('planimport.workout.no_sets')}</p>
 		{/if}
 	</header>
+	{#each notes as note (note)}
+		<Alert.Root>
+			<Alert.Description>{note}</Alert.Description>
+		</Alert.Root>
+	{/each}
 	{#if error}
 		<Alert.Root variant="destructive">
 			<Alert.Description>{error}</Alert.Description>
@@ -72,8 +87,9 @@
 		class="space-y-6"
 		use:enhance={() => {
 			submitting = true;
-			return async ({ update }) => {
-				await update({ reset: false });
+			return async ({ result, update }) => {
+				if (onresult) await onresult(result);
+				else await update({ reset: false });
 				submitting = false;
 			};
 		}}
@@ -130,7 +146,13 @@
 								{#each day.exercises as ex, j (ex)}
 									<Table.Row>
 										<Table.Cell class="min-w-40 align-top">
-											<Input bind:value={ex.name} required aria-invalid={ex.name === '' ? true : undefined} />
+											<!-- The catalogue match was for the name as read; a new name is matched on save. -->
+											<Input
+												bind:value={ex.name}
+												required
+												aria-invalid={ex.name === '' ? true : undefined}
+												oninput={() => delete ex.catalogSlug}
+											/>
 											{#if ex.flags && ex.flags.length > 0}
 												<div class="mt-1 flex flex-wrap gap-1">
 													{#each ex.flags as flag, k (k)}
@@ -186,7 +208,11 @@
 			</Card.Root>
 		{/each}
 		<div class="flex flex-wrap items-center justify-end gap-2">
-			<Button href="/app/training" variant="ghost">{i18n.t('planimport.cancel_import')}</Button>
+			{#if onskip}
+				<Button variant="ghost" onclick={onskip}>{i18n.t('planimport.skip')}</Button>
+			{:else}
+				<Button href="/app/training" variant="ghost">{i18n.t('planimport.cancel_import')}</Button>
+			{/if}
 			<Button type="submit" disabled={submitting}>{i18n.t('planimport.save_plan')}</Button>
 		</div>
 	</form>

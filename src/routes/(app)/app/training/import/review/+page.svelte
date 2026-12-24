@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
+	import PlanUpload from '#lib/features/planimport/PlanUpload.svelte';
 	import ImportReview from '#lib/features/training/ImportReview.svelte';
-	import ImportUpload from '#lib/features/training/ImportUpload.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
 
@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle(i18n.t(form?.draft ? 'planimport.review.title' : 'planimport.upload.title.workout'))}</title>
+	<title>{pageTitle(i18n.t(form?.draft ? 'planimport.review.title' : 'planimport.upload.title'))}</title>
 </svelte:head>
 
 {#if form?.draft}
@@ -21,5 +21,5 @@
 		<ImportReview draft={form.draft} {error} />
 	{/key}
 {:else}
-	<ImportUpload {error} />
+	<PlanUpload expected="workout" error={error ? { text: error } : undefined} />
 {/if}

@@ -29,7 +29,7 @@ test('friends page renders its cards', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/friends');
 	await expect(page.getByRole('heading', { level: 1, name: 'Friends' })).toBeVisible();
-	await expect(page).toHaveTitle(/Friends · Khepri/);
+	await expect(page).toHaveTitle(/Friends · Rumosol/);
 	await expect(page.locator('#feed')).toBeVisible();
 	await expect(page.locator('#invite-url')).toHaveValue(/\/i\/[a-z0-9]+$/);
 	await expect(page.getByRole('link', { name: /X/ }).first()).toHaveAttribute(
@@ -208,7 +208,7 @@ test('invite link: signed-out landing, then redeemed on the first /app page', as
 	const guest = await createUser(request);
 
 	await page.goto(`/i/${invite.code}`);
-	await expect(page.getByText('Ivo Inviter invited you to Khepri')).toBeVisible();
+	await expect(page.getByText('Ivo Inviter invited you to Rumosol')).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Create your account' })).toHaveAttribute(
 		'href',
 		'/signup'
@@ -247,7 +247,7 @@ test('crew link: signed-out landing, then joined on the first /app page', async 
 	const guest = await createUser(request);
 
 	await page.goto(`/i/c/${code}`);
-	await expect(page.getByText('Join Dawn Runners on Khepri')).toBeVisible();
+	await expect(page.getByText('Join Dawn Runners on Rumosol')).toBeVisible();
 	const cookie = (await page.context().cookies()).find((c) => c.name === 'north_crew');
 	expect(cookie?.value).toBe(code);
 

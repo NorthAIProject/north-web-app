@@ -1,4 +1,4 @@
-<!-- What Khepri actually did to this person's data (Go: web/settings/activity.templ). -->
+<!-- What Rumosol actually did to this person's data (Go: web/settings/activity.templ). -->
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
 	import { formatTime } from '#lib/components/khepri/dates.js';

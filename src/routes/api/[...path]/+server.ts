@@ -1,6 +1,5 @@
 import type { RequestHandler } from './$types';
 import { clientAddress } from '#lib/server/api.js';
-import { apiBaseUrl } from '#lib/server/config.js';
 import { clearSession } from '#lib/server/session.js';
 
 // Same-origin passthrough to north-client's /api/v1 for browser code.
@@ -29,7 +28,7 @@ const forwardedResponseHeaders = [
 
 export const fallback: RequestHandler = async (event) => {
 	const { request, params, url, locals, cookies, fetch } = event;
-	const target = `${apiBaseUrl()}/${params.path}${url.search}`;
+	const target = `${locals.apiBaseUrl}/${params.path}${url.search}`;
 
 	const headers = new Headers();
 	for (const name of forwardedRequestHeaders) {

@@ -1,4 +1,4 @@
-import type { APIRequestContext, Page } from '@playwright/test';
+import type { APIRequestContext, Browser, BrowserContext, Page } from '@playwright/test';
 
 export const apiUrl = process.env.NORTH_API_URL ?? 'http://localhost:8090/api/v1';
 // The app under test, as playwright.config.ts's baseURL sees it (vite dev or wrangler dev).
@@ -81,4 +81,23 @@ export async function signIn(page: Page, user: TestUser, next = '/app') {
 	await page.waitForURL((url) => !url.pathname.startsWith('/login'));
 	// Hydrated: handlers are attached once the client router has taken over.
 	await page.waitForLoadState('networkidle');
+}
+
+/**
+ * Signs in once through the real form and returns the session's cookies, so a
+ * describe block can share one sign-in across its tests (context.addCookies)
+ * instead of meeting the API's per-address sign-in limit. Each test keeps its
+ * own project's device settings.
+ */
+export async function sessionCookies(
+	browser: Browser,
+	user: TestUser
+): Promise<Awaited<ReturnType<BrowserContext['cookies']>>> {
+	const context = await browser.newContext({ baseURL: webUrl });
+	try {
+		await signIn(await context.newPage(), user);
+		return await context.cookies();
+	} finally {
+		await context.close();
+	}
 }

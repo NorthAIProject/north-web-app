@@ -14,9 +14,17 @@
 </script>
 
 <section class="space-y-4" data-testid="insights-lifting">
-	<h2 class="text-muted-foreground text-sm font-medium">
-		{i18n.t('insights.lifting.title')}
-	</h2>
+	<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+		<h2 class="text-muted-foreground text-sm font-medium">
+			{i18n.t('insights.lifting.title')}
+		</h2>
+		<!-- Always offered: the stats read further back than this window. -->
+		<a
+			href="/app/insights/strength"
+			class="text-signal-text focus-visible:ring-ring inline-flex min-h-6 items-center rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 pointer-coarse:min-h-11"
+			data-testid="lifting-stats-link">{i18n.t('insights.lifting.stats')}</a
+		>
+	</div>
 	{#if !lifting.hasSets}
 		<Card class="border-hairline bg-surface">
 			<CardContent>

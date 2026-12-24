@@ -22,7 +22,7 @@ test('writing a note adds it to the library; an empty one says why not', async (
 
 	await page.getByRole('button', { name: 'Save note' }).click();
 	await expect(page.getByText("Give this note a name you'll recognise later.")).toBeVisible();
-	await expect(page.getByText('Write something for Khepri to remember.')).toBeVisible();
+	await expect(page.getByText('Write something for Rumosol to remember.')).toBeVisible();
 
 	await page.getByLabel('Or write a note').fill('Physio notes');
 	await page.locator('#body').fill('# Physio\n\nKnee: two sets of wall sits.');
@@ -101,20 +101,20 @@ test('inline search and the search page', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/knowledge');
 
-	await page.getByLabel('Search what Khepri has read').fill('intervals');
-	await expect(page.getByText('Nothing matched. Khepri can only find what it has read — check')).toBeVisible();
+	await page.getByLabel('Search what Rumosol has read').fill('intervals');
+	await expect(page.getByText('Nothing matched. Rumosol can only find what it has read — check')).toBeVisible();
 
-	await page.getByLabel('Search what Khepri has read').press('Enter');
+	await page.getByLabel('Search what Rumosol has read').press('Enter');
 	await expect(page).toHaveURL(/\/app\/knowledge\/search\?q=intervals/);
 	await expect(page.getByRole('heading', { name: 'Search passages' })).toBeVisible();
-	await expect(page.getByText('Nothing matched. Khepri can only find what it has read.')).toBeVisible();
+	await expect(page.getByText('Nothing matched. Rumosol can only find what it has read.')).toBeVisible();
 
 	await page.goto('/app/knowledge/search');
 	await page.waitForLoadState('networkidle');
-	await expect(page.getByText('Type a phrase to search what Khepri has read.')).toBeVisible();
-	await page.getByLabel('Search what Khepri has read').fill('tempo');
+	await expect(page.getByText('Type a phrase to search what Rumosol has read.')).toBeVisible();
+	await page.getByLabel('Search what Rumosol has read').fill('tempo');
 	await expect(page).toHaveURL(/q=tempo/);
-	await expect(page.getByLabel('Search what Khepri has read')).toBeFocused();
+	await expect(page.getByLabel('Search what Rumosol has read')).toBeFocused();
 });
 
 test('passages resolve only chunk refs the caller owns', async ({ request }) => {

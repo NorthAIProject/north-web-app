@@ -1,4 +1,4 @@
-// Props and view models for the shared Khepri components, translated from the
+// Props and view models for the shared Rumosol components, translated from the
 // Go structs the templ components take (north-client web/shared/*). Field
 // names are the Go ones in camelCase; times are Date or ISO strings.
 

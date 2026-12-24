@@ -1,11 +1,10 @@
 // The calculator's units edge (north-client internal/calculator/macroplan):
-// the form is typed in the person's own units and stored metric.
+// the form is typed in the person's own units and stored metric. The factors
+// live in #lib/units, the app's one conversion boundary.
 
-export const UNITS_METRIC = 'metric';
-export const UNITS_IMPERIAL = 'imperial';
+import { INCHES_PER_CM as inchesPerCm, POUNDS_PER_KG as poundsPerKg, UNITS_IMPERIAL } from '#lib/units.js';
 
-const poundsPerKg = 1 / 0.45359237;
-const inchesPerCm = 1 / 2.54;
+export { UNITS_IMPERIAL, UNITS_METRIC } from '#lib/units.js';
 
 /** macroplan.ToMetric: a weight and height entered in units, as kg and cm. */
 export function toMetric(weight: number, height: number, units: string): { kg: number; cm: number } {

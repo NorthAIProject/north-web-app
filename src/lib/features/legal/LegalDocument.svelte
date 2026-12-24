@@ -18,7 +18,7 @@
 		<p class="text-muted-foreground mt-2 text-xs">
 			Last updated {lastUpdated}
 		</p>
-		<!-- Translated, because somebody reading Khepri in Portuguese should be told why this page is not. -->
+		<!-- Translated, because somebody reading Rumosol in Portuguese should be told why this page is not. -->
 		{#if i18n.locale !== defaultLocale}
 			<p class="border-hairline text-muted-foreground mt-4 border-l-2 pl-3 text-xs leading-relaxed">
 				{i18n.t('legal.english')}

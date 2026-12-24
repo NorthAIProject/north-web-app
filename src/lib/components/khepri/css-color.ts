@@ -1,5 +1,5 @@
 /**
- * Reading Khepri's design tokens into canvases (three.js, ECharts).
+ * Reading Rumosol's design tokens into canvases (three.js, ECharts).
  *
  * Port of north-client web/assets/js/shared/css-color.js plus the colour
  * resolver in echarts-init.js. The tokens are `oklch()`, which neither

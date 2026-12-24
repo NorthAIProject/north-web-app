@@ -11,7 +11,7 @@
 	const w = $derived(data.week);
 	const days = $derived(w.days.map((d) => d.done));
 
-	// "What next?": the rest of Khepri the first week kept folded away.
+	// "What next?": the rest of Rumosol the first week kept folded away.
 	const nexts = [
 		{ key: 'firstweek.review.next.habits', href: '/app/care', testId: 'first-week-next-habits' },
 		{ key: 'firstweek.review.next.training', href: '/app/training/plans', testId: 'first-week-next-training' },

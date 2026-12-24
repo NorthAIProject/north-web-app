@@ -53,11 +53,12 @@ export const load: PageServerLoad = async (event) => {
 	}
 
 	const request = await loadRequest(event, requestId);
+	const authOptions = await fetchAuthOptions(api);
 	return {
 		request,
 		mode: url.searchParams.get('mode') === 'login' ? ('login' as const) : ('signup' as const),
 		email: locals.session?.user?.email ?? '',
-		authOptions: await fetchAuthOptions(api),
+		authOptions,
 		resume: resumePath(request.id)
 	};
 };

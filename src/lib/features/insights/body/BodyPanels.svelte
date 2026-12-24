@@ -1,4 +1,4 @@
-<!-- north-client web/insights/body.templ BodyPanels: water, sleep and habits. -->
+<!-- north-client web/insights/body.templ BodyPanels: water, sleep and habits; then the weight trend and girths (training stats). -->
 <script lang="ts">
 	import EChart from '#lib/components/khepri/EChart.svelte';
 	import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#lib/components/ui/card/index.js';
@@ -11,8 +11,13 @@
 	import StatRow from '../StatRow.svelte';
 	import { formatHours, formatLitres, formatScore } from '../format.js';
 	import { formatCount, type BodyView } from '../domains.js';
+	import type { BodyStats } from './trend.js';
 
-	let { view }: { view: BodyView } = $props();
+	// trend undefined: not asked for; null: asked for and the read failed.
+	let { view, trend }: { view: BodyView; trend?: BodyStats | null } = $props();
+	// The trend panel and its charts load on demand, so the body route's first
+	// load stays where it was (size-budget.json).
+	const loadTrend = () => import('./BodyTrendPanel.svelte');
 
 	const i18n = useI18n();
 
@@ -43,6 +48,13 @@
 			{ label: i18n.t('insights.body.quality'), value: formatScore(i18n, view.avgQuality), note: qualityNote }
 		]}
 	/>
+	{#if trend !== undefined}
+		{#await loadTrend()}
+			<div class="border-hairline bg-surface h-72 w-full rounded-lg border" aria-hidden="true"></div>
+		{:then { default: BodyTrendPanel }}
+			<BodyTrendPanel stats={trend} />
+		{/await}
+	{/if}
 	<div class="grid gap-4 lg:grid-cols-2">
 		<Card class="border-hairline bg-surface">
 			<CardHeader>
