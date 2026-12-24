@@ -23,7 +23,7 @@
 		{/if}
 	</div>
 	<div
-		class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] text-muted-foreground tabular-nums lg:justify-end"
+		class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums lg:justify-end"
 	>
 		<span><span class="text-foreground">{counts.ready}</span> {i18n.t('knowledge.meter.read')}</span>
 		<span><span class="text-foreground">{counts.chunks ?? 0}</span> {i18n.t('knowledge.meter.passages')}</span>

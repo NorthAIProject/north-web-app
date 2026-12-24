@@ -1,7 +1,6 @@
 <!-- What Rumosol actually did to this person's data (Go: web/settings/activity.templ). -->
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -24,8 +23,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('settings.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('settings.activity.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('settings.activity.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('settings.activity.intro')}</p>
 		<a href="/app/settings" class="text-muted-foreground hover:text-foreground mt-3 inline-block text-sm underline underline-offset-4">
 			{i18n.t('settings.activity.back')}

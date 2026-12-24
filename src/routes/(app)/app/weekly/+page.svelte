@@ -2,7 +2,6 @@
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
 	import Markdown from '#lib/components/khepri/Markdown.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -32,8 +31,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('weekly.title')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.tf('weekly.h1', day(review.planning))}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.tf('weekly.h1', day(review.planning))}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">
 			{i18n.tf('weekly.lede', day(review.reviewing))}
 		</p>
@@ -124,7 +122,7 @@
 			<Card.Content class="space-y-3">
 				{#if review.suggestedVolume === 'deload' && review.suggestedReason}
 					<!-- From the forecast (GET /horizon). Shown, never chosen for them. -->
-					<div class="border-agent/40 border-l-2 pl-3" data-testid="weekly-suggestion">
+					<div data-testid="weekly-suggestion">
 						<p class="text-agent text-sm font-medium">{i18n.t('weekly.suggest.deload')}</p>
 						<p class="text-muted-foreground mt-0.5 text-xs leading-relaxed">
 							{review.suggestedReason}

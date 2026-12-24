@@ -8,7 +8,7 @@
 	import CompassIcon from '@lucide/svelte/icons/compass';
 	import ScaleIcon from '@lucide/svelte/icons/scale';
 	import TargetIcon from '@lucide/svelte/icons/target';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -72,7 +72,7 @@
 						<div>
 							<div class="flex items-baseline justify-between">
 								<Label id="bmi-height-label" for="bmi-height" class="text-sm">{t('land.bmi.height')}</Label>
-								<span class="font-mono text-sm tabular-nums">{height} cm</span>
+								<span class="text-sm tabular-nums">{height} cm</span>
 							</div>
 							<Slider
 								id="bmi-height"
@@ -88,7 +88,7 @@
 						<div>
 							<div class="flex items-baseline justify-between">
 								<Label id="bmi-weight-label" for="bmi-weight" class="text-sm">{t('land.bmi.weight')}</Label>
-								<span class="font-mono text-sm tabular-nums">{weight} kg</span>
+								<span class="text-sm tabular-nums">{weight} kg</span>
 							</div>
 							<Slider
 								id="bmi-weight"
@@ -105,8 +105,8 @@
 					<Separator class="mb-6 mt-auto bg-hairline" />
 					<div class="flex items-end justify-between">
 						<div>
-							<MonoLabel text={t('land.bmi.index')} />
-							<div class="mt-1 font-mono text-4xl tabular-nums tracking-tight">{bmi}</div>
+							<SectionLabel text={t('land.bmi.index')} />
+							<div class="mt-1 text-4xl tabular-nums tracking-tight">{bmi}</div>
 						</div>
 						<Badge variant="outline" class="border-hairline">
 							<span>{t(`land.bmi.band.${band}`)}</span>
@@ -141,7 +141,7 @@
 						<div>
 							<div class="flex items-baseline justify-between">
 								<Label id="setter-days-label" for="setter-days" class="text-sm">{t('land.setter.days')}</Label>
-								<span class="font-mono text-sm tabular-nums">{days}</span>
+								<span class="text-sm tabular-nums">{days}</span>
 							</div>
 							<Slider
 								id="setter-days"
@@ -172,12 +172,12 @@
 					</div>
 					<Separator class="my-6 bg-hairline" />
 					<div class="rounded-lg border border-hairline bg-background/40 p-4">
-						<MonoLabel text={t('land.setter.week')} />
+						<SectionLabel text={t('land.setter.week')} />
 						<p class="mt-2 text-sm leading-relaxed text-foreground/90">{summary}</p>
 						<ol class="mt-4 space-y-2">
 							{#each split as s, i (i)}
 								<li class="flex items-baseline gap-3 text-sm">
-									<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-signal-text">{s.day}</span>
+									<span class="shrink-0 text-xs text-signal-text">{s.day}</span>
 									<span class="text-foreground/90">{s.work}</span>
 								</li>
 							{/each}

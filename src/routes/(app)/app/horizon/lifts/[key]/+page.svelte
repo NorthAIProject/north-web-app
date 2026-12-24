@@ -5,7 +5,6 @@
 -->
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import FanChart from '#lib/features/horizon/FanChart.svelte';
 	import { fan } from '#lib/features/horizon/fan.js';
@@ -46,7 +45,6 @@
 		<a href="/app/horizon" class="text-xs text-muted-foreground underline-offset-4 hover:underline"
 			>← {i18n.t('horizon.title')}</a
 		>
-		<div class="mt-3"><MonoLabel text={i18n.t('insights.lifting.col.e1rm')} /></div>
 		<h1 class="mt-2 text-2xl font-medium tracking-tight">{lift.name}</h1>
 		{#if ready && lift.plateauText}
 			<p class="mt-1 text-sm text-muted-foreground">{lift.plateauText}</p>
@@ -59,8 +57,9 @@
 	</header>
 
 	<section class="rounded-2xl border border-hairline bg-surface p-5">
+		<h2 class="text-sm font-medium">{i18n.t('insights.lifting.col.e1rm')}</h2>
 		{#if latest}
-			<p class="text-sm leading-relaxed" data-testid="horizon-lift-summary">
+			<p class="mt-2 text-sm leading-relaxed" data-testid="horizon-lift-summary">
 				{i18n.tf('horizon.lift.now', num(latest.value), lift.unit, day(latest.date))}
 				{#if furthest && furthest.offsetDays > 0}
 					{i18n.tf(

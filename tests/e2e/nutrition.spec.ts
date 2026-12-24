@@ -132,17 +132,17 @@ test('plan page: meals, foods, optional, options, overage and days', async ({ pa
 	await addFood.getByLabel('grams').fill('100');
 	await expect(addFood).toContainText('After this:');
 	await addFood.getByRole('button', { name: 'Add', exact: true }).click();
-	await expect(monday.getByText('Aa plan chicken · 100g')).toBeVisible();
+	await expect(monday.getByText('Aa plan chicken, 100g')).toBeVisible();
 
 	// Optional food: shown, not counted.
 	await monday.getByRole('button', { name: 'Make optional' }).click();
-	await expect(monday.getByText('optional · not counted')).toBeVisible();
+	await expect(monday.getByText('optional, not counted')).toBeVisible();
 	await monday.getByRole('button', { name: 'Count it' }).click();
-	await expect(monday.getByText('optional · not counted')).toHaveCount(0);
+	await expect(monday.getByText('optional, not counted')).toHaveCount(0);
 
 	// Optional meal.
 	await monday.getByRole('button', { name: 'Make meal optional' }).click();
-	await expect(monday.getByText('optional · not counted')).toBeVisible();
+	await expect(monday.getByText('optional, not counted')).toBeVisible();
 	await monday.getByRole('button', { name: 'Count meal' }).click();
 
 	// A second option opens in its own tab.
@@ -188,7 +188,7 @@ test('plan page: advanced plan confirms an overage, changes a day, switches back
 	await addFood.getByLabel('grams').fill('900');
 	await addFood.getByRole('button', { name: 'Add', exact: true }).click();
 	await page.getByRole('button', { name: 'Save anyway' }).click();
-	await expect(monday.getByText('Aa adv butter · 900g')).toBeVisible();
+	await expect(monday.getByText('Aa adv butter, 900g')).toBeVisible();
 
 	// The day's own target.
 	await monday.getByRole('button', { name: 'Change day' }).click();

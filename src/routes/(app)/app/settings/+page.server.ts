@@ -11,12 +11,11 @@ import { formText } from '#lib/forms.js';
 export const load: PageServerLoad = async (event) => {
 	event.depends('north:settings');
 	const api = serverApi(event);
-	const [profile, preferences, notifications, diets, connections, aiConsent] = await Promise.all([
+	const [profile, preferences, notifications, diets, aiConsent] = await Promise.all([
 		api.GET('/settings/profile'),
 		api.GET('/settings/preferences'),
 		api.GET('/settings/notifications'),
 		api.GET('/settings/diets'),
-		api.GET('/settings/connections'),
 		api.GET('/ai-consent')
 	]);
 	return {
@@ -24,7 +23,6 @@ export const load: PageServerLoad = async (event) => {
 		preferences: preferences.data!,
 		notifications: notifications.data!,
 		diets: diets.data!.diets,
-		connectionCount: connections.data!.connections.length,
 		aiConsent: aiConsent.data!
 	};
 };

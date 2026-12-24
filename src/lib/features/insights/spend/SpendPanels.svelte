@@ -1,6 +1,6 @@
 <!-- north-client web/insights/spend.templ SpendBody. -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import PanelEmpty from '../PanelEmpty.svelte';
 	import StatRow from '../StatRow.svelte';
@@ -14,7 +14,7 @@
 {#snippet spendTable(title: string, rows: SpendLine[])}
 	{#if rows.length > 0}
 		<section class="space-y-3">
-			<MonoLabel text={title} />
+			<SectionLabel text={title} />
 			<div class="border-hairline bg-surface/60 divide-hairline divide-y rounded-lg border">
 				{#each rows as r, i (i)}
 					<div class="space-y-1.5 p-4">

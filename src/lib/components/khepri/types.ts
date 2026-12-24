@@ -191,7 +191,7 @@ export type KpiCellProps = { label: string; value: string; href?: string; cta?: 
 
 /** ui.EmptyProps (the CTA is the children snippet). */
 /** mascot: the companion above the title, for the empty states that are a first meeting. */
-export type EmptyStateProps = { eyebrow?: string; title: string; body?: string; mascot?: boolean; class?: string };
+export type EmptyStateProps = { title: string; body?: string; mascot?: boolean; class?: string };
 
 // ---------------------------------------------------------------------------
 // workoutsummary

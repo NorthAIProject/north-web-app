@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -79,8 +78,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('nav.fitness')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('calculator.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('calculator.heading')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{i18n.t('calculator.intro')}</p>
 	</header>
 
@@ -222,7 +220,7 @@
 							<dt class="text-sm">
 								{optionLabel('goal', c.goal)}
 								{#if c.goal === plan.goal}
-									<span class="ml-2 font-mono text-[10px] tracking-[0.14em] text-signal uppercase">
+									<span class="ml-2 text-xs text-signal">
 										{i18n.t('calculator.compare.yours')}
 									</span>
 								{/if}

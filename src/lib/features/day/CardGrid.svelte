@@ -224,7 +224,7 @@
 				{wo.minutes}<span class="text-muted-foreground text-sm font-normal"> min</span>
 			</span>
 			{#if wo.labels.length > 0}
-				<span class="text-muted-foreground mt-1 line-clamp-1 text-xs">{wo.labels.join(' · ')}</span>
+				<span class="text-muted-foreground mt-1 line-clamp-1 text-xs">{wo.labels.join(', ')}</span>
 			{/if}
 		</span>
 		{#snippet detail()}
@@ -252,7 +252,7 @@
 		{#snippet detail()}
 			<p class="text-sm">{i18n.tf('day.nutrients.detail', n.covered, n.total)}</p>
 			{#if n.missing.length > 0}
-				<p class="text-muted-foreground text-xs font-medium tracking-wide uppercase">{i18n.t('day.nutrients.missing')}</p>
+				<p class="text-muted-foreground text-xs font-medium">{i18n.t('day.nutrients.missing')}</p>
 				<ul class="flex flex-wrap gap-1.5">
 					{#each n.missing as k (k)}
 						<li class="bg-muted rounded-full px-2 py-0.5 text-xs">{i18n.t(`day.nutrient.${k}`)}</li>

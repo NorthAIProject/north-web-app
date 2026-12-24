@@ -42,7 +42,7 @@
 	{#if o && o.body}
 		<Card.Root class="border-signal/40" data-testid="coach-outreach">
 			<Card.Content class="space-y-3 pt-5">
-				<p class="text-signal flex items-center gap-1.5 text-xs font-medium tracking-wide uppercase">
+				<p class="flex items-center gap-1.5 text-sm font-medium">
 					<MessageCircleIcon class="size-3.5" />
 					{i18n.t('outreach.title')}
 				</p>

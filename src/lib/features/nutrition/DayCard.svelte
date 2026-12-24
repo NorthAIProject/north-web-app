@@ -1,7 +1,7 @@
 <!-- Go: nutrition.dayCard, dayStatus, dayOverrideDialog and removeDay. -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -79,7 +79,7 @@
 									<Dialog.Description>{i18n.t('nutrition.day.change.desc')}</Dialog.Description>
 								</Dialog.Header>
 								<div class="space-y-2">
-									<MonoLabel text={i18n.t('nutrition.macro.carbs')} />
+									<SectionLabel text={i18n.t('nutrition.macro.carbs')} />
 									<div class="flex items-center gap-2">
 										<input type="radio" id="day-{day.id}-carb-plan" name="carb_type" value="" checked={day.carbType == null} class={radioClass} />
 										<Label for="day-{day.id}-carb-plan">{i18n.t('nutrition.day.followplan')}</Label>

@@ -16,7 +16,7 @@ const card = (page: Page, title: string) =>
 
 test('the care page renders every card', async ({ page, request }) => {
 	await openCare(page, request);
-	await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Care' })).toBeVisible();
 	for (const title of ['Water', 'Sleep', 'Habits', 'Medications']) {
 		await expect(card(page, title).first()).toBeVisible();
 	}
@@ -72,7 +72,7 @@ test('a reminder is added, disabled, enabled and deleted', async ({ page, reques
 	await page.getByLabel('Label').fill('Vitamins');
 	await page.getByLabel('Time', { exact: true }).fill('09:15');
 	await page.getByRole('button', { name: 'Add reminder' }).click();
-	const row = page.locator('li', { hasText: 'Vitamins' }).filter({ hasText: '09:15 ·' });
+	const row = page.locator('li', { hasText: 'Vitamins' }).filter({ hasText: '09:15,' });
 	await expect(row).toBeVisible();
 	await expect(row).toContainText('Every day');
 

@@ -50,12 +50,12 @@
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<div class="min-w-0">
 					<p class="text-signal text-sm font-medium">{i18n.t('settings.conn.tg.connected')}</p>
-					<p class="text-muted-foreground mt-0.5 text-xs">
-						{#if telegram.linkedAt}{i18n.tf('conn.tg.linked', date(telegram.linkedAt, '2 Jan 2006'))}{/if}
+					<p class="text-muted-foreground mt-0.5 flex flex-wrap gap-x-3 text-xs">
+						{#if telegram.linkedAt}<span>{i18n.tf('conn.tg.linked', date(telegram.linkedAt, '2 Jan 2006'))}</span>{/if}
 						{#if telegram.lastSeenAt}
-							· {i18n.tf('settings.conn.tg.lastmsg', date(telegram.lastSeenAt, '2 Jan, 15:04'))}
+							<span>{i18n.tf('settings.conn.tg.lastmsg', date(telegram.lastSeenAt, '2 Jan, 15:04'))}</span>
 						{:else}
-							· {i18n.t('settings.conn.tg.nomsg')}
+							<span>{i18n.t('settings.conn.tg.nomsg')}</span>
 						{/if}
 					</p>
 				</div>

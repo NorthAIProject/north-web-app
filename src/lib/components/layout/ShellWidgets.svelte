@@ -42,7 +42,7 @@
 			class="hidden h-8 items-center gap-2 rounded-full border border-hairline pr-3 pl-1.5 text-xs text-muted-foreground transition-colors hover:border-border hover:text-foreground sm:inline-flex"
 		>
 			<span
-				class="rounded-full bg-signal px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] text-background uppercase"
+				class="rounded-full bg-signal px-2 py-0.5 text-xs text-background"
 			>
 				{i18n.t('nav.agentpill.new')}
 			</span>

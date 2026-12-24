@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { barFor, pointAt, reach, weeksAhead, type Series } from './view.js';
 
@@ -42,19 +43,19 @@
 	);
 </script>
 
-<div class="py-3" data-testid="horizon-row" data-status={series.status}>
+<div class={['py-3', href && 'group relative']} data-testid="horizon-row" data-status={series.status}>
 	<div class="flex items-baseline justify-between gap-3">
-		<p class="min-w-0 truncate text-sm font-medium">
-			{#if href}<a {href} class="underline-offset-4 hover:underline" data-testid="horizon-row-link"
+		<p class="flex min-w-0 flex-wrap items-baseline gap-x-1.5 text-sm font-medium">
+			{#if href}<a {href} class="focus-visible:after:ring-ring outline-none underline-offset-4 group-hover:underline after:absolute after:-inset-x-2 after:inset-y-0 after:rounded-md focus-visible:after:ring-2" data-testid="horizon-row-link"
 					>{label}</a
 				>{:else}{label}{/if}
-			{#if note}<span class="ml-1.5 text-xs font-normal text-muted-foreground">{note}</span>{/if}
+			{#if note}<span class="text-xs font-normal text-muted-foreground">{note}</span>{/if}
 		</p>
 		{#if series.status === 'ready' && point}
-			<p class="shrink-0 text-sm tabular-nums">
+			<p class="flex shrink-0 items-center text-sm tabular-nums">
 				{#if measure}<span class="mr-1.5 text-xs text-muted-foreground">{measure}</span>{/if}<span
 					data-testid="horizon-range">{text}</span
-				>
+				>{#if href}<ChevronRightIcon class="text-muted-foreground ml-1 size-4" aria-hidden="true" />{/if}
 			</p>
 		{/if}
 	</div>

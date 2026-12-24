@@ -176,7 +176,7 @@ export function weekdayIn(i18n: Translator, english: string): string {
 /** The workout's title by plan day and focus (Go: Recap.TitleIn). */
 export function recapTitle(i18n: Translator, r: RecapView): string {
 	const day = weekdayIn(i18n, r.planWeekday);
-	if (day && r.focus) return day + ' · ' + r.focus;
+	if (day && r.focus) return day + ', ' + r.focus;
 	if (day) return day;
 	return i18n.t('layout.recap.last');
 }

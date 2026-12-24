@@ -6,7 +6,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { errorView } from '#lib/components/layout/errorView.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -19,14 +18,13 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={String(page.status)} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{view.title}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{view.title}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{view.reason}</p>
 		{#if view.detail}
 			<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{view.detail}</p>
 		{/if}
 		{#if page.error?.requestId}
-			<p class="mt-3 font-mono text-[10px] text-muted-foreground">
+			<p class="mt-3 font-mono text-xs text-muted-foreground">
 				{i18n.tf('layout.error.reference', page.error.requestId)}
 			</p>
 		{/if}

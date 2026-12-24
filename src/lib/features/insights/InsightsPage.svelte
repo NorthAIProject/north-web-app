@@ -12,7 +12,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import RangeTabs from '#lib/components/khepri/RangeTabs.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { pageTitle } from '#lib/brand.js';
@@ -55,8 +54,7 @@
 	<header class="space-y-4">
 		<div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
 			<div>
-				<MonoLabel text={i18n.t('insights.label')} />
-				<h1 class="mt-2 text-2xl font-medium tracking-tight">{title}</h1>
+				<h1 class="text-2xl font-medium tracking-tight">{title}</h1>
 				<p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
 					{intro ?? (range ? i18n.tf('insights.intro', range.label) : '')}
 				</p>

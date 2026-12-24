@@ -48,6 +48,6 @@ test('service worker registers for the whole site', async ({ page }) => {
 test('unknown address renders the error page', async ({ page }) => {
 	const res = await page.goto('/definitely-not-a-page');
 	expect(res?.status()).toBe(404);
-	await expect(page.getByText('404 · Page not found')).toBeVisible();
+	await expect(page.getByText('Page not found').first()).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Go to Rumosol' })).toHaveAttribute('href', '/');
 });

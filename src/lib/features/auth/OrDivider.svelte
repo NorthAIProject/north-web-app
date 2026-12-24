@@ -8,7 +8,7 @@
 	<div class="absolute inset-0 flex items-center" aria-hidden="true">
 		<div class="w-full border-t border-border"></div>
 	</div>
-	<div class="relative flex justify-center text-xs uppercase">
+	<div class="relative flex justify-center text-xs">
 		<span class="bg-card px-2 text-muted-foreground">{label}</span>
 	</div>
 </div>

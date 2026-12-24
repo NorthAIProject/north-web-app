@@ -139,7 +139,7 @@
 						onclick={() => go(s.n)}
 						aria-current={step === s.n ? 'step' : undefined}
 						class={[
-							'min-h-11 rounded-full border px-3 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors',
+							'min-h-11 rounded-full border px-3 text-xs transition-colors',
 							step >= s.n ? 'border-signal/40 text-signal' : 'border-hairline text-muted-foreground'
 						]}
 					>

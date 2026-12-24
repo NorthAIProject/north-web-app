@@ -54,9 +54,9 @@
 
 <div class="space-y-5" data-testid="recap-panels">
 	<div class="flex flex-wrap items-center justify-between gap-3">
-		<p class="text-muted-foreground flex items-center gap-1.5 text-sm">
+		<p class="text-muted-foreground flex items-center gap-2 text-sm">
 			<LockIcon class="size-3.5" />
-			{view.period} · {i18n.t('recap.private')}
+			<span>{view.period}</span>{' '}<span>{i18n.t('recap.private')}</span>
 		</p>
 		<RangeTabs
 			label={i18n.t('dash.range')}
@@ -122,10 +122,7 @@
 						<li class="py-2.5">
 							<p class="text-sm">{h.title}</p>
 							<p class="text-muted-foreground text-xs">
-								{formatTime(i18n.locale, h.occurredAt, 'Mon 2 Jan', timeZone)}
-								{#if h.detail}
-									· {h.detail}
-								{/if}
+								<span>{formatTime(i18n.locale, h.occurredAt, 'Mon 2 Jan', timeZone)}</span>{#if h.detail}{' '}<span class="ml-2">{h.detail}</span>{/if}
 							</p>
 						</li>
 					{/each}

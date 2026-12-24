@@ -134,7 +134,7 @@ export function overrideLabel(i18n: Translator, d: PlanDay): string {
 	else if (d.carbG != null) parts.push(tf(i18n, 'nutrition.override.carbs', d.carbG));
 	if (d.proteinG != null) parts.push(tf(i18n, 'nutrition.override.protein', d.proteinG));
 	if (d.fatG != null) parts.push(tf(i18n, 'nutrition.override.fat', d.fatG));
-	return parts.join(' · ');
+	return parts.join(', ');
 }
 
 /** One macro of a day's status, for its progress bar (Go: macroRow). */
@@ -183,7 +183,7 @@ export function remainingLine(i18n: Translator, s: DayStatus): string {
 			? tf(i18n, 'nutrition.macro.over', rowInSentence(i18n, m), grams(m.over))
 			: tf(i18n, 'nutrition.macro.left', rowInSentence(i18n, m), grams(m.target - m.consumed))
 	);
-	return tf(i18n, 'nutrition.remaining', parts.join(' · '));
+	return tf(i18n, 'nutrition.remaining', parts.join(', '));
 }
 
 /**
@@ -200,7 +200,7 @@ export function previewLine(i18n: Translator, s: DayStatus, per100: Macros | und
 			? tf(i18n, 'nutrition.macro.over', name, String(Math.round(-rest)))
 			: tf(i18n, 'nutrition.macro.left', name, String(Math.round(Math.max(rest, 0))));
 	});
-	return tf(i18n, 'nutrition.preview.after', list.join(' · '));
+	return tf(i18n, 'nutrition.preview.after', list.join(', '));
 }
 
 /** The weekdays a plan does not have yet, Monday first. */

@@ -54,7 +54,7 @@
 	<header class="space-y-3">
 		<a
 			href="/app/reports"
-			class="text-muted-foreground hover:text-foreground font-mono text-[10px] uppercase tracking-[0.14em]"
+			class="text-muted-foreground hover:text-foreground text-xs"
 		>
 			← {i18n.t('nav.reports')}
 		</a>

@@ -1,6 +1,6 @@
 <!-- north-client web/insights/coach.templ CoachBody. No score ring: talking to the coach is not graded. -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { SpecChart } from '#lib/components/ui/chart/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { groupedBar } from '#lib/features/viz/chartjs.js';
@@ -32,7 +32,7 @@
 			]}
 		/>
 		<div class="border-hairline bg-surface/60 space-y-3 rounded-lg border p-4">
-			<MonoLabel text={i18n.t('insights.coach.conversation')} />
+			<SectionLabel text={i18n.t('insights.coach.conversation')} />
 			<SpecChart
 				{...groupedBar(
 					'insights-coach-turns',

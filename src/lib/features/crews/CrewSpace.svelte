@@ -574,7 +574,7 @@
 		</DropdownMenu.Root>
 	</div>
 	<div class="min-h-0 flex-1 overflow-y-auto">
-		<div class="text-muted-foreground flex items-center justify-between px-4 pt-3 text-xs font-medium tracking-wide uppercase">
+		<div class="text-muted-foreground flex items-center justify-between px-4 pt-3 text-xs font-medium">
 			<span>{i18n.t('crews.channels')}</span>
 			{#if manage}
 				<Button

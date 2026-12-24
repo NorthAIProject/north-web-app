@@ -36,14 +36,14 @@ function macroLetters(i18n: Translator): [string, string, string] {
 	return letters;
 }
 
-/** The file's own macros for a line, "20 P · 3 C". */
+/** The file's own macros for a line, "20 P, 3 C". */
 export function stated(i18n: Translator, f: FoodDraft): string {
 	const letters = macroLetters(i18n);
 	const parts: string[] = [];
 	[f.statedProteinG, f.statedCarbG, f.statedFatG].forEach((v, i) => {
 		if (v != null) parts.push(`${v.toFixed(0)} ${letters[i]}`);
 	});
-	return parts.join(' · ');
+	return parts.join(', ');
 }
 
 /** What the file said of the amount: "2 slice", or just the unit. */

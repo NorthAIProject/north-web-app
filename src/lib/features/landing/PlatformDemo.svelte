@@ -15,7 +15,6 @@
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
 	import SendIcon from '@lucide/svelte/icons/send';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import SectionHeading from './SectionHeading.svelte';
@@ -101,13 +100,13 @@
 								</span>
 								<span class="ml-2 flex items-center gap-1.5 text-muted-foreground">
 									<Icon class="size-3.5" />
-									<MonoLabel text={s.chrome} />
+									<span class="text-muted-foreground text-xs">{s.chrome}</span>
 								</span>
 							</div>
 							<div class="space-y-4 px-5 py-6">
 								<div class="flex items-center gap-3">
 									<span class="h-px flex-1 bg-hairline"></span>
-									<MonoLabel text={s.gap} />
+									<span class="text-muted-foreground text-xs">{s.gap}</span>
 									<span class="h-px flex-1 bg-hairline"></span>
 								</div>
 								{#each s.messages as m, i (i)}
@@ -121,7 +120,7 @@
 										>
 											{#if !m.fromUser}
 												<div class="pb-1">
-													<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Rumosol</span>
+													<span class="text-xs text-agent">Rumosol</span>
 												</div>
 											{/if}
 											{m.body}
@@ -131,7 +130,7 @@
 							</div>
 							<div class="flex items-center gap-2 border-t border-hairline px-5 py-3 text-muted-foreground">
 								<MessageSquareIcon class="size-3.5" />
-								<MonoLabel text={t('land.surf.footer')} />
+								<span class="text-muted-foreground text-xs">{t('land.surf.footer')}</span>
 							</div>
 						</div>
 					</Tabs.Content>

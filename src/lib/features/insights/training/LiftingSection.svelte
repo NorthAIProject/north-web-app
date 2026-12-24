@@ -117,7 +117,7 @@
 										<span class="text-signal shrink-0 text-xs tabular-nums">+{r.gain}</span>
 									</div>
 									<p class="text-muted-foreground text-xs tabular-nums">
-										{r.lift} · {i18n.tf('insights.lifting.records.est', r.e1rm)} · {r.on}
+										{r.lift}, {i18n.tf('insights.lifting.records.est', r.e1rm)}, {r.on}
 									</p>
 								</li>
 							{/each}

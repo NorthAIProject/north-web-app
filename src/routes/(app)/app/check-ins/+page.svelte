@@ -63,8 +63,7 @@
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 p-4 md:p-8">
 	<header>
-		<p class="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.14em]">{i18n.t('checkins.mono')}</p>
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('checkins.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('checkins.heading')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('checkins.intro')}</p>
 	</header>
 	<div id="checkin-panel" class="space-y-8">

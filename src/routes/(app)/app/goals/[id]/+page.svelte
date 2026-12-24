@@ -116,12 +116,9 @@
 		</div>
 		<div class="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
 			<span>{categoryLabel(i18n, g.category)}</span>
-			<span>·</span>
 			<span class={[overdue(g) && 'text-destructive']}>{deadlineLabel(i18n, g)}</span>
-			<span>·</span>
 			<span>{statusLabel(i18n, g.status)}</span>
 			{#if pct != null}
-				<span>·</span>
 				<span>{progressLabel(i18n, g)}</span>
 			{/if}
 		</div>
@@ -147,13 +144,13 @@
 				<dl class="space-y-4 pt-6 text-sm">
 					{#if g.motivation}
 						<div>
-							<dt class="text-muted-foreground text-xs uppercase tracking-wide">{i18n.t('goals.why')}</dt>
+							<dt class="text-muted-foreground text-xs">{i18n.t('goals.why')}</dt>
 							<dd class="mt-1">{g.motivation}</dd>
 						</div>
 					{/if}
 					{#if g.success}
 						<div>
-							<dt class="text-muted-foreground text-xs uppercase tracking-wide">{i18n.t('goals.donewhen')}</dt>
+							<dt class="text-muted-foreground text-xs">{i18n.t('goals.donewhen')}</dt>
 							<dd class="mt-1">{g.success}</dd>
 						</div>
 					{/if}
@@ -322,7 +319,6 @@
 					<div class="text-muted-foreground mb-1 flex items-center gap-2 text-xs">
 						<span>{formatTime(i18n.locale, u.createdAt, '2 January 2006, 15:04', timeZone)}</span>
 						{#if u.progress != null}
-							<span>·</span>
 							<span>{u.progress}%</span>
 						{/if}
 					</div>

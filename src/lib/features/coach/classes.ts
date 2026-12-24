@@ -28,4 +28,4 @@ export const museAgentBubble =
 	'bg-muse-agent text-foreground border-hairline max-w-[94%] rounded-2xl border px-4 py-3 text-[15px] leading-normal dark:border-transparent';
 
 /** The 11px uppercase caption above a proactive bubble or a standing task. */
-export const museCaption = 'text-muted-foreground text-[11px] font-medium tracking-wider uppercase';
+export const museCaption = 'text-muted-foreground text-xs font-medium';

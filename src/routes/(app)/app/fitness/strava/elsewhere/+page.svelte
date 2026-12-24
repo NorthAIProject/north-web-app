@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
@@ -13,8 +12,7 @@
 
 <div class="mx-auto w-full max-w-xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text="Strava" />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">
+		<h1 class="text-2xl font-medium tracking-tight">
 			{i18n.t('fitness.strava.elsewhere.title')}
 		</h1>
 	</header>

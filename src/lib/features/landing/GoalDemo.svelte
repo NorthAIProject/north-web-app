@@ -7,8 +7,7 @@
 	import { onMount } from 'svelte';
 	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import TargetIcon from '@lucide/svelte/icons/target';
-	import WandSparklesIcon from '@lucide/svelte/icons/wand-sparkles';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
@@ -110,7 +109,6 @@
 						{:else}
 							<span>{t('land.goal.run')}</span>
 						{/if}
-						<WandSparklesIcon class="size-4" />
 					</Button>
 					<Button variant="ghost" onclick={reset}>
 						<RotateCcwIcon class="size-3.5" />
@@ -123,7 +121,7 @@
 			</div>
 			<div class="rounded-lg border border-hairline bg-background/40 p-5">
 				<div class="flex items-center justify-between">
-					<MonoLabel text={t('land.goal.structured')} />
+					<SectionLabel text={t('land.goal.structured')} />
 					{#if running}
 						<span class="text-signal">
 							<Spinner class="size-3.5" />
@@ -133,7 +131,7 @@
 				<dl class="mt-4 space-y-3">
 					{#each fields as f (f.key)}
 						<div class="flex items-baseline gap-4">
-							<dt class="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{f.name}</dt>
+							<dt class="w-24 shrink-0 text-xs text-muted-foreground">{f.name}</dt>
 							<dd class="min-h-[1.25rem] flex-1 text-sm text-foreground/90">
 								<span>{out[f.key]}</span>
 								{#if running}
@@ -144,11 +142,11 @@
 					{/each}
 				</dl>
 				<Separator class="my-5 bg-hairline" />
-				<MonoLabel text={t('land.goal.firstweek')} />
+				<SectionLabel text={t('land.goal.firstweek')} />
 				<ol class="mt-3 space-y-2">
 					{#each out.sessions as s, i (i)}
 						<li class="flex items-baseline gap-3 text-sm">
-							<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-signal-text">{s.day}</span>
+							<span class="shrink-0 text-xs text-signal-text">{s.day}</span>
 							<span class="text-foreground/90">{s.work}</span>
 						</li>
 					{/each}

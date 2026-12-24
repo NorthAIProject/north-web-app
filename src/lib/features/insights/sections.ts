@@ -11,7 +11,7 @@ import ListIcon from '@lucide/svelte/icons/list';
 import MessagesSquareIcon from '@lucide/svelte/icons/messages-square';
 import MoonIcon from '@lucide/svelte/icons/moon';
 import ReceiptIcon from '@lucide/svelte/icons/receipt';
-import SparklesIcon from '@lucide/svelte/icons/sparkles';
+import WaypointsIcon from '@lucide/svelte/icons/waypoints';
 import TargetIcon from '@lucide/svelte/icons/target';
 import UtensilsIcon from '@lucide/svelte/icons/utensils';
 import type { Translator } from '#lib/i18n/index.js';
@@ -44,7 +44,7 @@ export const sections: Section[] = [
 	{ key: 'nutrition', href: '/app/insights/nutrition', icon: UtensilsIcon },
 	{ key: 'sleep', href: '/app/insights/sleep', icon: MoonIcon },
 	{ key: 'cardio', href: '/app/insights/cardio', icon: FootprintsIcon },
-	{ key: 'patterns', href: '/app/insights/patterns', icon: SparklesIcon },
+	{ key: 'patterns', href: '/app/insights/patterns', icon: WaypointsIcon },
 	{ key: 'coach', href: '/app/insights/coach', icon: MessagesSquareIcon },
 	{ key: 'spend', href: '/app/insights/spend', icon: ReceiptIcon }
 ];

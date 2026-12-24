@@ -7,7 +7,6 @@
 	import { onMount } from 'svelte';
 	import PauseIcon from '@lucide/svelte/icons/pause';
 	import PlayIcon from '@lucide/svelte/icons/play';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 
@@ -128,8 +127,8 @@
 		</div>
 		<div class="rounded-xl border border-hairline bg-surface p-5 md:p-6">
 			<div class="flex items-center justify-between pb-5">
-				<MonoLabel text={i18n.t('land.thread.one')} />
-				<MonoLabel text={i18n.t('land.thread.span')} />
+				<span class="text-muted-foreground text-xs">{i18n.t('land.thread.one')}</span>
+				<span class="text-muted-foreground text-xs">{i18n.t('land.thread.span')}</span>
 			</div>
 			<ol class="space-y-5 border-l border-hairline pl-5">
 				{#each thread as t, index (t.n)}
@@ -143,11 +142,10 @@
 							]}
 						></span>
 						<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-							<MonoLabel text={t.date} />
-							<span class="text-hairline" aria-hidden="true">·</span>
-							<MonoLabel text={t.surface} />
+							<span class="text-muted-foreground text-xs">{t.date}</span>
+							<span class="text-muted-foreground text-xs">{t.surface}</span>
 							{#if !t.fromUser}
-								<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-agent">Rumosol</span>
+								<span class="text-xs text-agent">Rumosol</span>
 							{/if}
 						</div>
 						<p class="mt-1.5 text-sm leading-relaxed text-foreground/90">{t.body}</p>

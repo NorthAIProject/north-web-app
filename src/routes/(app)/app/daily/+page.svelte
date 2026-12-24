@@ -5,9 +5,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
-	import SparklesIcon from '@lucide/svelte/icons/sparkles';
 	import EmptyState from '#lib/components/khepri/EmptyState.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -27,12 +25,11 @@
 
 {#snippet meta(p: DailyPost)}
 	<div class="flex items-center gap-2">
-		<span class="text-muted-foreground font-mono text-[10px] tracking-[0.14em] uppercase">
+		<span class="text-muted-foreground text-xs">
 			{formatTime(i18n.locale, `${p.date}T00:00:00Z`, 'Mon 2 Jan', 'UTC')}
 		</span>
 		{#if p.aiGenerated}
 			<Badge variant="secondary">
-				<SparklesIcon class="size-3" />
 				{i18n.t('daily.ai')}
 			</Badge>
 		{/if}
@@ -56,8 +53,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-5 p-4 pb-28 md:p-6 md:pb-28">
 	<header>
-		<MonoLabel text={i18n.t('daily.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('daily.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('daily.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('daily.desc')}</p>
 	</header>
 
@@ -89,7 +85,7 @@
 
 	{#if earlier.length > 0}
 		<section class="space-y-3" aria-labelledby="daily-earlier">
-			<h2 id="daily-earlier" class="text-muted-foreground font-mono text-[10px] tracking-[0.14em] uppercase">
+			<h2 id="daily-earlier" class="text-sm font-medium">
 				{i18n.t('daily.earlier')}
 			</h2>
 			{#each earlier as p (p.id)}

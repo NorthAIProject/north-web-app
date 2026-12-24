@@ -43,7 +43,7 @@
 			<CardTitle>{i18n.t('insights.body.trend')}</CardTitle>
 			<CardDescription>
 				{i18n.t('insights.body.trend.desc')}
-				{#if windowLabel}<span class="whitespace-nowrap">· {windowLabel}</span>{/if}
+				{#if windowLabel}<span class="whitespace-nowrap">{windowLabel}</span>{/if}
 			</CardDescription>
 		</CardHeader>
 		<CardContent>

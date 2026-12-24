@@ -95,7 +95,7 @@
 							</div>
 							<div class="flex items-center gap-3">
 								<span class="h-px flex-1 bg-hairline"></span>
-								<span class="text-xs tracking-wide text-muted-foreground uppercase"
+								<span class="text-xs text-muted-foreground"
 									>{i18n.t('oauth.or')}</span
 								>
 								<span class="h-px flex-1 bg-hairline"></span>
@@ -188,7 +188,7 @@
 						</form>
 					</div>
 					<div class="space-y-2">
-						<p class="text-xs tracking-wide text-muted-foreground uppercase">
+						<p class="text-xs text-muted-foreground">
 							{i18n.t('oauth.can.title')}
 						</p>
 						<ul class="space-y-1.5 text-sm text-muted-foreground">

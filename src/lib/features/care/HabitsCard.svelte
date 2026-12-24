@@ -36,15 +36,15 @@
 								<span class="text-sm font-medium">{s.name}</span>
 								<Badge variant="secondary">{domainLabel(i18n, s.domain)}</Badge>
 								{#if s.streak > 0}
-									<span class="text-signal font-mono text-[10px] uppercase tracking-[0.14em]">
+									<span class="text-signal text-xs">
 										{habitStreak(i18n, s.streak)}
 									</span>
 								{/if}
 							</div>
-							<p class="text-muted-foreground mt-0.5 text-xs">
-								{habitSchedule(i18n, s.daysOfWeek)}
+							<p class="text-muted-foreground mt-0.5 flex flex-wrap gap-x-3 text-xs">
+								<span>{habitSchedule(i18n, s.daysOfWeek)}</span>
 								{#if s.scheduled > 0}
-									· {i18n.tf('care.habits.kept', s.kept, s.scheduled)}
+									<span>{i18n.tf('care.habits.kept', s.kept, s.scheduled)}</span>
 								{/if}
 							</p>
 						</div>
@@ -107,7 +107,7 @@
 					<DayChecks idPrefix="habit-day" checked={(d) => dayChecked(failure, d)} />
 					<FieldMessage id="habit-days" error={errors.days} class="mt-2" />
 				</fieldset>
-				<Button type="submit">{i18n.t('care.habits.add')}</Button>
+				<Button type="submit" variant="outline">{i18n.t('care.habits.add')}</Button>
 			</form>
 		{/key}
 	</Card.Content>

@@ -39,7 +39,7 @@
 			</a>
 		{/if}
 		{#if b.caption}
-			<span aria-hidden="true" class="font-mono text-[11px] tracking-[0.06em] text-muted-foreground">{b.caption}</span>
+			<span aria-hidden="true" class="text-xs text-muted-foreground">{b.caption}</span>
 		{/if}
 	</div>
 {/snippet}

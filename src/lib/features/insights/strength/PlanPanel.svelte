@@ -95,15 +95,15 @@
 						>
 							{i18n.tf('insights.plan.headline', plan.weeksOnTarget, plan.weeksCounted)}
 						</p>
-						<p class="text-sm text-muted-foreground tabular-nums" data-testid="stats-plan-rates">
+						<p
+							class="flex flex-wrap gap-x-4 text-sm text-muted-foreground tabular-nums"
+							data-testid="stats-plan-rates"
+						>
 							{#if plan.sessionsPct !== null}
-								{i18n.tf('insights.plan.sessions', plan.sessionsPct)}
-							{/if}
-							{#if plan.sessionsPct !== null && plan.setsPct !== null}
-								·
+								<span>{i18n.tf('insights.plan.sessions', plan.sessionsPct)}</span>{' '}
 							{/if}
 							{#if plan.setsPct !== null}
-								{i18n.tf('insights.plan.sets', plan.setsPct)}
+								<span>{i18n.tf('insights.plan.sets', plan.setsPct)}</span>
 							{/if}
 						</p>
 					</div>
@@ -164,7 +164,7 @@
 						<ul class="mt-1 space-y-0.5">
 							{#each ticks as t, i (i)}
 								<li data-kind={t.kind}>
-									<span class="tabular-nums">{dayLabel(i18n, t.date)}</span> ·
+									<span class="mr-2 tabular-nums">{dayLabel(i18n, t.date)}</span>
 									<span class="text-foreground">{t.text}</span>
 								</li>
 							{/each}

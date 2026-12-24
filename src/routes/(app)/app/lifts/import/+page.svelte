@@ -2,7 +2,6 @@
 	import FileUpIcon from '@lucide/svelte/icons/file-up';
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -34,8 +33,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('lifts.import.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('lifts.import.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('lifts.import.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('lifts.import.lede')}</p>
 	</header>
 	{#if errMsg}

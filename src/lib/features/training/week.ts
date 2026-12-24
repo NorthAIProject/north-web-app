@@ -23,7 +23,7 @@ export type SessionOption = { value: string; label: string };
 
 /** Every session of every saved plan, for pinning a day to one. */
 export function sessionOptions(plans: PlanSummary[]): SessionOption[] {
-	return plans.flatMap((p) => p.days.map((d, i) => ({ value: sessionValue(p.id, i), label: `${p.name} · ${d.focus}` })));
+	return plans.flatMap((p) => p.days.map((d, i) => ({ value: sessionValue(p.id, i), label: `${p.name}, ${d.focus}` })));
 }
 
 /** The saved plans written for exactly n days, other than source (Go: matchingExcept). */

@@ -70,7 +70,7 @@ test('the settings push row stays hidden when push is not configured', async ({
 }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/settings');
-	await expect(page.getByRole('heading', { level: 1, name: 'Account' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
 	const config = await page.request.get('/api/push/config');
 	const enabled = config.ok() && (await config.json()).enabled;
 	await expect(page.locator('[data-push]')).toHaveCount(enabled ? 1 : 0);

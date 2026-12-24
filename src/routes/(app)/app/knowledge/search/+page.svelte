@@ -67,7 +67,7 @@
 	<header class="border-b border-hairline pb-6">
 		<a
 			href="/app/knowledge"
-			class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase hover:text-foreground"
+			class="text-xs text-muted-foreground hover:text-foreground"
 		>
 			{'← ' + i18n.t('knowledge.title')}
 		</a>
@@ -100,7 +100,7 @@
 			<p class="text-sm text-muted-foreground">{i18n.t('knowledge.search.none')}</p>
 		{:else}
 			{#if !data.append}
-				<p class="mb-3 font-mono text-[11px] text-muted-foreground tabular-nums">{countLabel}</p>
+				<p class="mb-3 text-xs text-muted-foreground tabular-nums">{countLabel}</p>
 			{/if}
 			<div
 				id="knowledge-search-results-list"

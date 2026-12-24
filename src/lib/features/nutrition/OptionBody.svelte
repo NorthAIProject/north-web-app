@@ -34,7 +34,7 @@
 			<li class="flex items-center justify-between gap-2 text-sm">
 				<div class="min-w-0">
 					<div class="flex flex-wrap items-center gap-2">
-						<span>{mi.name} · {whole(mi.quantityGrams)}g</span>
+						<span>{mi.name}, {whole(mi.quantityGrams)}g</span>
 						{#if mi.estimated}
 							<Badge variant="outline">{i18n.t('nutrition.portion.estimated')}</Badge>
 						{/if}

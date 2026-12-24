@@ -10,7 +10,7 @@
 	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
 	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
 	import Markdown from '#lib/components/khepri/Markdown.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Progress } from '#lib/components/ui/progress/index.js';
@@ -36,9 +36,7 @@
 		goalActivityLabel,
 		goalProgress,
 		habitsDescription,
-		hydrationDescription,
 		hydrationHasData,
-		rangeLabel,
 		relativeTime,
 		sleepKPI,
 		streakKPI,
@@ -57,7 +55,6 @@
 
 	const i18n = useI18n();
 	const s = $derived(overview.snapshot);
-	const label = $derived(rangeLabel(i18n, s.range));
 
 	// The kind donut is built from the feed already on the page (Go buildKindDonut).
 	const donut = $derived.by(() => {
@@ -104,7 +101,7 @@
 	{#if s.briefing}
 		<Card.Root class="border-hairline bg-surface" data-testid="overview-briefing">
 			<Card.Content>
-				<MonoLabel text={i18n.t('dash.briefing.title')} />
+				<SectionLabel text={i18n.t('dash.briefing.title')} />
 				<Markdown source={s.briefing} class="prose prose-sm dark:prose-invert mt-2 max-w-none" />
 			</Card.Content>
 		</Card.Root>
@@ -114,7 +111,7 @@
 			<Card.Content>
 				<div class="flex flex-wrap items-center justify-between gap-3">
 					<div>
-						<MonoLabel text={i18n.t('dash.briefing.title')} />
+						<SectionLabel text={i18n.t('dash.briefing.title')} />
 						<p class="mt-1 text-sm leading-relaxed">{i18n.t('dash.briefing.empty')}</p>
 					</div>
 					<form method="post" action="?/briefing" use:enhance>
@@ -222,7 +219,7 @@
 						<EChart
 							id="dashboard-checkin-heatmap"
 							option={heatmap}
-							class="border-hairline mt-4 min-h-32 w-full rounded-md border"
+							class="mt-4 min-h-32 w-full"
 						/>
 					{/if}
 				{:else}
@@ -241,9 +238,9 @@
 						<li class="py-2">
 							<a href={e.href || undefined} class="group flex items-start gap-3">
 								<span
-									class="border-hairline text-muted-foreground group-hover:text-signal mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border transition-colors"
+									class="text-muted-foreground group-hover:text-signal mt-0.5 flex size-5 shrink-0 items-center justify-center transition-colors"
 								>
-									<Icon class="size-3" />
+									<Icon class="size-4" />
 								</span>
 								<span class="min-w-0 flex-1">
 									<span class="block truncate text-sm font-medium">{e.title}</span>
@@ -260,7 +257,7 @@
 				</ul>
 			{/if}
 		{/snippet}
-		{@render panel(i18n.t('dash.timeline.title'), i18n.tf('dash.timeline.desc', label), timeline)}
+		{@render panel(i18n.t('dash.timeline.title'), '', timeline)}
 	</div>
 
 	<div class="grid gap-4 lg:grid-cols-3">
@@ -268,10 +265,7 @@
 			{#if overview.habits.hasHabits}
 				<EChart id="dashboard-habit-gauge" option={gauge} class="min-h-48 w-full" />
 				<p class="text-muted-foreground mt-2 text-xs">
-					{i18n.tf('dash.habits.kept', overview.habits.kept, overview.habits.scheduled)}
-					{#if overview.habits.bestStreak > 0}
-						<span>· {i18n.tf('dash.habits.best', overview.habits.bestStreak)}</span>
-					{/if}
+					{i18n.tf('dash.habits.kept', overview.habits.kept, overview.habits.scheduled)}{#if overview.habits.bestStreak > 0}, {i18n.tf('dash.habits.best', overview.habits.bestStreak)}{/if}
 				</p>
 			{:else}
 				<!-- Habits are not on the Today card, so this empty state keeps its own way in. -->
@@ -292,7 +286,7 @@
 				<a href="/app/care" class="text-signal text-xs focus-visible:ring-ring inline-flex min-h-6 items-center rounded-sm outline-none hover:underline focus-visible:ring-2 pointer-coarse:min-h-11">{i18n.t('dash.hydration.cta')}</a>
 			{/if}
 		{/snippet}
-		{@render panel(i18n.t('dash.hydration.title'), hydrationDescription(i18n, overview), hydration)}
+		{@render panel(i18n.t('dash.hydration.title'), '', hydration)}
 
 		{#snippet split()}
 			{#if s.timeline.length > 0}
@@ -301,7 +295,7 @@
 				<p class="text-muted-foreground text-sm">{i18n.t('dash.timeline.empty')}</p>
 			{/if}
 		{/snippet}
-		{@render panel(i18n.t('dash.activity.title'), i18n.t('dash.activity.desc'), split)}
+		{@render panel(i18n.t('dash.activity.title'), '', split)}
 	</div>
 
 	{#if overview.newsTickerEnabled}

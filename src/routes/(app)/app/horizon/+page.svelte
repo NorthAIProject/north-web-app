@@ -6,7 +6,6 @@
 -->
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import MuscleViewer from '#lib/components/khepri/MuscleViewer.svelte';
 	import LowData from '#lib/features/horizon/LowData.svelte';
 	import RangeBar from '#lib/features/horizon/RangeBar.svelte';
@@ -39,15 +38,14 @@
 
 <div class="mx-auto w-full max-w-5xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('horizon.title')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('horizon.h1')}</h1>
-		<p class="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('horizon.title')}</h1>
+		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">
 			{i18n.t('horizon.lede')}
 		</p>
 	</header>
 
 	{#if !ready}
-		<div class="grid gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
 			<section
 				class="overflow-hidden rounded-2xl border border-hairline bg-surface p-4"
 				aria-label={i18n.t('horizon.figure')}
@@ -63,7 +61,7 @@
 			<LowData needs={h.needs} />
 		</div>
 	{:else}
-		<div class="grid gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-start">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-start">
 			<div class="space-y-4 md:sticky md:top-6">
 				<section
 					class="overflow-hidden rounded-2xl border border-hairline bg-surface p-4"
@@ -102,7 +100,6 @@
 			<div class="space-y-6">
 				{#if h.summary.length > 0 && isPlain(h.scenario)}
 					<section
-						class="border-l-2 border-agent/40 pl-4"
 						aria-label={i18n.t('horizon.summary')}
 						data-testid="horizon-summary"
 					>
@@ -155,7 +152,6 @@
 							<a href="/app/weekly" class="underline underline-offset-4"
 								>{i18n.t('horizon.deload.link')}</a
 							>
-							<span class="text-muted-foreground">{i18n.t('horizon.deload.yours')}</span>
 						</p>
 					</section>
 				{/if}

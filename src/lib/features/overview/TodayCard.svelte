@@ -25,7 +25,7 @@
 		<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 			<div class="min-w-0">
 				<p class="text-muted-foreground text-[13px]">
-					{i18n.t('dash.today.title')} · {i18n.tf('dash.today.progress', done, items.length)}
+					{i18n.t('dash.today.title')}, {i18n.tf('dash.today.progress', done, items.length)}
 				</p>
 				{#if next}
 					<p class="mt-1 text-lg font-medium tracking-tight">{i18n.t('dash.today.next')} {next.label}</p>
@@ -55,8 +55,8 @@
 						data-today-item={item.key}
 						data-done={item.done ? 'true' : undefined}
 						class={[
-							'group flex items-start gap-3 rounded-md border px-3 py-2 transition-colors',
-							isNext ? 'border-signal/40 bg-signal/5' : 'border-hairline hover:border-signal/40'
+							'group flex items-start gap-3 rounded-md px-3 py-2 transition-colors',
+							isNext ? 'bg-signal/10' : 'hover:bg-muted/50'
 						]}
 					>
 						<span

@@ -1,8 +1,8 @@
 <!-- Connect your AI assistant: agent connections and the model provider (Go: web/settings/connections.templ ConnectionsPage). -->
 <script lang="ts">
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { Button, buttonVariants } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -65,9 +65,9 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<!-- "Connections" stays as the eyebrow: the page also holds Telegram,
+		<!-- "Connections" stays above the title: the page also holds Telegram,
 		     the calendar and the model provider. -->
-		<MonoLabel text={i18n.t('settings.kpi.connections')} />
+		<SectionLabel text={i18n.t('settings.kpi.connections')} />
 		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('nav.agent-connections')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{i18n.t('conn.intro')}</p>
 		<a
@@ -257,17 +257,17 @@
 						<li class="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
 							<div class="min-w-0">
 								<p class="truncate text-sm font-medium">{conn.name}</p>
-								<p class="mt-0.5 font-mono text-xs text-muted-foreground">
-									{conn.kindLabel} · {conn.tokenPrefix}…
+								<p class="mt-0.5 flex gap-3 text-xs text-muted-foreground">
+									<span>{conn.kindLabel}</span>{' '}<span class="font-mono">{conn.tokenPrefix}…</span>
 								</p>
 								<p class="mt-0.5 text-xs text-muted-foreground">
 									{i18n.tf(
 										'settings.conn.added',
 										formatTime(i18n.locale, conn.createdAt, '2 Jan 2006', timezone)
-									)} ·
+									)},
 									<ConnectionStatus id={conn.id} lastUsedAt={conn.lastUsedAt} {timezone} />
 									{#if expired(conn.expiresAt)}
-										<span class="text-muted-foreground">· {i18n.t('conn.list.expired')}</span>
+										<span class="text-muted-foreground ml-1">({i18n.t('conn.list.expired')})</span>
 									{/if}
 								</p>
 							</div>

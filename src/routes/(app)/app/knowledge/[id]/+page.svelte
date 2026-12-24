@@ -30,7 +30,7 @@
 	<header class="space-y-3">
 		<a
 			href="/app/knowledge"
-			class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase hover:text-foreground"
+			class="text-xs text-muted-foreground hover:text-foreground"
 		>
 			{'← ' + i18n.t('knowledge.title')}
 		</a>
@@ -40,19 +40,19 @@
 		</div>
 		<dl class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-xs text-muted-foreground sm:grid-cols-4">
 			<div>
-				<dt class="text-[10px] tracking-wide uppercase">{i18n.t('knowledge.col.kind')}</dt>
+				<dt>{i18n.t('knowledge.col.kind')}</dt>
 				<dd class="mt-0.5 text-foreground">{fileTypeLabel(i18n, doc)}</dd>
 			</div>
 			<div>
-				<dt class="text-[10px] tracking-wide uppercase">{i18n.t('knowledge.col.size')}</dt>
+				<dt>{i18n.t('knowledge.col.size')}</dt>
 				<dd class="mt-0.5 text-foreground tabular-nums">{documentSize(i18n, doc)}</dd>
 			</div>
 			<div>
-				<dt class="text-[10px] tracking-wide uppercase">{i18n.t('knowledge.col.lines')}</dt>
+				<dt>{i18n.t('knowledge.col.lines')}</dt>
 				<dd class="mt-0.5 text-foreground tabular-nums">{documentLines(doc)}</dd>
 			</div>
 			<div>
-				<dt class="text-[10px] tracking-wide uppercase">{i18n.t('knowledge.col.read')}</dt>
+				<dt>{i18n.t('knowledge.col.read')}</dt>
 				<dd class="mt-0.5 text-foreground">{readWhen(i18n, doc, data.user.timezone)}</dd>
 			</div>
 		</dl>
@@ -75,7 +75,7 @@
 	{#if headings.length > 1}
 		<Card.Root class="border-hairline bg-surface">
 			<Card.Content class="py-4">
-				<p class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+				<p class="text-sm font-medium">
 					{i18n.t('knowledge.doc.contents')}
 				</p>
 				<ul class="mt-3 space-y-1">

@@ -71,7 +71,7 @@
 									<span class="text-muted-foreground ml-1 text-xs">{chip.delta}</span>
 								{/if}
 								{#if chip.carried}
-									<span class="text-muted-foreground ml-1 text-xs">· {i18n.t('progress.carried')}</span>
+									<span class="text-muted-foreground ml-1 text-xs">({i18n.t('progress.carried')})</span>
 								{/if}
 							</span>
 						{/each}

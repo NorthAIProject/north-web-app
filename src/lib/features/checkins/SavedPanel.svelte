@@ -65,7 +65,7 @@
 	{/if}
 	<Card.Root class="border-signal/30 bg-signal/5">
 		<Card.Content>
-			<p class="text-signal font-mono text-[10px] uppercase tracking-[0.14em]">{i18n.t('checkins.logged')}</p>
+			<p class="text-signal text-xs">{i18n.t('checkins.logged')}</p>
 			<p class="mt-2 text-lg font-medium tracking-tight">{checkinLabel(i18n, checkIn)}</p>
 			{#if checkIn.relatedGoalTitle}
 				<p class="text-muted-foreground mt-1 text-sm">{i18n.tf('checkins.related', checkIn.relatedGoalTitle)}</p>
@@ -89,7 +89,7 @@
 						{/each}
 					</ol>
 					{#if run.perfectWeek}
-						<p class="text-ember mt-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+						<p class="text-ember mt-2 text-xs">
 							{i18n.t('checkins.week.perfect')}
 						</p>
 					{/if}
@@ -107,7 +107,7 @@
 		{:else if note && note.text}
 			<div class="border-border bg-muted/40 rounded-lg border px-4 py-3" data-checkin-reply>
 				{#if note.kind === 'pattern'}
-					<p class="text-signal font-mono text-[10px] uppercase tracking-[0.14em]">{i18n.t('checkins.reply.pattern')}</p>
+					<p class="text-signal text-xs">{i18n.t('checkins.reply.pattern')}</p>
 				{/if}
 				<p class="mt-1 text-sm">{note.text}</p>
 			</div>

@@ -101,7 +101,7 @@ export function shareText(i18n: Translator, r: Recap): string {
 	] as const) {
 		if (n > 0) parts.push(`${i18n.t(key)}: ${n}`);
 	}
-	return i18n.tf(`recap.share.text.${recapKey(r.range)}`, parts.join(' · '));
+	return i18n.tf(`recap.share.text.${recapKey(r.range)}`, parts.join(', '));
 }
 
 /** Go Strip: the compact "your week" line on My Day. */

@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
 	import EChart from '#lib/components/khepri/EChart.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { SpecChart } from '#lib/components/ui/chart/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { bar } from '#lib/features/viz/chartjs.js';
@@ -51,7 +51,7 @@
 		/>
 		<div class="grid gap-3 lg:grid-cols-3">
 			<div class="border-hairline bg-surface/60 space-y-3 rounded-lg border p-4 lg:col-span-2">
-				<MonoLabel text={i18n.t('insights.nutrition.calories')} />
+				<SectionLabel text={i18n.t('insights.nutrition.calories')} />
 				<SpecChart
 					{...bar(
 						'insights-nutrition-calories',
@@ -63,7 +63,7 @@
 			</div>
 			{#if view.hasSplit}
 				<div class="border-hairline bg-surface/60 space-y-3 rounded-lg border p-4">
-					<MonoLabel text={i18n.t('insights.nutrition.split')} />
+					<SectionLabel text={i18n.t('insights.nutrition.split')} />
 					<EChart id="insights-nutrition-split" option={donutOption(view.macros)} class="min-h-48 w-full" />
 				</div>
 			{/if}

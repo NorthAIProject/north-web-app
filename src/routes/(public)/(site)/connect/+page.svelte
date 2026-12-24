@@ -5,7 +5,6 @@
 	that from the server once it is connected.
 -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { buttonVariants } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { CopyButton } from '#lib/components/ui/copybutton/index.js';
@@ -26,11 +25,10 @@ Header:    Authorization: Bearer <your key>`;
 
 <article class="mx-auto w-full max-w-2xl space-y-6 px-6 py-16">
 	<header>
-		<MonoLabel text="MCP" />
-		<h1 class="mt-2 text-3xl font-medium tracking-tight text-balance">{t('connect.title')}</h1>
+		<h1 class="text-3xl font-medium tracking-tight text-balance">{t('connect.title')}</h1>
 		<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{t('connect.lede')}</p>
 		<div class="mt-5">
-			<span class="font-mono text-xs tracking-wide text-muted-foreground uppercase"
+			<span class="text-sm font-medium"
 				>{t('connect.url')}</span
 			>
 			<div class="mt-1.5 flex items-center gap-2">

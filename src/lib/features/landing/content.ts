@@ -131,7 +131,7 @@ export function surfaces(t: T): Surface[] {
 		{
 			key: 'telegram',
 			name: 'Telegram',
-			chrome: 'Rumosol · online',
+			chrome: 'Rumosol',
 			gap: t('land.surf.tg.gap'),
 			messages: [
 				{ fromUser: true, body: t('land.surf.tg.1') },

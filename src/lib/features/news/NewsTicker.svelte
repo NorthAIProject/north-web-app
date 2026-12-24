@@ -36,8 +36,8 @@
 					{#each items as it (it.url)}
 						<li class="py-2">
 							<a href={it.url} target="_blank" rel="noopener" class="block hover:underline">
-								<span class="text-muted-foreground block text-xs">
-									{#if it.source}{it.source}{' · '}{/if}{timeAgo(i18n, it.publishedAt, now)}
+								<span class="text-muted-foreground flex gap-3 text-xs">
+									{#if it.source}<span>{it.source}</span>{/if}<span>{timeAgo(i18n, it.publishedAt, now)}</span>
 								</span>
 								<span class="text-sm font-medium">{it.title}</span>
 							</a>

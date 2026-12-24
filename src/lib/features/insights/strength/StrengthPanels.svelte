@@ -65,7 +65,7 @@
 				<ul class="mt-1 space-y-0.5">
 					{#each revisions as r, i (i)}
 						<li data-kind={r.kind}>
-							<span class="tabular-nums">{dayLabel(i18n, r.date)}</span> ·
+							<span class="mr-2 tabular-nums">{dayLabel(i18n, r.date)}</span>
 							<span class="text-foreground">{r.text}</span>
 						</li>
 					{/each}

@@ -25,7 +25,7 @@
 {#snippet legendSwatch(color: string, label: string)}
 	<span class="flex items-center gap-1.5">
 		<span class={['size-2 rounded-[2px]', color]}></span>
-		<span class="text-muted-foreground font-mono text-[10px] tracking-[0.14em] uppercase">{label}</span>
+		<span class="text-muted-foreground text-xs">{label}</span>
 	</span>
 {/snippet}
 
@@ -33,7 +33,7 @@
 	<CardHeader>
 		<div class="flex items-baseline justify-between gap-3">
 			<CardTitle class="text-base">{i18n.t('layout.readiness.title')}</CardTitle>
-			<span class="text-muted-foreground shrink-0 font-mono text-[10px]"
+			<span class="text-muted-foreground shrink-0 text-xs"
 				>{i18n.tf('layout.readiness.last', formatTime(i18n.locale, readiness.lastSession, 'Mon 2 Jan', timeZone))}</span
 			>
 		</div>

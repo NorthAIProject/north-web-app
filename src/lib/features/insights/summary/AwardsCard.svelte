@@ -31,11 +31,11 @@
 		{#if monthly}
 			<p class="mb-3 text-sm" data-monthly-summary>
 				<span class="font-medium">{monthly.title}</span>
-				<span class="text-muted-foreground tabular-nums">
+				<span class="text-muted-foreground ml-2 tabular-nums">
 					{#if monthly.met}
-						· {i18n.t('monthly.met')}
+						{i18n.t('monthly.met')}
 					{:else}
-						· {monthly.progressText}
+						{monthly.progressText}
 					{/if}
 				</span>
 			</p>

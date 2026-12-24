@@ -44,7 +44,7 @@
 		<div class="space-y-4">
 			{#if phone.number}
 				<div class="flex items-center gap-3">
-					<p class="flex-1 font-mono text-sm">{phone.number}</p>
+					<p class="flex-1 text-sm tabular-nums">{phone.number}</p>
 					<Badge variant="secondary">{i18n.t('social.phone.verified')}</Badge>
 					<PostForm action="/app/friends?/phoneRemove">
 						<Button type="submit" variant="ghost" size="sm">{i18n.t('social.remove')}</Button>

@@ -5,7 +5,6 @@
 -->
 <script lang="ts">
 	import { enhance, type ActionResult } from '$app/forms';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -72,8 +71,7 @@
 
 <div class="mx-auto w-full max-w-5xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('planimport.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('planimport.meal.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('planimport.meal.heading')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('planimport.meal.intro')}</p>
 	</header>
 	{#each notes as note (note)}
@@ -184,10 +182,10 @@
 				<Card.Header class="flex flex-row flex-wrap items-center justify-between gap-3">
 					<div>
 						<Card.Title>{dayLabel(i18n, day.label, i)}</Card.Title>
-						<p class="text-muted-foreground mt-1 font-mono text-xs">
+						<p class="text-muted-foreground mt-1 text-xs tabular-nums">
 							{macroLine(i18n, day.totals)}
 							{#if day.target}
-								<span>{tf(i18n, 'planimport.meal.target_left', macroLine(i18n, day.target), macroLine(i18n, day.remaining))}</span>
+								<span class="ml-3">{tf(i18n, 'planimport.meal.target_left', macroLine(i18n, day.target), macroLine(i18n, day.remaining))}</span>
 							{/if}
 						</p>
 						{#each over as o, k (k)}
@@ -329,7 +327,7 @@
 																aria-invalid={f.grams == null ? 'true' : undefined}
 															/>
 														</Table.Cell>
-														<Table.Cell class="align-top font-mono text-xs">{macroLine(i18n, f.macros)}</Table.Cell>
+														<Table.Cell class="align-top text-xs tabular-nums">{macroLine(i18n, f.macros)}</Table.Cell>
 														<Table.Cell class="align-top">
 															<Button
 																type="submit"

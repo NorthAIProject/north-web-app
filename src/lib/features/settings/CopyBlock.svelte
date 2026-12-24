@@ -7,7 +7,7 @@
 
 <div>
 	<div class="mb-1.5 flex items-center justify-between gap-2">
-		<span class="text-muted-foreground font-mono text-xs tracking-wide uppercase">{heading}</span>
+		<span class="text-muted-foreground text-xs">{heading}</span>
 		<CopyButton targetId={id} />
 	</div>
 	<pre

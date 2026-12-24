@@ -2,7 +2,6 @@
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
 	import EmptyState from '#lib/components/khepri/EmptyState.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { statusLabel, statusWord } from '#lib/features/reports/reports.js';
@@ -28,8 +27,7 @@
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header class="flex items-start justify-between gap-4">
 		<div>
-			<MonoLabel text={i18n.t('reports.mono')} />
-			<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('reports.h1')}</h1>
+			<h1 class="text-2xl font-medium tracking-tight">{i18n.t('reports.h1')}</h1>
 			<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('reports.lede')}</p>
 		</div>
 		<form method="post" action="?/generate" use:enhance={submit}>
@@ -54,7 +52,6 @@
 	{#if data.reports.length === 0}
 		<EmptyState
 			mascot
-			eyebrow={i18n.t('reports.mono')}
 			title={i18n.t('reports.empty.title')}
 			body={i18n.t('reports.empty.body')}
 		>
@@ -75,7 +72,7 @@
 									<p class="text-sm font-medium">{report.title}</p>
 									<p class="text-muted-foreground mt-1 text-xs">{statusLabel(i18n, report, timeZone)}</p>
 								</div>
-								<span class="text-muted-foreground font-mono text-[10px] uppercase tracking-wide">
+								<span class="text-muted-foreground text-xs">
 									{statusWord(i18n, report.status)}
 								</span>
 							</div>

@@ -4,7 +4,7 @@
 	x-data); this binds type.
 -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -35,7 +35,7 @@
 </script>
 
 <fieldset class="space-y-2" aria-describedby={describedBy(`${prefix}-type`, errors.plan_type)}>
-	<legend class="mb-2"><MonoLabel text={i18n.t('nutrition.macro.carbs')} /></legend>
+	<legend class="mb-2"><SectionLabel text={i18n.t('nutrition.macro.carbs')} /></legend>
 	{#each bands as b (b.id)}
 		<div class="flex items-center gap-2">
 			<input type="radio" id="{prefix}-type-{b.id}" name="plan_type" value={b.id} bind:group={type} class={radioClass} />

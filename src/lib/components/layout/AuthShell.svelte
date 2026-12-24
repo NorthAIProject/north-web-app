@@ -2,7 +2,6 @@
 	import type { Snippet } from 'svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import BrandLockup from '#lib/components/brand/BrandLockup.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import PageTitle from '#lib/features/landing/PageTitle.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import { page } from '$app/state';
@@ -41,9 +40,6 @@
 				></div>
 			{/if}
 			<BrandLockup href="/" markSize="size-7" textClass="text-xl font-medium tracking-tight" />
-			<div class="mt-3">
-				<MonoLabel text={i18n.t('layout.auth.tagline')} />
-			</div>
 		</div>
 		{@render children()}
 		<div class="mt-8 flex justify-center">

@@ -6,7 +6,6 @@
 	import EmptyState from '#lib/components/khepri/EmptyState.svelte';
 	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
 	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { browserApi } from '#lib/api/client.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import ActivitySessions from '#lib/features/fitness/ActivitySessions.svelte';
@@ -68,20 +67,17 @@
 <div class="mx-auto w-full max-w-5xl space-y-6 p-6 md:p-8">
 	<header class="flex flex-wrap items-start justify-between gap-4">
 		<div>
-			<MonoLabel text="Strava" />
-			<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('fitness.act.h1')}</h1>
+			<h1 class="text-2xl font-medium tracking-tight">{i18n.t('fitness.act.h1')}</h1>
 		</div>
 		<Button href="/app/fitness" variant="outline" size="sm">{i18n.t('fitness.act.back')}</Button>
 	</header>
 	{#if view === 'unconfigured'}
 		<EmptyState
-			eyebrow="Strava"
 			title={i18n.t('fitness.act.unconfigured.title')}
 			body={i18n.t('fitness.act.unconfigured.body')}
 		/>
 	{:else if view === 'disconnected'}
 		<EmptyState
-			eyebrow="Strava"
 			title={i18n.t('fitness.act.disconnected.title')}
 			body={i18n.t('fitness.act.disconnected.body')}
 		>
@@ -96,7 +92,6 @@
 	{:else if view === 'unavailable'}
 		<!-- Not "nothing imported yet": the history is unreadable, not empty. -->
 		<EmptyState
-			eyebrow="Strava"
 			title={i18n.t('fitness.act.unavail.title')}
 			body={i18n.t('fitness.act.unavail.body')}
 		>
@@ -105,7 +100,6 @@
 		</EmptyState>
 	{:else if view === 'empty'}
 		<EmptyState
-			eyebrow="Strava"
 			title={i18n.t('fitness.act.empty.title')}
 			body={i18n.t('fitness.act.empty.body')}
 		>
@@ -130,7 +124,7 @@
 		<div class="space-y-1">
 			<p class="text-base leading-relaxed">{trendSentence(i18n, trend)}</p>
 			{#if streakSentence(i18n, trend)}
-				<MonoLabel text={streakSentence(i18n, trend)} />
+				<span class="text-muted-foreground text-xs">{streakSentence(i18n, trend)}</span>
 			{/if}
 		</div>
 		{#if option}

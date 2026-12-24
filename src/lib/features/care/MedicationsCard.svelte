@@ -10,7 +10,7 @@
 	import { FieldMessage, describedBy } from '#lib/components/ui/field-message/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import ActionButton from './ActionButton.svelte';
@@ -57,12 +57,12 @@
 			<p class="text-muted-foreground mb-4 text-sm">{i18n.t('care.meds.none')}</p>
 		{/if}
 		{#if day.slots.length > 0}
-			<MonoLabel text={i18n.t('care.meds.today')} />
+			<SectionLabel text={i18n.t('care.meds.today')} />
 			<ul class="mb-6 mt-2 space-y-2">
 				{#each day.slots as s (s.medicationId + s.time)}
 					<li class="border-hairline flex items-center justify-between gap-3 rounded-lg border px-3 py-2">
 						<div class="min-w-0">
-							<span class="font-mono text-xs">{s.time}</span>
+							<span class="text-xs tabular-nums">{s.time}</span>
 							<span class="ml-2 text-sm font-medium">{medicationLabel(s)}</span>
 						</div>
 						<div class="flex shrink-0 items-center gap-2">
@@ -79,7 +79,7 @@
 			</ul>
 		{/if}
 		{#if day.asNeeded.length > 0}
-			<MonoLabel text={i18n.t('care.meds.asneeded')} />
+			<SectionLabel text={i18n.t('care.meds.asneeded')} />
 			<ul class="mb-6 mt-2 space-y-2">
 				{#each day.asNeeded as u (u.medicationId)}
 					<li class="border-hairline rounded-lg border px-3 py-2">
@@ -95,7 +95,7 @@
 							<ul class="mt-1 space-y-1">
 								{#each u.doses as d (d.id)}
 									<li class="text-muted-foreground flex items-center justify-between text-xs">
-										<span>{formatTime(i18n.locale, d.loggedAt, '15:04', timezone)} · {slotStatusLabel(i18n, d.status)}</span>
+										<span>{formatTime(i18n.locale, d.loggedAt, '15:04', timezone)}, {slotStatusLabel(i18n, d.status)}</span>
 										{@render undo(d.id)}
 									</li>
 								{/each}
@@ -106,7 +106,7 @@
 			</ul>
 		{/if}
 		{#if meds.length > 0}
-			<MonoLabel text={i18n.t('care.meds.manage')} />
+			<SectionLabel text={i18n.t('care.meds.manage')} />
 			<ul class="mb-6 mt-2 space-y-2">
 				{#each meds as m (m.id)}
 					<li class="border-hairline flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
@@ -164,7 +164,7 @@
 				{#each ['name', 'dose', 'times'] as field (field)}
 					<FieldMessage id="med_{field}" error={errors[field]} />
 				{/each}
-				<Button type="submit">{i18n.t('care.meds.add')}</Button>
+				<Button type="submit" variant="outline">{i18n.t('care.meds.add')}</Button>
 			</form>
 		{/key}
 	</Card.Content>

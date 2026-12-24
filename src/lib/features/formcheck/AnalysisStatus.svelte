@@ -53,7 +53,7 @@
 			<Card.Header>
 				<div class="flex items-center justify-between gap-3">
 					<Card.Title class="text-base">{i18n.t('form.result.title')}</Card.Title>
-					<Badge variant={confidence.variant}>{confidence.label}</Badge>
+					{#if confidence}<Badge variant={confidence.variant}>{confidence.label}</Badge>{/if}
 				</div>
 			</Card.Header>
 			<Card.Content>
@@ -77,24 +77,27 @@
 		{:else}
 			<h2 class="mb-3 text-sm font-medium">
 				{issuesHeading(i18n, a.issues.length)}
-				<span class="text-muted-foreground font-normal">— {i18n.t('form.result.tap')}</span>
 			</h2>
 			<div class="space-y-3">
 				{#each a.issues as issue, i (i)}
 					{@const severity = severityBadge(i18n, issue.severity)}
 					<Card.Root class={selected === i ? 'border-signal' : ''}>
 						<Card.Content>
-							<div class="flex items-start gap-3 pt-6">
+							<div class="flex items-start gap-3">
 								<button
 									type="button"
 									onclick={() => onselect(i)}
-									class="border-border hover:bg-accent shrink-0 rounded-md border px-2 py-1 font-mono text-xs transition-colors"
+									class="border-border hover:bg-accent shrink-0 rounded-md border px-2 py-1 text-xs tabular-nums transition-colors"
 								>
 									{timestamp(issue.at)}
 								</button>
 								<div class="min-w-0 flex-1">
-									<div class="mb-1 flex items-center gap-2">
-										<Badge variant={severity.variant}>{severity.label}</Badge>
+									<div class="mb-1">
+										{#if issue.severity === 'critical'}
+											<Badge variant={severity.variant}>{severity.label}</Badge>
+										{:else}
+											<span class="text-muted-foreground text-xs">{severity.label}</span>
+										{/if}
 									</div>
 									<p class="text-sm">{issue.observation}</p>
 									<p class="text-muted-foreground mt-1 text-sm">{issue.correction}</p>

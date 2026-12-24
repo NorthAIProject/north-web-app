@@ -128,7 +128,7 @@
 									<span class="text-muted-foreground shrink-0 text-xs tabular-nums">
 										{formatCount(h.kept)}/{formatCount(h.scheduled)}
 										{#if h.streak > 0}
-											<span>· {i18n.tf('insights.body.habits.streak', h.streak)}</span>
+											<span class="ml-2">{i18n.tf('insights.body.habits.streak', h.streak)}</span>
 										{/if}
 									</span>
 								</div>

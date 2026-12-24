@@ -6,11 +6,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Mascot from './Mascot.svelte';
-	import MonoLabel from './MonoLabel.svelte';
 	import type { EmptyStateProps } from './types.js';
 
 	let {
-		eyebrow = '',
 		title,
 		body = '',
 		mascot = false,
@@ -23,10 +21,7 @@
 	{#if mascot}
 		<Mascot size="md" class="mb-4" />
 	{/if}
-	{#if eyebrow}
-		<MonoLabel text={eyebrow} />
-	{/if}
-	<h2 class="mt-2 text-lg font-medium tracking-tight">{title}</h2>
+	<h2 class="text-lg font-medium tracking-tight">{title}</h2>
 	{#if body}
 		<p class="text-muted-foreground mt-1 max-w-sm text-sm leading-relaxed">{body}</p>
 	{/if}

@@ -87,7 +87,7 @@ export function weekSource(i18n: Translator, hub: FitnessHub, now: Date): string
 		return i18n.tf('fitness.source.synced', ago(i18n, s.lastSyncedAt, now));
 	if (s.connected) return i18n.t('fitness.source.waiting');
 	if (hub.week.sessions > 0) return i18n.t('fitness.source.tracked');
-	return i18n.t('fitness.source.none');
+	return i18n.t(s.configured ? 'fitness.source.none' : 'fitness.source.track');
 }
 
 /** The Strava view when there is one to show, the timer's history otherwise. */
@@ -109,13 +109,13 @@ function pace(r: HubSession): string {
 }
 
 /** The line under a session's name: only the parts it has (Go: recentDetail). */
-export function recentDetail(i18n: Translator, r: HubSession): string {
+export function recentDetail(i18n: Translator, r: HubSession): string[] {
 	const parts = [shortDuration(r.durationSeconds)];
 	if (r.distanceKm >= 0.1) parts.push(oneDecimal(i18n, r.distanceKm) + ' km');
 	const p = pace(r);
 	if (p) parts.push(p);
 	if (r.calories > 0) parts.push(`${whole(r.calories)} kcal`);
-	return parts.join(' · ');
+	return parts;
 }
 
 /** "Walking (brisk pace)" reads as Walking (Go: recentTitle). */
@@ -149,9 +149,9 @@ export function recentIcon(r: HubSession): RecentIcon {
 	return 'activity';
 }
 
-/** 25 Sep · 17:25 in the reader's zone (Go: when). */
+/** 25 Sep, 17:25 in the reader's zone (Go: when). */
 export function when(i18n: Translator, t: string, timeZone: string): string {
-	return formatTime(i18n.locale, t, '2 Jan · 15:04', timeZone);
+	return formatTime(i18n.locale, t, '2 Jan, 15:04', timeZone);
 }
 
 /** The newest day with a reading (Go: Trend.latest). */

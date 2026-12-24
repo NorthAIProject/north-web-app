@@ -30,7 +30,7 @@ export function clock(iso: string, timeZone: string): string {
 	return `${hour === '24' ? '00' : hour}:${minute}`;
 }
 
-/** Why a message nobody asked for is here: "Briefing · 07:00", "Standing task". */
+/** Why a message nobody asked for is here: "Briefing, 07:00", "Standing task". */
 export function captionText(i18n: Translator, m: ChatMessage, timeZone: string): string {
 	const label = (m.sourceLabel ?? '').trim();
 	switch (label) {

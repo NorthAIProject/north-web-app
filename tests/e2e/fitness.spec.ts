@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 	});
 });
 
-test('hub renders the empty week, Strava unconfigured and the explore list', async ({
+test('hub renders the empty week, no Strava card while it is unconfigured, and the explore list', async ({
 	page,
 	request
 }) => {
@@ -20,9 +20,9 @@ test('hub renders the empty week, Strava unconfigured and the explore list', asy
 	await expect(page).toHaveTitle(/Fitness/);
 	await expect(page.getByRole('heading', { name: 'Fitness', level: 1 })).toBeVisible();
 	await expect(page.getByText('This week')).toBeVisible();
-	await expect(page.getByText('Track a session or connect Strava to fill this in')).toBeVisible();
+	await expect(page.getByText('Track a session to fill this in')).toBeVisible();
 	await expect(page.getByText('No sessions yet')).toBeVisible();
-	await expect(page.getByText('Not configured on this server.')).toBeVisible();
+	await expect(page.getByText('Strava', { exact: true })).toHaveCount(0);
 	await expect(page.getByText('No training plan yet.')).toBeVisible();
 	await expect(page.getByRole('link', { name: /Activity timer/ })).toBeVisible();
 	await expect(page.getByRole('link', { name: /Track activity/ })).toHaveAttribute(
@@ -48,18 +48,18 @@ test('hub shows a logged session in the week and the recent list', async ({ page
 	await expect(page.getByText('Tracked sessions')).toBeVisible();
 	await expect(page.getByText('1 session', { exact: true })).toBeVisible();
 	await expect(page.getByText('Walking', { exact: true })).toBeVisible();
-	await expect(page.getByText(/45m · 4\.5 km · 10:00\/km · \d+ kcal/)).toBeVisible();
+	await expect(page.getByText(/45m 4\.5 km 10:00\/km \d+ kcal/)).toBeVisible();
 	await expect(page.getByRole('link', { name: 'See all' })).toHaveAttribute(
 		'href',
 		'/app/activity'
 	);
 });
 
-test('activities page says Strava is not configured', async ({ page, request }) => {
+test('activities page says Strava is not available', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/fitness/activities');
 	await expect(page.getByRole('heading', { name: 'Your training' })).toBeVisible();
-	await expect(page.getByText('Strava is not configured')).toBeVisible();
+	await expect(page.getByText('Strava is not available')).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Back to Fitness' })).toHaveAttribute(
 		'href',
 		'/app/fitness'

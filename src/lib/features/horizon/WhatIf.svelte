@@ -68,9 +68,11 @@
 			</div>
 		{/if}
 	</div>
-	<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
-		{scenario.extraSessions > 0
-			? i18n.t('horizon.whatif.extra.note')
-			: i18n.t('horizon.whatif.note')}
-	</p>
+	{#if !isPlain(scenario)}
+		<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+			{scenario.extraSessions > 0
+				? i18n.t('horizon.whatif.extra.note')
+				: i18n.t('horizon.whatif.note')}
+		</p>
+	{/if}
 </section>

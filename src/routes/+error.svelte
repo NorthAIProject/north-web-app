@@ -22,7 +22,7 @@
 <AuthShell title={view.title}>
 	<Card.Root>
 		<Card.Header>
-			<Card.Title><span class="tabular-nums">{page.status}</span> · {view.title}</Card.Title>
+			<Card.Title>{view.title}</Card.Title>
 		</Card.Header>
 		<Card.Content>
 			<Alert.Root variant="destructive">
@@ -32,7 +32,7 @@
 				</Alert.Description>
 			</Alert.Root>
 			{#if page.error?.requestId}
-				<p class="mt-3 font-mono text-[10px] text-muted-foreground">
+				<p class="mt-3 font-mono text-xs text-muted-foreground">
 					{i18n.tf('layout.error.reference', page.error.requestId)}
 				</p>
 			{/if}

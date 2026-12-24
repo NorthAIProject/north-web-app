@@ -125,7 +125,7 @@
 			<div class="mt-3 flex flex-wrap gap-1.5" data-testid="soreness">
 				{#each b.soreness as so (so.region)}
 					<span class={cn('rounded-full px-2 py-0.5 text-xs font-medium', sorenessClass(so.severity))}>
-						{i18n.t(`day.region.${so.region}`)} · {i18n.t(`day.severity.${so.severity}`)}
+						{i18n.t(`day.region.${so.region}`)}: {i18n.t(`day.severity.${so.severity}`)}
 					</span>
 				{/each}
 			</div>

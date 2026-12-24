@@ -2,7 +2,6 @@
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
 	import { formatTime } from '#lib/components/khepri/dates.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import DecisionFormCard from '#lib/features/decisions/DecisionFormCard.svelte';
 	import { formFor, type DecisionForm } from '#lib/features/decisions/form.js';
@@ -22,8 +21,7 @@
 
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('decisions.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{d.title}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{d.title}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">
 			{formatTime(i18n.locale, d.decidedAt, '2 January 2006', data.user.timezone)}
 		</p>

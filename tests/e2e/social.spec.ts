@@ -133,8 +133,8 @@ test('give kudos on a friend’s moment and take it back', async ({ page, reques
 	const item = page.locator('#feed li[data-feed-item]', { hasText: 'Run 5k' });
 	await expect(item).toBeVisible();
 	await item.getByRole('button', { name: 'Give kudos' }).click();
-	await expect(item.getByRole('button', { name: 'Kudos · 1' })).toBeVisible();
-	await item.getByRole('button', { name: 'Kudos · 1' }).click();
+	await expect(item.getByRole('button', { name: 'Kudos (1)' })).toBeVisible();
+	await item.getByRole('button', { name: 'Kudos (1)' }).click();
 	await expect(item.getByRole('button', { name: 'Give kudos' })).toBeVisible();
 });
 

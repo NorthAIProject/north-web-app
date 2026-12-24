@@ -131,7 +131,7 @@ export function checkInCountKPI(i18n: Translator, count: number): string {
 	return i18n.tf('checkins.kpi.count.many', count);
 }
 
-/** checkinLabel: "Mon 27 Oct — mood 4 · energy 3". */
+/** checkinLabel: "Mon 27 Oct — mood 4, energy 3". */
 export function checkinLabel(i18n: Translator, c: Pick<CheckIn, 'localDate' | 'mood' | 'energy'>): string {
 	return i18n.tf('checkins.label', formatTime(i18n.locale, c.localDate, 'Mon 2 Jan', 'UTC'), c.mood, c.energy);
 }
@@ -151,7 +151,7 @@ export function edited(c: Pick<CheckIn, 'createdAt' | 'updatedAt'>): boolean {
 /** entryTimes: when it was logged, and when last edited if notably later. */
 export function entryTimes(i18n: Translator, c: CheckIn, timeZone: string): string {
 	let out = i18n.tf('checkins.meta.at', clockIn(c.createdAt, timeZone));
-	if (edited(c)) out += ' · ' + i18n.tf('checkins.meta.edited', clockIn(c.updatedAt, timeZone));
+	if (edited(c)) out += ', ' + i18n.tf('checkins.meta.edited', clockIn(c.updatedAt, timeZone));
 	return out;
 }
 
@@ -171,8 +171,8 @@ function streakSaved(i18n: Translator, streak: number): string {
 export function runLine(i18n: Translator, run: Run): string {
 	if (run.current === 1 && run.previousRun >= 3) return i18n.tf('checkins.streak.newrun', run.best);
 	let line = streakSaved(i18n, run.current);
-	if (run.restsUsed === 1) line += ' · ' + i18n.t('checkins.rests.used.one');
-	else if (run.restsUsed > 1) line += ' · ' + i18n.tf('checkins.rests.used.many', run.restsUsed);
+	if (run.restsUsed === 1) line += ', ' + i18n.t('checkins.rests.used.one');
+	else if (run.restsUsed > 1) line += ', ' + i18n.tf('checkins.rests.used.many', run.restsUsed);
 	return line;
 }
 

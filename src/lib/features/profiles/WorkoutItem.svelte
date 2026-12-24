@@ -13,7 +13,7 @@
 <li class="mt-3 first:mt-0">
 	<p class="text-sm">
 		<span class="font-medium">{card.name}</span>
-		<span class="text-muted-foreground">· {formatTime(i18n.locale, card.endedAt, '2 Jan', timeZone)}</span>
+		<span class="text-muted-foreground ml-1">{formatTime(i18n.locale, card.endedAt, '2 Jan', timeZone)}</span>
 	</p>
 	<WorkoutCard card={toCardData(card)} href={workoutHref(handle, card)} />
 </li>

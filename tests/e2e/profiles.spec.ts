@@ -60,12 +60,12 @@ test('workouts list and one workout render', async ({ page, request }) => {
 	await expect(page.getByTestId('workout-card')).toHaveCount(1);
 	await page.locator(`a[href="/app/u/${owner.handle}/workouts"]`).click();
 	await expect(page).toHaveURL(new RegExp(`/app/u/${owner.handle}/workouts$`));
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Grace Hopper · Workouts/);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Grace Hopper: Workouts/);
 	await expect(page.getByTestId('workout-card')).toHaveCount(1);
 
 	await page.getByTestId('workout-card').getByRole('link').click();
 	await expect(page).toHaveURL(new RegExp(`/workouts/${session.id}$`));
-	await expect(page.getByText(/Grace Hopper · /)).toBeVisible();
+	await expect(page.getByText(/Grace Hopper, /)).toBeVisible();
 	await expect(page.getByRole('link', { name: '← Back to profile' })).toBeVisible();
 });
 
