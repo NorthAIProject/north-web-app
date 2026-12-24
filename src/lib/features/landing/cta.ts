@@ -23,7 +23,7 @@ export function planCta(signedIn: boolean, label: string, t: T): string {
 
 // The store links. Each is one line to change when a listing goes live.
 // Android has no build yet, so the Play badge renders muted and is not a link.
-export const appStoreURL = 'https://apps.apple.com/pt/app/khepri/id6815721581?l=en-GB';
+export const appStoreURL = 'https://apps.apple.com/pt/app/rumosol/id6815721581?l=en-GB';
 export const iosBetaURL = 'https://testflight.apple.com/join/MCwG7x6H';
 export const playStoreURL = '';
 
