@@ -94,7 +94,7 @@ test('a file that is not a video is refused with the reason', async ({ page, req
 	await signIn(page, user, '/app/form');
 	await page.locator('#video').setInputFiles({ name: 'notes.mp4', mimeType: 'video/mp4', buffer: Buffer.from('not a video at all') });
 	await page.getByRole('button', { name: 'Analyse my form' }).click();
-	await expect(page.getByText('That does not look like a video Rumosol can read.')).toBeVisible();
+	await expect(page.getByText('This browser could not read that clip.')).toBeVisible();
 	await expect(page).toHaveURL(/\/app\/form$/);
 });
 

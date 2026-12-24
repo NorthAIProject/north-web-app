@@ -21,10 +21,14 @@
 	} = $props();
 
 	let supported = $state(true);
+	// False until the click handler is attached. A click on the server-rendered
+	// button would otherwise be lost without a word.
+	let ready = $state(false);
 	let busy = $state(false);
 
 	onMount(() => {
 		supported = passkeysSupported();
+		ready = true;
 	});
 
 	// What the page holds at the click. Like passkey.js, read #email and
@@ -63,7 +67,7 @@
 	variant="outline"
 	class="w-full"
 	data-passkey-mode={mode}
-	disabled={!supported || busy}
+	disabled={!ready || !supported || busy}
 	title={supported ? undefined : 'Passkeys are not supported in this browser.'}
 	onclick={start}
 >

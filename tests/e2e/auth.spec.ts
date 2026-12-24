@@ -239,7 +239,7 @@ test('passkeys: create an account with one, then sign in with it', async ({ page
 	test.skip(!options.passkey, 'passkeys are off in this API');
 	await virtualAuthenticator(page);
 
-	const email = `e2e-passkey-${Date.now()}@khepri.local`;
+	const email = `e2e-passkey-${crypto.randomUUID()}@khepri.local`;
 	await page.goto('/signup');
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Name').fill('Passkey Tester');
@@ -256,12 +256,26 @@ test('passkeys: create an account with one, then sign in with it', async ({ page
 	expect(await (await page.request.get('/api/me')).text()).toContain(email);
 });
 
+test('passkeys: the button waits for the page to be live', async ({ page, request, browser }) => {
+	const options = await (await request.get(`${apiUrl}/auth/options`)).json();
+	test.skip(!options.passkey, 'passkeys are off in this API');
+	// As the server sends it, before any script: a click here would do nothing.
+	const still = await browser.newContext({ javaScriptEnabled: false });
+	const before = await still.newPage();
+	await before.goto(`${webUrl}/login`);
+	await expect(before.getByRole('button', { name: 'Use a passkey' })).toBeDisabled();
+	await still.close();
+
+	await page.goto('/login');
+	await expect(page.getByRole('button', { name: 'Use a passkey' })).toBeEnabled();
+});
+
 test('passkeys: sign in on the consent screen, then approve', async ({ page, request }) => {
 	const options = await (await request.get(`${apiUrl}/auth/options`)).json();
 	test.skip(!options.passkey, 'passkeys are off in this API');
 	await virtualAuthenticator(page);
 
-	const email = `e2e-passkey-consent-${Date.now()}@khepri.local`;
+	const email = `e2e-passkey-consent-${crypto.randomUUID()}@khepri.local`;
 	await page.goto('/signup');
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Name').fill('Passkey Consent');

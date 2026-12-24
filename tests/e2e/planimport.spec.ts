@@ -116,7 +116,9 @@ test('a file with both plans: each is reviewed and saved in turn', async ({ page
 	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
 
 	// Refused for want of a carb type: still here, with the other plan waiting.
+	// Wait for the refusal itself: it redraws the form, over anything typed before it.
 	await page.getByRole('button', { name: 'Save plan' }).click();
+	await expect(page.getByText("Choose a carb type for the plan.")).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Skip this plan' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Check your meal plan' })).toBeVisible();
 
