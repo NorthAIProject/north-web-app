@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import DecisionCard from '#lib/features/decisions/DecisionCard.svelte';
 	import DecisionFormCard from '#lib/features/decisions/DecisionFormCard.svelte';
 	import type { DecisionForm } from '#lib/features/decisions/form.js';
@@ -19,8 +18,7 @@
 
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('decisions.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('decisions.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('decisions.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('decisions.intro')}</p>
 	</header>
 	<DecisionFormCard

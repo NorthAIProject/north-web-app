@@ -23,7 +23,7 @@
 			<div class="flex justify-center">
 				<Mascot size="md" />
 			</div>
-			<EmptyState eyebrow={step.eyebrow} title={step.title} body={step.body}>
+			<EmptyState title={step.title} body={step.body}>
 				<Button href={step.href}>{step.cta}</Button>
 				{#if dismiss}
 					<Button variant="ghost" size="sm" data-push-dismiss onclick={dismiss}>{i18n.t('dash.notnow')}</Button>

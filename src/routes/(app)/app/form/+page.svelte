@@ -1,17 +1,16 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import UploadIcon from '@lucide/svelte/icons/upload';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import { pageTitle } from '#lib/brand.js';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
-	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import QuotaRefused from '#lib/features/formcheck/QuotaRefused.svelte';
 	import { extractStills, type Stills } from '#lib/features/formcheck/frames.js';
 	import { uploadFormCheck } from '#lib/features/formcheck/upload.js';
-	import { issueCountBadge } from '#lib/features/formcheck/view.js';
+	import { issueCount } from '#lib/features/formcheck/view.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
 
@@ -75,13 +74,13 @@
 	{/if}
 	<Card.Root class="mb-8">
 		<Card.Content>
-			<form method="post" enctype="multipart/form-data" class="space-y-4 pt-6" onsubmit={submit}>
-				<Input id="video" name="video" type="file" accept="video/mp4,video/quicktime,video/webm" required bind:files />
-				<p class="text-muted-foreground text-xs">
-					{i18n.t('form.upload.help')}
-				</p>
+			<form method="post" enctype="multipart/form-data" class="space-y-4" onsubmit={submit}>
+				<div class="space-y-2">
+					<label for="video" class="text-sm font-medium">{i18n.t('form.upload.label')}</label>
+					<Input id="video" name="video" type="file" accept="video/mp4,video/quicktime,video/webm" required bind:files aria-describedby="video-help" />
+					<p id="video-help" class="text-muted-foreground text-xs">{i18n.t('form.upload.help')}</p>
+				</div>
 				<Button type="submit" class="w-full" disabled={submitting}>
-					<UploadIcon class="size-4" />
 					{submitting ? i18n.t(preparing ? 'form.upload.preparing' : 'form.upload.sending') : i18n.t('form.upload.submit')}
 				</Button>
 			</form>
@@ -101,10 +100,10 @@
 						</p>
 						<p class="text-muted-foreground text-xs">{when(a.createdAt)}</p>
 					</div>
-					{#if a.result}
-						{@const badge = issueCountBadge(i18n, a.result)}
-						<Badge variant={badge.variant}>{badge.label}</Badge>
-					{/if}
+					<span class="text-muted-foreground flex shrink-0 items-center gap-2 text-sm">
+						{#if a.result}{issueCount(i18n, a.result)}{/if}
+						<ChevronRightIcon class="size-4" aria-hidden="true" />
+					</span>
 				</a>
 			{/each}
 		</div>

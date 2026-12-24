@@ -85,7 +85,7 @@
 				]}
 			>
 				{i18n.t(tab.key)}
-				<span class="font-mono text-[10px] tabular-nums opacity-70">{filterCount(documents, tab.value)}</span>
+				<span class="text-xs tabular-nums opacity-70">{filterCount(documents, tab.value)}</span>
 			</button>
 		{/each}
 	</div>
@@ -134,7 +134,7 @@
 						<Table.Row hidden={!showsUnder(d, filter)}>
 							<Table.Cell class="pl-3">
 								<span
-									class="inline-flex size-8 items-center justify-center rounded-md bg-muted font-mono text-[9px] font-medium tracking-wide text-muted-foreground"
+									class="inline-flex size-8 items-center justify-center rounded-md bg-muted text-[10px] font-medium text-muted-foreground"
 									title={fileTypeLabel(i18n, d)}
 								>
 									{typeCode(i18n, d)}

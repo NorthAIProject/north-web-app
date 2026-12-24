@@ -45,12 +45,12 @@
 		>
 			<div class="bg-foreground/80 mx-auto mb-4 h-5 w-24 rounded-full"></div>
 			<div class="px-2">
-				<p class="text-muted-foreground font-mono text-[9px] tracking-[0.14em] uppercase">{t('land.phone.exercise')}</p>
+				<p class="text-muted-foreground text-[9px]">{t('land.phone.exercise')}</p>
 				<p class="mt-2 text-lg font-semibold">{t('land.lift.backsquat')}</p>
 				<p class="text-muted-foreground text-xs">{t('land.phone.set')}</p>
 			</div>
 			<div class="bg-surface border-hairline mt-4 rounded-2xl border p-4">
-				<p class="text-muted-foreground text-center text-[10px] font-medium tracking-[0.1em] uppercase">{t('land.phone.weight')}</p>
+				<p class="text-muted-foreground text-center text-[10px] font-medium">{t('land.phone.weight')}</p>
 				<div class="mt-2 flex items-center justify-between">
 					<span class="text-signal flex size-8 items-center justify-center rounded-full border border-current">
 						<MinusIcon class="size-4" />

@@ -76,7 +76,7 @@ export function waterKPI(i18n: Translator, s: Snapshot): string {
 export function sleepKPI(s: Snapshot): string {
 	if (!s.sleep.logged) return '—';
 	let text = formatSleep(s.sleep.durationMinutes);
-	if (s.sleep.quality != null) text += ` · ${s.sleep.quality}/5`;
+	if (s.sleep.quality != null) text += `, ${s.sleep.quality}/5`;
 	return text;
 }
 
@@ -184,7 +184,7 @@ function checkInItem(i18n: Translator, s: Snapshot, timezone?: string): TodayIte
 function trainItem(i18n: Translator, o: Overview, day: PlanDay, done: boolean): TodayItem {
 	const focus = day.focus || day.weekday;
 	let detail = i18n.tf('dash.today.train.count', day.exerciseCount);
-	if (day.startTime) detail = `${day.startTime} · ${detail}`;
+	if (day.startTime) detail = `${day.startTime}, ${detail}`;
 	return {
 		key: 'train',
 		icon: 'dumbbell',
@@ -203,8 +203,4 @@ export function showToday(s: Snapshot): boolean {
 
 export function habitsDescription(i18n: Translator, o: Overview): string {
 	return i18n.t(o.habits.hasHabits ? 'dash.habits.desc' : 'dash.habits.empty');
-}
-
-export function hydrationDescription(i18n: Translator, o: Overview): string {
-	return i18n.t(hydrationHasData(o) ? 'dash.hydration.desc' : 'dash.hydration.empty');
 }

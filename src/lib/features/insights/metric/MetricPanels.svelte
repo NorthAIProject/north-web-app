@@ -2,7 +2,7 @@
 <script lang="ts">
 	import TrendingDownIcon from '@lucide/svelte/icons/trending-down';
 	import TrendingUpIcon from '@lucide/svelte/icons/trending-up';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { SpecChart } from '#lib/components/ui/chart/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { bar } from '#lib/features/viz/chartjs.js';
@@ -81,7 +81,7 @@
 
 		{#if view.comparison.hasPrior}
 			<section class="space-y-3">
-				<MonoLabel text={i18n.t('insights.metric.compare')} />
+				<SectionLabel text={i18n.t('insights.metric.compare')} />
 				<div class="border-hairline bg-surface/60 space-y-3 rounded-lg border p-4">
 					{@render comparisonBar(view.comparison.currentLabel, view.comparison.currentValue, view.comparison.currentPct, true)}
 					{@render comparisonBar(view.comparison.priorLabel, view.comparison.priorValue, view.comparison.priorPct, false)}

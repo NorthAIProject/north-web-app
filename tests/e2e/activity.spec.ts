@@ -84,7 +84,7 @@ test('log a finished session with distance and a start time', async ({ page, req
 	await page.getByLabel('Started (optional)').fill('2026-10-01T08:00');
 	await page.getByRole('button', { name: 'Log session' }).click();
 
-	const row = page.getByText(/1 Oct · 30 min · 5\.0 km · 6:00 \/km · ~\d+ kcal/);
+	const row = page.getByText(/1 Oct 30 min 5\.0 km 6:00 \/km ~\d+ kcal/);
 	await expect(row).toBeVisible();
 	const overview = await api(request, user, 'GET', '/activity');
 	const logged = overview.recent.find((s: { startedAt: string }) =>

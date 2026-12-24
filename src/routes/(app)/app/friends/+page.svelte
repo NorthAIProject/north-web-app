@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { CopyButton } from '#lib/components/ui/copybutton/index.js';
@@ -51,8 +50,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('social.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('social.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('social.title')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{i18n.t('social.intro')}</p>
 	</header>
 

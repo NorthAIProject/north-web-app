@@ -76,7 +76,7 @@
 						onclick={() => (editing = !editing)}
 						aria-expanded={editing}
 						aria-label="{i18n.t('workouts.ex.edit.title')}: {prescription(i18n, ex)}"
-						class="text-muted-foreground hover:text-foreground shrink-0 font-mono text-sm underline decoration-dotted underline-offset-4"
+						class="text-muted-foreground hover:text-foreground shrink-0 text-sm tabular-nums underline decoration-dotted underline-offset-4"
 						title={i18n.t('workouts.ex.edit.title')}
 					>
 						{prescription(i18n, ex)}
@@ -106,10 +106,7 @@
 				<p class="text-muted-foreground mt-1 text-sm">{ex.formCues}</p>
 			{/if}
 			<p class="text-muted-foreground mt-1 text-xs">
-				{exerciseDetails(i18n, ex)}
-				{#if ex.substitute}
-					· {i18n.tf('workouts.ex.substitute', ex.substitute)}
-				{/if}
+				{exerciseDetails(i18n, ex)}{#if ex.substitute}, {i18n.tf('workouts.ex.substitute', ex.substitute)}{/if}
 			</p>
 			<div class="mt-2 flex flex-wrap items-center gap-2">
 				<!-- Order is training information, so the ends simply have no button. -->

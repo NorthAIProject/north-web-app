@@ -8,9 +8,9 @@
 	import DumbbellIcon from '@lucide/svelte/icons/dumbbell';
 	import MoonIcon from '@lucide/svelte/icons/moon';
 	import SmileIcon from '@lucide/svelte/icons/smile';
-	import SparklesIcon from '@lucide/svelte/icons/sparkles';
 	import EChart from '#lib/components/khepri/EChart.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import Highlights from '../Highlights.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { SpecChart } from '#lib/components/ui/chart/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { gaugeOption } from '#lib/features/viz/echarts.js';
@@ -40,7 +40,7 @@
 	<div class="space-y-6">
 		<section class="space-y-3">
 			<div class="flex items-baseline justify-between">
-				<MonoLabel text={i18n.t('insights.summary.scores')} />
+				<SectionLabel text={i18n.t('insights.summary.scores')} />
 				{#if view.judged > 0}
 					<p class="text-muted-foreground text-xs tabular-nums">
 						{i18n.tf('insights.summary.onTrack', view.onTrack, view.judged)}
@@ -89,22 +89,12 @@
 		</section>
 
 		{#if view.highlights.length > 0}
-			<section class="space-y-3">
-				<MonoLabel text={i18n.t('insights.summary.highlights')} />
-				<ul class="border-hairline bg-surface/60 divide-hairline divide-y rounded-lg border">
-					{#each view.highlights as line, i (i)}
-						<li class="flex items-start gap-2.5 p-4">
-							<SparklesIcon class="text-signal mt-0.5 size-3.5 shrink-0" />
-							<p class="text-sm leading-relaxed">{line}</p>
-						</li>
-					{/each}
-				</ul>
-			</section>
+			<Highlights lines={view.highlights} />
 		{/if}
 
 		{#if view.pinned.length > 0}
 			<section class="space-y-3">
-				<MonoLabel text={i18n.t('insights.summary.pinned')} />
+				<SectionLabel text={i18n.t('insights.summary.pinned')} />
 				<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 					{#each view.pinned as c, i (i)}
 						{@const meta = pinnedMeta[c.metricKey ?? '']}
@@ -137,7 +127,7 @@
 
 		{#if view.days.length > 0}
 			<section class="space-y-3">
-				<MonoLabel text={i18n.t('insights.summary.days')} />
+				<SectionLabel text={i18n.t('insights.summary.days')} />
 				<div class="border-hairline bg-surface/60 overflow-x-auto rounded-lg border">
 					<table class="w-full text-sm">
 						<thead>

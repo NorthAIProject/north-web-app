@@ -136,8 +136,8 @@ export function weekdayName(i18n: Translator, label: string): string {
 /** One plan day as the "add to" choice sees it (Go: PlanDayOption). */
 export type PlanDayOption = { index: number; weekday: string; focus: string; includes: boolean };
 
-/** "Monday · Upper" (Go: dayLabel). */
+/** "Monday, Upper" (Go: dayLabel). */
 export function dayLabel(i18n: Translator, day: PlanDayOption): string {
 	const name = weekdayName(i18n, day.weekday);
-	return day.focus ? `${name} · ${day.focus}` : name;
+	return day.focus ? `${name}, ${day.focus}` : name;
 }

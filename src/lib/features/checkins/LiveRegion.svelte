@@ -51,18 +51,12 @@
 					<Card.Content class="py-4">
 						<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
 							<p class="text-sm font-medium">{checkinLabel(i18n, c)}</p>
-							<p class="text-muted-foreground font-mono text-[10px] tabular-nums" data-checkin-meta>
-								{entryTimes(i18n, c, timeZone)}{#if source}{' '}· {source}{/if}
+							<p class="text-muted-foreground text-xs tabular-nums" data-checkin-meta>
+								{entryTimes(i18n, c, timeZone)}{#if source}, {source}{/if}
 							</p>
 						</div>
 						<p class="text-muted-foreground mt-1 text-xs tabular-nums">
-							{i18n.tf('checkins.meta.moodenergy', c.mood, c.energy)}
-							{#if c.stress != null}
-								· {i18n.tf('checkins.meta.stress', c.stress)}
-							{/if}
-							{#if c.sleepQuality != null}
-								· {i18n.tf('checkins.meta.sleep', c.sleepQuality)}
-							{/if}
+							{i18n.tf('checkins.meta.moodenergy', c.mood, c.energy)}{#if c.stress != null}, {i18n.tf('checkins.meta.stress', c.stress)}{/if}{#if c.sleepQuality != null}, {i18n.tf('checkins.meta.sleep', c.sleepQuality)}{/if}
 						</p>
 						{#if c.tags.length > 0}
 							<div class="mt-2 flex flex-wrap gap-1.5">

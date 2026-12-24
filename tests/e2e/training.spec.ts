@@ -87,7 +87,7 @@ test('plan page renders days, week, set logger and rationale', async ({ page, re
 	await expect(page.getByRole('heading', { name: 'Monday' })).toBeVisible();
 	await expect(page.getByText('3×8').first()).toBeVisible();
 	await expect(page.getByText('Brace first')).toBeVisible();
-	await expect(page.getByText('Load 20 kg · Rest 90s')).toBeVisible();
+	await expect(page.getByText('Load 20 kg, Rest 90s')).toBeVisible();
 	await expect(page.getByTestId('training-week')).toBeVisible();
 	await expect(page.getByText('Why this plan')).toBeVisible();
 	await expect(page.getByTestId('set-logger')).toBeVisible();

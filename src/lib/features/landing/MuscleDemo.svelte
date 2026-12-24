@@ -11,7 +11,6 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import type { MuscleViewerHandle } from '#lib/components/khepri/muscle-viewer.js';
 	import { AspectRatio } from '#lib/components/ui/aspectratio/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -89,7 +88,7 @@
 {#snippet heatKey(name: string, swatch: string)}
 	<span class="flex items-center gap-1.5">
 		<span class={['size-2 rounded-[2px]', swatch]}></span>
-		<MonoLabel text={name} />
+		<span class="text-muted-foreground text-xs">{name}</span>
 	</span>
 {/snippet}
 
@@ -123,7 +122,7 @@
 							></canvas>
 							{#if !ready || failed}
 								<div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-									<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+									<span class="text-xs text-muted-foreground">
 										{#if failed}{t('land.muscle.failed')}{:else}{t('land.muscle.loading')}{/if}
 									</span>
 								</div>
@@ -142,7 +141,7 @@
 				<div class="p-5">
 					{#each list as ex (ex.key)}
 						<Tabs.Content value={ex.key} data-north-lift={ex.key}>
-							<MonoLabel text={t('land.muscle.load')} />
+							<span class="text-muted-foreground text-xs">{t('land.muscle.load')}</span>
 							<h3 class="mt-2 text-xl font-medium tracking-[-0.02em]">{ex.name}</h3>
 							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{ex.cue}</p>
 							<ul class="mt-5 space-y-3">
@@ -150,7 +149,7 @@
 									<li data-north-muscle={figureRegion(m.key)} data-north-share={m.share} data-north-role={m.role}>
 										<div class="flex items-baseline justify-between gap-4">
 											<span class="text-sm">{m.group}</span>
-											<span class="font-mono text-[11px] tabular-nums text-muted-foreground">{m.share}%</span>
+											<span class="text-xs tabular-nums text-muted-foreground">{m.share}%</span>
 										</div>
 										<div class="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-foreground/8">
 											<div class={['h-full rounded-full', roleShade(m.role)]} style:width={barWidth(m.share)}></div>

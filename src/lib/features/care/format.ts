@@ -95,7 +95,7 @@ export function medicationLabel(m: { name: string; dose: string }): string {
 
 export function medicationSchedule(i18n: Translator, m: Medication): string {
 	if (m.asNeeded) return i18n.t('care.meds.asneeded');
-	return m.times.join(', ') + ' · ' + daysSummary(i18n, m.daysOfWeek);
+	return m.times.join(', ') + ', ' + daysSummary(i18n, m.daysOfWeek);
 }
 
 /** The times field as typed, split the way medications.splitTimes does. */

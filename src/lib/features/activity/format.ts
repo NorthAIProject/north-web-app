@@ -43,16 +43,16 @@ export function formatPace(secondsPerKm: number): string {
  * what pace when known, and the burn (Go: sessionSummary). elapsedSeconds of
  * an ended session is its moving time at the end.
  */
-export function sessionSummary(i18n: Translator, s: ActivitySession, timeZone: string): string {
-	let out = formatTime(i18n.locale, s.startedAt, '2 Jan', timeZone);
-	if (s.endedAt) out += ' · ' + formatMinutes(s.elapsedSeconds);
+export function sessionSummary(i18n: Translator, s: ActivitySession, timeZone: string): string[] {
+	const out = [formatTime(i18n.locale, s.startedAt, '2 Jan', timeZone)];
+	if (s.endedAt) out.push(formatMinutes(s.elapsedSeconds));
 	if (s.distanceM && s.distanceM > 0) {
-		out += ' · ' + i18n.decimal(s.distanceM / 1000, 1) + ' km';
+		out.push(i18n.decimal(s.distanceM / 1000, 1) + ' km');
 		if (s.endedAt && s.elapsedSeconds > 0)
-			out += ' · ' + formatPace(s.elapsedSeconds / (s.distanceM / 1000)) + ' /km';
+			out.push(formatPace(s.elapsedSeconds / (s.distanceM / 1000)) + ' /km');
 	}
 	if (s.caloriesBurned !== undefined && s.caloriesBurned !== null) {
-		out += ` · ~${s.caloriesBurned.toFixed(0)} kcal`;
+		out.push(`~${s.caloriesBurned.toFixed(0)} kcal`);
 	}
 	return out;
 }

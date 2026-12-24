@@ -42,7 +42,7 @@ test('upload a clip, watch it, then read the result', async ({ page, request }) 
 	sql(`UPDATE form_analyses SET status='done', analysis='${JSON.stringify(finished)}'::jsonb WHERE id='${id}'`);
 	await expect(page.getByRole('heading', { name: 'Goblet squat' })).toBeVisible({ timeout: 10_000 });
 	await expect(page.getByText('What Khepri saw')).toBeVisible();
-	await expect(page.getByText('Clear footage')).toBeVisible();
+	await expect(page.getByText('Clear footage')).toHaveCount(0);
 	await expect(page.getByText('2 things to work on')).toBeVisible();
 	await expect(page.getByText('Fix before adding load')).toBeVisible();
 
@@ -54,7 +54,7 @@ test('upload a clip, watch it, then read the result', async ({ page, request }) 
 
 	// A timestamp moves the clip to that moment (once the clip's metadata is in).
 	await expect.poll(() => page.locator('video').evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
-	await page.getByRole('button', { name: '0:04' }).click();
+	await page.getByRole('button', { name: '0:04', exact: true }).click();
 	await expect.poll(() => page.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
 
 	// It is listed on the upload page with its badge.

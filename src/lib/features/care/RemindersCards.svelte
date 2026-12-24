@@ -20,12 +20,12 @@
 	let resetKey = $state(0);
 </script>
 
-<Card.Root class="border-hairline bg-surface">
-	<Card.Header>
-		<Card.Title>{i18n.t('care.rem.title')}</Card.Title>
-		<Card.Description>{i18n.t(due.length > 0 ? 'care.rem.due' : 'care.rem.none')}</Card.Description>
-	</Card.Header>
-	{#if due.length > 0}
+{#if due.length > 0}
+	<Card.Root class="border-hairline bg-surface">
+		<Card.Header>
+			<Card.Title>{i18n.t('care.rem.title')}</Card.Title>
+			<Card.Description>{i18n.t('care.rem.due')}</Card.Description>
+		</Card.Header>
 		<Card.Content>
 			<ul class="space-y-2">
 				{#each due as r (r.id)}
@@ -36,8 +36,8 @@
 				{/each}
 			</ul>
 		</Card.Content>
-	{/if}
-</Card.Root>
+	</Card.Root>
+{/if}
 
 <Card.Root class="border-hairline bg-surface">
 	<Card.Header>
@@ -50,7 +50,7 @@
 					<li class="border-hairline flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
 						<div>
 							<span class="font-medium">{r.label}</span>
-							<span class="text-muted-foreground ml-2">{r.timeOfDay} · {daysSummary(i18n, r.daysOfWeek)}</span>
+							<span class="text-muted-foreground ml-2">{r.timeOfDay}, {daysSummary(i18n, r.daysOfWeek)}</span>
 						</div>
 						<div class="flex items-center gap-2">
 							<ActionButton
@@ -103,7 +103,7 @@
 					<DayChecks idPrefix="reminder-day" checked={(d) => dayChecked(failure, d)} />
 					<FieldMessage id="reminder-days" error={errors.days_of_week} class="mt-2" />
 				</fieldset>
-				<Button type="submit">{i18n.t('care.rem.add')}</Button>
+				<Button type="submit" variant="outline">{i18n.t('care.rem.add')}</Button>
 			</form>
 		{/key}
 	</Card.Content>

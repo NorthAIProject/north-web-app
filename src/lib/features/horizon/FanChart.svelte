@@ -68,12 +68,8 @@
 			>{i18n.t('horizon.scrub.today')}</span
 		>
 		{#each chart.xTicks as tick (tick.weeks)}
-			<!-- The last mark sits on the plot's edge: it ends there rather than hang over it. -->
-			<span
-				class="absolute whitespace-nowrap tabular-nums {tick.x > 95
-					? '-translate-x-full'
-					: '-translate-x-1/2'}"
-				style:left="{tick.x}%">{i18n.tf('horizon.scrub.mark', tick.weeks)}</span
+			<!-- The last mark sits on the plot's edge and hangs into the card's padding. -->
+			<span class="absolute -translate-x-1/2 whitespace-nowrap tabular-nums" style:left="{tick.x}%">{i18n.tf('horizon.scrub.mark', tick.weeks)}</span
 			>
 		{/each}
 	</div>

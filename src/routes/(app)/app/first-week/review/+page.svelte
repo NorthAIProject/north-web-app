@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Card, CardContent } from '#lib/components/ui/card/index.js';
 	import Dots from '#lib/features/firstweek/Dots.svelte';
@@ -24,8 +23,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8" data-testid="first-week-review">
 	<header>
-		<MonoLabel text={i18n.t(`firstweek.${w.template}.label`)} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('firstweek.review.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('firstweek.review.title')}</h1>
 		<p class="text-muted-foreground mt-1 flex items-center gap-3 text-sm">
 			<Dots {days} today={days.length + 1} />
 			{i18n.tf('firstweek.card.progress', w.review?.daysDone ?? w.doneCount)}

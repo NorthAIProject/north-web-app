@@ -27,7 +27,7 @@
 </script>
 
 {#snippet label(text: string | undefined)}
-	<span class="font-mono text-[0.62em] uppercase leading-tight tracking-[0.14em] text-muted-foreground">{text}</span>
+	<span class="text-[0.62em] leading-tight text-muted-foreground">{text}</span>
 {/snippet}
 
 {#snippet card(c: WallCard)}
@@ -58,7 +58,7 @@
 		<div class="flex h-full flex-col">
 			<div class="flex items-center gap-[0.45em]">
 				<BrandMark size="size-[1.4em]" />
-				<span class="font-mono text-[0.62em] uppercase tracking-[0.14em] text-agent">Khepri</span>
+				<span class="text-[0.62em] text-agent">Khepri</span>
 			</div>
 			<p class="mt-[0.9em] text-[1.12em] font-medium leading-snug tracking-[-0.01em] text-balance">{c.body}</p>
 			<div class="mt-auto">
@@ -87,7 +87,7 @@
 				</svg>
 				<span class="absolute inset-0 flex items-center justify-center text-[1.9em] font-semibold tracking-[-0.03em]">{c.title}</span>
 			</div>
-			<p class="mt-auto text-center font-mono text-[0.85em]">{c.body}</p>
+			<p class="mt-auto text-center text-[0.85em] tabular-nums">{c.body}</p>
 			<p class="mt-[0.2em] text-center text-[0.75em] text-muted-foreground">{c.meta}</p>
 		</div>
 	{:else if c.kind === 'goal'}
@@ -135,7 +135,7 @@
 		<div class="flex h-full flex-col">
 			<div class="flex items-center gap-[0.4em] text-day-water">
 				<SendIcon class="size-[0.9em]" />
-				<span class="font-mono text-[0.62em] uppercase tracking-[0.14em]">Telegram</span>
+				<span class="text-[0.62em]">Telegram</span>
 			</div>
 			<div class="mt-auto flex flex-col gap-[0.5em]">
 				<p

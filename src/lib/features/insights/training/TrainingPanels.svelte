@@ -141,12 +141,12 @@
 					{#each view.sessions as s, i (i)}
 						<li class="flex items-baseline justify-between gap-3 py-2">
 							<span class="truncate text-sm font-medium">{s.name}</span>
-							<span class="text-muted-foreground shrink-0 text-xs whitespace-nowrap tabular-nums">
-								{s.duration}
+							<span class="text-muted-foreground flex shrink-0 gap-3 text-xs whitespace-nowrap tabular-nums">
+								<span>{s.duration}</span>
 								{#if s.calories > 0}
-									<span>· {formatKcal(s.calories)}</span>
+									<span>{formatKcal(s.calories)}</span>
 								{/if}
-								<span>· {relativeTime(i18n, new Date(s.at), now, timeZone)}</span>
+								<span>{relativeTime(i18n, new Date(s.at), now, timeZone)}</span>
 							</span>
 						</li>
 					{/each}

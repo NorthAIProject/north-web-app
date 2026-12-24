@@ -32,7 +32,7 @@ test('check-ins: first visit, the wizard saves and shows the receipt', async ({ 
 	await page.getByRole('button', { name: 'Save check-in' }).click();
 
 	const receipt = page.locator('[data-checkin-saved]');
-	await expect(receipt.getByText('mood 4 · energy 2')).toBeVisible();
+	await expect(receipt.getByText('mood 4, energy 2')).toBeVisible();
 	await expect(receipt.getByText('1-day streak. Same time tomorrow.')).toBeVisible();
 	await expect(receipt.locator('[data-day-state]')).toHaveCount(7);
 	// The live region refreshed with the new entry.

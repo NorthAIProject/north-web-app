@@ -10,7 +10,7 @@
 </script>
 
 {#if needsEquipment(exercise)}
-	<span class="text-muted-foreground shrink-0 font-mono text-[10px] uppercase tracking-[0.14em]">
+	<span class="text-muted-foreground shrink-0 text-xs">
 		{exercise.equipment}
 	</span>
 {/if}

@@ -104,7 +104,7 @@
 						<FieldMessage id="wake_time" error={errors.wake_time} />
 					</div>
 				</div>
-				<Button type="submit">
+				<Button type="submit" variant="outline">
 					{i18n.t(last ? 'care.sleep.update' : 'care.sleep.log')}
 				</Button>
 			</form>

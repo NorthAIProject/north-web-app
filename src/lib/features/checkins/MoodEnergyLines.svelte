@@ -17,7 +17,7 @@
 	const data = $derived(
 		days.map((d) => ({ label: d.label, mood: d.mood > 0 ? d.mood : null, energy: d.energy > 0 ? d.energy : null }))
 	);
-	const xTicks = $derived(days.map((d) => d.label).filter((_, i) => (days.length - 1 - i) % 2 === 0));
+	const xTicks = $derived(days.map((d) => d.label).filter((_, i) => (days.length - 1 - i) % 3 === 0));
 	// Go labels the datasets "Mood" and "Energy"; the catalogue has them.
 	const config = $derived({
 		mood: { label: i18n.t('checkins.field.mood'), color: 'var(--north-signal)' },
@@ -41,7 +41,7 @@
 		props={{
 			spline: { strokeWidth: 2 },
 			yAxis: { ticks: 5 },
-			// Chart.js skips labels that would collide; every other day does the same here.
+			// Every third day: closer than that and the labels collide on a phone.
 			xAxis: { ticks: xTicks },
 			points: { r: 3 }
 		}}

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -22,8 +21,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('crews.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('crews.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('crews.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('crews.intro')}</p>
 	</header>
 	{#if data.mine.length > 0}

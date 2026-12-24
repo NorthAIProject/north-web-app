@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import * as Avatar from '#lib/components/ui/avatar/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -29,8 +28,7 @@
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header class="flex items-end justify-between gap-4">
 		<div>
-			<MonoLabel text={i18n.t('leaderboard.mono')} />
-			<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('leaderboard.title')}</h1>
+			<h1 class="text-2xl font-medium tracking-tight">{i18n.t('leaderboard.title')}</h1>
 			<p class="mt-1 text-sm leading-relaxed text-muted-foreground">
 				{i18n.t('leaderboard.intro')}
 			</p>
@@ -70,7 +68,7 @@
 						{#each s.earned as k (k.kind)}
 							<li class="flex items-center justify-between py-2 text-sm">
 								<span class="text-muted-foreground">{kindLabel(i18n, k.kind)}</span>
-								<span class="tabular-nums">{`${k.count} × · ${k.points} XP`}</span>
+								<span class="flex gap-3 tabular-nums"><span class="text-muted-foreground">{k.count}×</span><span>{k.points} XP</span></span>
 							</li>
 						{/each}
 					</ul>

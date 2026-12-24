@@ -1,4 +1,4 @@
-<!-- The KPI strip and the three instrument cards (Go: kpiStrip, instrumentsRow). -->
+<!-- The KPI strip and a chart for each thing with data (Go: kpiStrip, instrumentsRow). -->
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.js';
 	import EChart from '#lib/components/khepri/EChart.svelte';
@@ -39,55 +39,51 @@
 	/>
 </KpiStrip>
 
-<div class="grid gap-4 lg:grid-cols-3">
-	<Card.Root class="border-hairline bg-surface">
-		<Card.Header>
-			<Card.Title>{i18n.t('care.inst.hydration')}</Card.Title>
-		</Card.Header>
-		<Card.Content>
-			{#if hasHydration}
-				<SpecChart
-					{...bar(
-						'care-hydration',
-						'Water (ml)',
-						care.waterWeek.map((p) => p.label),
-						care.waterWeek.map((p) => p.value)
-					)}
-				/>
-			{:else}
-				<p class="text-muted-foreground text-sm">{i18n.t('care.inst.hydration.empty')}</p>
-			{/if}
-		</Card.Content>
-	</Card.Root>
-	<Card.Root class="border-hairline bg-surface">
-		<Card.Header>
-			<Card.Title>{i18n.t('care.inst.sleep')}</Card.Title>
-		</Card.Header>
-		<Card.Content>
-			{#if hasSleep}
-				<SpecChart
-					{...singleLine(
-						'care-sleep',
-						'Hours',
-						care.sleepWeek.map((p) => p.label),
-						care.sleepWeek.map((p) => p.value)
-					)}
-				/>
-			{:else}
-				<p class="text-muted-foreground text-sm">{i18n.t('care.inst.sleep.empty')}</p>
-			{/if}
-		</Card.Content>
-	</Card.Root>
-	<Card.Root class="border-hairline bg-surface">
-		<Card.Header>
-			<Card.Title>{i18n.t('care.inst.habits')}</Card.Title>
-		</Card.Header>
-		<Card.Content>
-			{#if hasHabits}
-				<EChart id="care-habit-gauge" option={gaugeOption('Adherence', care.habitRate)} class="min-h-40 w-full" />
-			{:else}
-				<p class="text-muted-foreground text-sm">{i18n.t('care.inst.habits.empty')}</p>
-			{/if}
-		</Card.Content>
-	</Card.Root>
-</div>
+{#if hasHydration || hasSleep || hasHabits}
+	<div class="grid grid-cols-1 gap-4 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+		{#if hasHydration}
+			<Card.Root class="border-hairline bg-surface">
+				<Card.Header>
+					<Card.Title>{i18n.t('care.inst.hydration')}</Card.Title>
+				</Card.Header>
+				<Card.Content>
+					<SpecChart
+						{...bar(
+							'care-hydration',
+							'Water (ml)',
+							care.waterWeek.map((p) => p.label),
+							care.waterWeek.map((p) => p.value)
+						)}
+					/>
+				</Card.Content>
+			</Card.Root>
+		{/if}
+		{#if hasSleep}
+			<Card.Root class="border-hairline bg-surface">
+				<Card.Header>
+					<Card.Title>{i18n.t('care.inst.sleep')}</Card.Title>
+				</Card.Header>
+				<Card.Content>
+					<SpecChart
+						{...singleLine(
+							'care-sleep',
+							'Hours',
+							care.sleepWeek.map((p) => p.label),
+							care.sleepWeek.map((p) => p.value)
+						)}
+					/>
+				</Card.Content>
+			</Card.Root>
+		{/if}
+		{#if hasHabits}
+			<Card.Root class="border-hairline bg-surface">
+				<Card.Header>
+					<Card.Title>{i18n.t('care.inst.habits')}</Card.Title>
+				</Card.Header>
+				<Card.Content>
+					<EChart id="care-habit-gauge" option={gaugeOption('Adherence', care.habitRate)} class="min-h-40 w-full" />
+				</Card.Content>
+			</Card.Root>
+		{/if}
+	</div>
+{/if}

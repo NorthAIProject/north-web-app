@@ -6,7 +6,7 @@
 <script lang="ts">
 	import ExerciseEquipment from '#lib/components/khepri/ExerciseEquipment.svelte';
 	import ExerciseThumbnail from '#lib/components/khepri/ExerciseThumbnail.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -90,7 +90,7 @@
 		/>
 	</form>
 	{#if loaded && searched === '' && options.length > 0}
-		<MonoLabel text={i18n.t('workouts.picker.suggested')} />
+		<SectionLabel text={i18n.t('workouts.picker.suggested')} />
 		<ul class="mt-2 space-y-1">
 			{#each options as option (option.slug)}
 				{@render pickerOption(option)}
@@ -98,7 +98,7 @@
 		</ul>
 	{/if}
 	{#if loaded && searched !== ''}
-		<MonoLabel text={i18n.t('workouts.picker.matches')} />
+		<SectionLabel text={i18n.t('workouts.picker.matches')} />
 		{#if options.length === 0}
 			<p class="text-muted-foreground mt-2 text-sm">{i18n.t('workouts.picker.none')}</p>
 		{:else}

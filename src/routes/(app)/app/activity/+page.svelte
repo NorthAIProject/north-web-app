@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
 	import ActivitySelect from '#lib/features/activity/ActivitySelect.svelte';
+	import MetaParts from '#lib/components/khepri/MetaParts.svelte';
 	import { activityName, metName, sessionSummary } from '#lib/features/activity/format.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
@@ -30,8 +30,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('nav.fitness')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('activity.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('activity.title')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">
 			{i18n.t('activity.intro')}
 		</p>
@@ -160,9 +159,7 @@
 					<Card.Content class="py-4">
 						<div class="flex items-center justify-between text-sm">
 							<span>{activityName(i18n, s)}</span>
-							<span class="text-muted-foreground">
-								{sessionSummary(i18n, s, timeZone)}
-							</span>
+							<MetaParts parts={sessionSummary(i18n, s, timeZone)} class="text-muted-foreground" />
 						</div>
 					</Card.Content>
 				</Card.Root>

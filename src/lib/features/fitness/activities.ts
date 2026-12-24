@@ -118,14 +118,14 @@ function paceMinPerKm(s: StravaSession): string {
 }
 
 /** How far, how long, how fast, how much up (Go: routeSummary). */
-export function routeSummary(i18n: Translator, s: StravaSession): string {
-	let out = formatDuration(s.movingTimeS);
+export function routeSummary(i18n: Translator, s: StravaSession): string[] {
+	const out = [formatDuration(s.movingTimeS)];
 	if (s.distanceM > 0) {
-		out = i18n.decimal(s.distanceM / 1000, 1) + ' km · ' + out;
+		out.unshift(i18n.decimal(s.distanceM / 1000, 1) + ' km');
 		const pace = paceMinPerKm(s);
-		if (pace) out += ' · ' + pace;
+		if (pace) out.push(pace);
 	}
-	if (s.elevationM > 0) out += ` · ${s.elevationM.toFixed(0)} m`;
+	if (s.elevationM > 0) out.push(`${s.elevationM.toFixed(0)} m`);
 	return out;
 }
 

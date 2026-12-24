@@ -2,7 +2,6 @@
 <script lang="ts">
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import Mascot from '#lib/components/khepri/Mascot.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import CoachKpiStrip from './CoachKpiStrip.svelte';
@@ -26,7 +25,6 @@
 	{/if}
 	<div class="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
 		<Mascot size="lg" />
-		<MonoLabel text={i18n.t('chat.empty.mono')} />
 		<h1 class="text-xl font-medium tracking-tight">{i18n.t('chat.empty.heading')}</h1>
 		<p class="text-muted-foreground max-w-sm text-sm leading-relaxed">{i18n.t('chat.empty.body')}</p>
 		<div class="flex flex-wrap items-center justify-center gap-2">

@@ -20,7 +20,7 @@
 <div class="space-y-3" data-testid="plan-week">
 	<div class="flex items-baseline justify-between gap-3">
 		<p class="text-sm font-medium">{week.sentence}</p>
-		<span class="text-muted-foreground shrink-0 font-mono text-[10px] tabular-nums">{week.done}/{week.planned}</span>
+		<span class="text-muted-foreground shrink-0 text-xs tabular-nums">{week.done}/{week.planned}</span>
 	</div>
 	<Progress max={week.planned} value={week.done} size="sm" barClass="bg-signal" />
 	<ol class="flex flex-wrap gap-2">
@@ -34,7 +34,7 @@
 				]}
 				aria-label={weekDayLabel(i18n, d)}
 			>
-				<span class="flex items-center justify-between gap-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+				<span class="flex items-center justify-between gap-1 text-xs">
 					{formatTime(i18n.locale, d.date, 'Mon')}
 					{#if d.done}
 						<CircleCheck class="text-signal size-3.5" />

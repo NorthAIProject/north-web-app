@@ -5,7 +5,7 @@
 	so the chart above keeps its canvas.
 -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import MetaParts from '#lib/components/khepri/MetaParts.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Pagination from '#lib/components/ui/pagination/index.js';
@@ -40,7 +40,7 @@
 
 <div id="activity-sessions" class="mt-6">
 	{#if page.sessions.length === 0}
-		<MonoLabel text={i18n.t('fitness.act.nothing')} />
+		<span class="text-muted-foreground text-xs">{i18n.t('fitness.act.nothing')}</span>
 	{:else}
 		<ul class="divide-y divide-border">
 			{#each page.sessions as session, i (i)}
@@ -53,7 +53,7 @@
 					]}
 					data-day={day || undefined}
 				>
-					<span class="w-28 shrink-0 font-mono text-[11px] text-muted-foreground">
+					<span class="w-28 shrink-0 text-xs tabular-nums text-muted-foreground">
 						{routeWhen(i18n, session, timeZone)}
 					</span>
 					<Badge variant="secondary" class="text-[10px]">{session.sport}</Badge>
@@ -67,14 +67,12 @@
 					{:else}
 						<span class="min-w-0 flex-1 truncate text-sm">{session.name}</span>
 					{/if}
-					<span class="font-mono text-[11px] text-muted-foreground"
-						>{routeSummary(i18n, session)}</span
-					>
+					<MetaParts parts={routeSummary(i18n, session)} class="text-muted-foreground text-xs" />
 					{#if day}
 						<Button
 							variant="ghost"
 							size="sm"
-							class="h-6 shrink-0 px-2 font-mono text-[10px] tracking-[0.14em] uppercase"
+							class="h-6 shrink-0 px-2 text-xs"
 							aria-pressed={selected === day}
 							onclick={() => (selected = selected === day ? '' : day)}
 						>
@@ -85,7 +83,7 @@
 			{/each}
 		</ul>
 		<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-			<MonoLabel text={i18n.tf('fitness.act.range', firstOf(page), lastOf(page), page.total)} />
+			<span class="text-muted-foreground text-xs">{i18n.tf('fitness.act.range', firstOf(page), lastOf(page), page.total)}</span>
 			{#if page.totalPages > 1}
 				<Pagination.Root>
 					<Pagination.Content>

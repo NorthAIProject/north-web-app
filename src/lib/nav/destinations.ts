@@ -5,6 +5,7 @@
 
 import type { Component } from 'svelte';
 import BookOpenIcon from '@lucide/svelte/icons/book-open';
+import BookmarkIcon from '@lucide/svelte/icons/bookmark';
 import BrainIcon from '@lucide/svelte/icons/brain';
 import CalculatorIcon from '@lucide/svelte/icons/calculator';
 import CalendarCheckIcon from '@lucide/svelte/icons/calendar-check';
@@ -33,13 +34,13 @@ import ScaleIcon from '@lucide/svelte/icons/scale';
 import SearchIcon from '@lucide/svelte/icons/search';
 import SettingsIcon from '@lucide/svelte/icons/settings';
 import SmileIcon from '@lucide/svelte/icons/smile';
-import SparklesIcon from '@lucide/svelte/icons/sparkles';
 import TargetIcon from '@lucide/svelte/icons/target';
 import TelescopeIcon from '@lucide/svelte/icons/telescope';
 import TimerIcon from '@lucide/svelte/icons/timer';
 import TrophyIcon from '@lucide/svelte/icons/trophy';
 import UsersIcon from '@lucide/svelte/icons/users';
 import UtensilsIcon from '@lucide/svelte/icons/utensils';
+import WaypointsIcon from '@lucide/svelte/icons/waypoints';
 import ZapIcon from '@lucide/svelte/icons/zap';
 
 export const groups = ['Today', 'Body', 'Mind', 'Progress', 'System'] as const;
@@ -244,7 +245,7 @@ export const destinations: Destination[] = [
 		key: 'nav.generate-meal-plan',
 		label: 'Build a meal plan',
 		href: '/app/nutrition/plans/generate',
-		icon: SparklesIcon,
+		icon: UtensilsIcon,
 		group: 'Body',
 		description: 'Let the coach build one to your macros.',
 		keywords: ['food', 'diet', 'ai', 'generate', 'create', 'macros']
@@ -291,7 +292,7 @@ export const destinations: Destination[] = [
 		key: 'nav.memory',
 		label: 'Memory',
 		href: '/app/memories',
-		icon: SparklesIcon,
+		icon: BookmarkIcon,
 		group: 'Mind',
 		description: 'What North remembers about you.',
 		keywords: ['remember', 'recall', 'facts', 'profile', 'knows'],
@@ -460,7 +461,7 @@ export const destinations: Destination[] = [
 		key: 'nav.patterns',
 		label: 'Patterns',
 		href: '/app/insights/patterns',
-		icon: SparklesIcon,
+		icon: WaypointsIcon,
 		group: 'Progress',
 		description: 'What moves together across your days.',
 		keywords: ['correlations', 'links', 'caffeine', 'sleep', 'analytics'],

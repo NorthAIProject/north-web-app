@@ -2,7 +2,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -29,8 +28,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('nutrition.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('nav.ingredients')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.ingredients')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('nutrition.ingredients.intro')}</p>
 	</header>
 	<Card.Root class="border-hairline bg-surface">
@@ -130,7 +128,7 @@
 							<div>
 								<span class="font-medium">{ing.name}</span>
 								<span class="text-muted-foreground ml-2"
-									>{categoryLabel(i18n, ing.category)} · {whole(ing.per100g.calories)} kcal/100g</span
+									>{categoryLabel(i18n, ing.category)}, {whole(ing.per100g.calories)} kcal/100g</span
 								>
 							</div>
 							{#if !ing.own}

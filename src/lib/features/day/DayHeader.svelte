@@ -1,7 +1,6 @@
 <script lang="ts">
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import RulesDialog from './RulesDialog.svelte';
@@ -13,8 +12,7 @@
 
 <header class="flex flex-wrap items-end justify-between gap-3">
 	<div>
-		<MonoLabel text={i18n.t('nav.my-day')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{data.isToday ? i18n.t('day.today') : data.dateLabel}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{data.isToday ? i18n.t('day.today') : data.dateLabel}</h1>
 		{#if data.isToday}
 			<p class="text-muted-foreground mt-1 text-sm">{data.dateLabel}</p>
 		{/if}

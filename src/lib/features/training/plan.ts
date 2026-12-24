@@ -27,7 +27,7 @@ export function exerciseDetails(i18n: Translator, ex: PlanExercise): string {
 	if (ex.load) parts.push(i18n.tf('workouts.ex.load', ex.load));
 	if (ex.restSeconds > 0) parts.push(i18n.tf('workouts.ex.restfor', ex.restSeconds));
 	if (ex.equipment) parts.push(ex.equipment);
-	return parts.join(' · ');
+	return parts.join(', ');
 }
 
 /** Whether the plan shows artwork anywhere, and so owes the CC BY-SA credit. */

@@ -4,7 +4,6 @@
 	import EChart from '#lib/components/khepri/EChart.svelte';
 	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
 	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { FieldMessage, describedBy, withInvalidFocus } from '#lib/components/ui/field-message/index.js';
@@ -32,8 +31,7 @@
 
 <div id="memories-panel" class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('memories.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('memories.title')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('memories.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('memories.intro')}</p>
 	</header>
 
@@ -113,7 +111,7 @@
 		{/if}
 		{#each groups as group (group.category)}
 			<div class="space-y-3">
-				<h3 class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+				<h3 class="text-sm text-muted-foreground">
 					{categoryLabel(i18n, group.category)}
 				</h3>
 				{#each group.items as m (m.id)}

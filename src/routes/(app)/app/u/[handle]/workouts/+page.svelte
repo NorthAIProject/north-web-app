@@ -16,7 +16,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<Button href={profileBase(handle)} variant="ghost" size="sm">{'← ' + i18n.t('profile.back')}</Button>
-	<h1 class="text-2xl font-medium tracking-tight">{data.profile.displayName} · {i18n.t('profile.workouts')}</h1>
+	<h1 class="text-2xl font-medium tracking-tight">{data.profile.displayName}: {i18n.t('profile.workouts')}</h1>
 	{#if !data.page.shared}
 		<p class="text-muted-foreground text-sm">{i18n.t('profile.hidden')}</p>
 	{:else if data.page.items.length === 0}

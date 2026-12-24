@@ -179,7 +179,7 @@
 				style:display={ready ? 'none' : undefined}
 				class="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center"
 			>
-				<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{i18n.t('bodymap.loading')}</span>
+				<span class="text-xs text-muted-foreground">{i18n.t('bodymap.loading')}</span>
 			</div>
 		</AspectRatio>
 		{#if inspect || props.onpick}
@@ -219,15 +219,15 @@
 	<div class={['mt-3 flex flex-wrap items-center gap-3', props.hideLegend && 'hidden']}>
 		<span class="flex items-center gap-1.5">
 			<span class="size-2 rounded-[2px] bg-ember"></span>
-			<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{i18n.t('layout.muscle.primary')}</span>
+			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.primary')}</span>
 		</span>
 		<span class="flex items-center gap-1.5">
 			<span class="size-2 rounded-[2px] bg-ember/55"></span>
-			<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{i18n.t('layout.muscle.secondary')}</span>
+			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.secondary')}</span>
 		</span>
 		<span class="flex items-center gap-1.5">
 			<span class="size-2 rounded-[2px] bg-ember/25"></span>
-			<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{i18n.t('layout.muscle.stabiliser')}</span>
+			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.stabiliser')}</span>
 		</span>
 	</div>
 </div>

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
 	import ExerciseArtCredit from '#lib/components/khepri/ExerciseArtCredit.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import * as Pagination from '#lib/components/ui/pagination/index.js';
@@ -33,8 +32,7 @@
 
 <div class="mx-auto w-full max-w-4xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('nav.fitness')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('nav.exercises')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.exercises')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">
 			{i18n.t('exercises.browse.lede')}
 		</p>
@@ -79,7 +77,7 @@
 			<Button href="/app/exercises" variant="ghost">{i18n.t('exercises.filter.clear')}</Button>
 		</div>
 	</form>
-	<p class="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.14em]">
+	<p class="text-muted-foreground text-xs">
 		{summary(i18n, data.found.length, p.total, p.firstRow)}
 	</p>
 	{#if data.found.length === 0}

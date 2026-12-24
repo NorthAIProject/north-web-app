@@ -50,7 +50,7 @@
 		<Card class="border-signal/40" data-testid="first-week-card">
 			<CardContent class="space-y-3 pt-5">
 				<div class="flex items-center justify-between gap-3">
-					<p class="text-signal text-xs font-medium tracking-wide uppercase">
+					<p class="text-sm font-medium">
 						{#if c.over}
 							{i18n.t('firstweek.card.over')}
 						{:else if c.day === 0}

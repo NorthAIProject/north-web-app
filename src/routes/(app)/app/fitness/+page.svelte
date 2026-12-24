@@ -10,11 +10,11 @@
 	import MountainIcon from '@lucide/svelte/icons/mountain';
 	import PersonStandingIcon from '@lucide/svelte/icons/person-standing';
 	import TimerIcon from '@lucide/svelte/icons/timer';
-	import UtensilsIcon from '@lucide/svelte/icons/utensils';
 	import WavesIcon from '@lucide/svelte/icons/waves';
 	import { pageTitle } from '#lib/brand.js';
 	import EmptyState from '#lib/components/khepri/EmptyState.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import MetaParts from '#lib/components/khepri/MetaParts.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -57,7 +57,7 @@
 	} from '#lib/features/fitness/hub.js';
 	import { areaLine } from '#lib/features/viz/chartjs.js';
 	import { useI18n } from '#lib/i18n/index.js';
-	import { descriptionOf, groupLabel, labelOf } from '#lib/nav/nav.js';
+	import { labelOf } from '#lib/nav/nav.js';
 	import { destinations } from '#lib/nav/destinations.js';
 	import type { PageProps } from './$types';
 
@@ -104,7 +104,7 @@
 
 {#snippet panelHeading(label: string, extra?: Snippet)}
 	<div class="flex items-center justify-between px-5 pt-5">
-		<MonoLabel text={label} />
+		<SectionLabel text={label} />
 		{@render extra?.()}
 	</div>
 {/snippet}
@@ -140,7 +140,7 @@
 {/snippet}
 
 {#snippet macroStat(label: string, logged: number, goal: number)}
-	<div class="rounded-md bg-muted/50 px-2 py-2">
+	<div>
 		<p class="text-sm font-medium tabular-nums">
 			{whole(logged)}<span class="text-[11px] text-muted-foreground">/{whole(goal)}g</span>
 		</p>
@@ -253,7 +253,7 @@
 			{#if v.record}
 				<div class="rounded-lg bg-signal/10 px-3 py-2 text-xs">
 					<span class="font-semibold text-signal">{i18n.t('fitness.strength.record')}</span>
-					· {v.record.exercise}
+					{v.record.exercise}
 					{kg(i18n, v.record.weightKg)} × {v.record.reps}
 					<span class="text-muted-foreground"
 						>{i18n.tf(
@@ -333,7 +333,7 @@
 			<EmptyState
 				title={i18n.t('fitness.recent.empty.title')}
 				body={i18n.t('fitness.recent.empty.body')}
-				class="py-8"
+				class="px-5 py-8"
 			>
 				<Button href="/app/activity" variant="outline" size="sm"
 					>{i18n.t('fitness.recent.start')}</Button
@@ -351,9 +351,7 @@
 						</span>
 						<div class="min-w-0 flex-1">
 							<p class="truncate text-sm font-medium">{recentTitle(i18n, r)}</p>
-							<p class="truncate text-xs text-muted-foreground tabular-nums">
-								{recentDetail(i18n, r)}
-							</p>
+							<MetaParts parts={recentDetail(i18n, r)} class="text-muted-foreground text-xs" />
 						</div>
 						<time class="shrink-0 text-xs text-muted-foreground tabular-nums" datetime={r.endedAt}>
 							{when(i18n, r.endedAt, timeZone)}
@@ -370,17 +368,21 @@
 	{#snippet body()}
 		<div class="flex items-start justify-between gap-4 p-5">
 			<div>
-				<MonoLabel text={i18n.t('fitness.weight.label')} />
+				<SectionLabel text={i18n.t('fitness.weight.label')} />
 				{#if hub.weight}
 					<p class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
 						{oneDecimal(i18n, hub.weight.kg)}
 						<span class="text-sm font-normal text-muted-foreground">kg</span>
 					</p>
 					<p class="mt-0.5 text-xs text-muted-foreground">
-						{#if hub.weight.deltaKg !== undefined}
-							{i18n.tf('fitness.weight.since', signed(i18n, hub.weight.deltaKg, 1))}
-						{/if}
-						{formatTime(i18n.locale, hub.weight.at, '2 Jan', timeZone)}
+						<MetaParts
+							parts={[
+								...(hub.weight.deltaKg !== undefined
+									? [i18n.tf('fitness.weight.since', signed(i18n, hub.weight.deltaKg, 1))]
+									: []),
+								formatTime(i18n.locale, hub.weight.at, '2 Jan', timeZone)
+							]}
+						/>
 					</p>
 				{:else}
 					<p class="mt-2 text-sm text-muted-foreground">{i18n.t('fitness.weight.none')}</p>
@@ -426,10 +428,10 @@
 			dayLabel(i18n, days[days.length - 1].date)
 		)}
 		<ul
-			class="mx-5 mb-5 divide-y divide-hairline overflow-hidden rounded-lg border border-hairline"
+			class="mx-5 mb-3 divide-y divide-hairline border-t border-hairline"
 		>
 			{#each recentRows(days, 5) as row (row.date)}
-				<li class="flex items-center justify-between px-3 py-2.5">
+				<li class="flex items-center justify-between py-2.5">
 					<div>
 						<p class="text-sm font-medium tabular-nums">
 							{i18n.tf('fitness.steps.row', compact(i18n, row.value))}
@@ -487,7 +489,7 @@
 {#snippet upNextCard()}
 	{#snippet body()}
 		<div class="p-5">
-			<MonoLabel text={i18n.t('fitness.next.label')} />
+			<SectionLabel text={i18n.t('fitness.next.label')} />
 			{#if hub.doneToday}
 				<!-- So "Up next" pointing at Friday does not read as today skipped. -->
 				<p class="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -510,7 +512,7 @@
 				{/if}
 				<p class="mt-1 text-xs text-muted-foreground">{exerciseCount(i18n, s.exerciseCount)}</p>
 				<div class="mt-4">
-					<Button href={trainingHref(hub)} size="sm" class="w-full">
+					<Button href={trainingHref(hub)} variant="outline" size="sm" class="w-full">
 						<DumbbellIcon class="size-4" />
 						{i18n.t('fitness.next.open')}
 					</Button>
@@ -540,7 +542,7 @@
 	{#snippet body()}
 		<div class="p-5">
 			<div class="flex items-center justify-between">
-				<MonoLabel text={i18n.t('fitness.food.label')} />
+				<SectionLabel text={i18n.t('fitness.food.label')} />
 				<a href="/app/nutrition/log" class="text-xs text-signal hover:underline"
 					>{i18n.t('fitness.hub.logfood')}</a
 				>
@@ -584,11 +586,9 @@
 	{@const status = hub.strava}
 	{#snippet body()}
 		<div class="p-5">
-			<MonoLabel text="Strava" />
+			<SectionLabel text="Strava" />
 			<p class="mt-2 text-sm">
-				{#if !status.configured}
-					{i18n.t('fitness.strava.unconfigured')}
-				{:else if status.unavailable}
+				{#if status.unavailable}
 					{i18n.t('fitness.strava.unreadable')}
 				{:else if status.connected}
 					{i18n.t('fitness.strava.connected')}
@@ -606,11 +606,7 @@
 				{/if}
 			</p>
 			<div class="mt-4">
-				{#if !status.configured}
-					<p class="text-xs leading-relaxed text-muted-foreground">
-						{i18n.t('fitness.strava.envhint')}
-					</p>
-				{:else if status.unavailable}
+				{#if status.unavailable}
 					<!-- No Connect here: reconnecting to fix a read error would replace a working credential. -->
 					<Alert.Root variant="destructive">
 						<Alert.Title>{i18n.t('fitness.strava.unavail.title')}</Alert.Title>
@@ -634,11 +630,11 @@
 					{/if}
 					{#if status.syncPending && !status.lastSyncedAt}
 						<p class="mb-4 text-xs leading-relaxed text-muted-foreground">
-							{i18n.t('fitness.strava.pending')} <code>task worker</code>.
+							{i18n.t('fitness.strava.pending')}
 						</p>
 					{/if}
 					<div class="flex flex-wrap gap-2">
-						<Button href="/app/fitness/activities"
+						<Button href="/app/fitness/activities" variant="outline"
 							>{i18n.t('fitness.strava.view3d')}</Button
 						>
 						<form method="post" action="/app/fitness/strava/sync">
@@ -650,7 +646,7 @@
 					</div>
 				{:else}
 					<!-- A full navigation: the route leaves for Strava's consent page. -->
-					<Button href="/app/fitness/strava/connect" data-sveltekit-reload>
+					<Button href="/app/fitness/strava/connect" variant="outline" data-sveltekit-reload>
 						{i18n.t('fitness.strava.connect')}
 					</Button>
 				{/if}
@@ -675,7 +671,6 @@
 						</span>
 						<div class="min-w-0 flex-1">
 							<p class="truncate text-sm font-medium">{labelOf(i18n, t)}</p>
-							<p class="truncate text-xs text-muted-foreground">{descriptionOf(i18n, t)}</p>
 						</div>
 						<ChevronRightIcon class="size-4 shrink-0 text-muted-foreground" />
 					</a>
@@ -689,7 +684,7 @@
 {#snippet deviceCard()}
 	{#snippet body()}
 		<div class="p-5">
-			<MonoLabel text={i18n.t('fitness.device.label')} />
+			<SectionLabel text={i18n.t('fitness.device.label')} />
 			<p class="mt-2 text-sm">
 				{hub.deviceReadings.length > 0
 					? i18n.t('fitness.device.some')
@@ -717,15 +712,9 @@
 <div class="mx-auto w-full max-w-6xl p-4 md:p-8">
 	<header class="mb-6 flex flex-wrap items-end justify-between gap-4">
 		<div>
-			<MonoLabel text={groupLabel(i18n, 'Body')} />
-			<h1 class="mt-2 text-2xl font-semibold tracking-tight">{i18n.t('nav.fitness')}</h1>
-			<p class="mt-1 text-sm text-muted-foreground">{i18n.t('fitness.hub.lede')}</p>
+			<h1 class="text-2xl font-semibold tracking-tight">{i18n.t('nav.fitness')}</h1>
 		</div>
 		<div class="flex gap-2">
-			<Button href="/app/nutrition/log" variant="outline" size="sm">
-				<UtensilsIcon class="size-4" />
-				{i18n.t('fitness.hub.logfood')}
-			</Button>
 			<Button href="/app/activity" size="sm">
 				<TimerIcon class="size-4" />
 				{i18n.t('fitness.hub.track')}
@@ -744,7 +733,7 @@
 		<div class="min-w-0 space-y-6 lg:col-span-8">
 			{@render weekCard()}
 			{#if hub.strength || hub.cardio}
-				<div class="grid gap-6 md:grid-cols-2">
+				<div class={['grid gap-6', hub.strength && hub.cardio && 'md:grid-cols-2']}>
 					{#if hub.strength}
 						{@render strengthCard()}
 					{/if}
@@ -765,7 +754,9 @@
 		<aside class="min-w-0 space-y-6 lg:col-span-4">
 			{@render upNextCard()}
 			{@render nutritionCard()}
-			{@render stravaCard()}
+			{#if hub.strava.configured}
+				{@render stravaCard()}
+			{/if}
 			{@render exploreCard()}
 			{@render deviceCard()}
 		</aside>

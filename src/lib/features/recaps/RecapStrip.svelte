@@ -17,7 +17,7 @@
 	import DumbbellIcon from '@lucide/svelte/icons/dumbbell';
 	import SmilePlusIcon from '@lucide/svelte/icons/smile-plus';
 	import { browserApi } from '#lib/api/client.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import type { Component } from 'svelte';
 	import type { ChartSpec } from '#lib/components/ui/chart/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -58,7 +58,7 @@
 		<div class="shrink-0">
 			<SpecChart {...strip.chart} />
 		</div>
-		<MonoLabel text={i18n.t('recap.strip')} />
+		<SectionLabel text={i18n.t('recap.strip')} />
 		<span class="text-muted-foreground ml-auto flex items-center gap-3 text-sm tabular-nums">
 			<span title={i18n.t('recap.tile.active')}>
 				<CalendarCheckIcon class="mr-1 inline size-3.5" />

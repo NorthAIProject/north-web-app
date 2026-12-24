@@ -38,7 +38,7 @@
 		{#if comparison}
 			<div class="space-y-2" data-testid="progress-comparison">
 				<Badge variant="outline" class="h-auto whitespace-normal">
-					{i18n.t('progress.compare.label')} · {i18n.t(`progress.confidence.${comparison.confidence}`)}
+					{i18n.t('progress.compare.label')}, {i18n.t(`progress.confidence.${comparison.confidence}`)}
 				</Badge>
 				<p class="text-sm leading-relaxed">{comparison.summary}</p>
 				{#if comparison.limits}

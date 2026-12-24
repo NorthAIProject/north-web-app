@@ -134,7 +134,7 @@
 				{#each groups as group (group)}
 					<div
 						role="presentation"
-						class="px-2 pt-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground first:pt-1"
+						class="px-2 pt-3 pb-1 text-xs font-medium text-muted-foreground first:pt-1"
 					>
 						{groupLabel(i18n, group)}
 					</div>

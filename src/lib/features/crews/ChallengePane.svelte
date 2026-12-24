@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -36,8 +35,7 @@
 
 <div class="mx-auto w-full max-w-3xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('crews.board.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{b.name}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{b.name}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{challengeLabel(i18n, b.challenge)}</p>
 	</header>
 	<Card.Root class="border-hairline bg-surface">
@@ -53,9 +51,9 @@
 								<p class="truncate text-sm font-medium">
 									{m.me ? i18n.t('crews.you') : m.displayName}
 									{#if m.owner}
-										<span class="text-muted-foreground text-xs">· {i18n.t('crews.owner')}</span>
+										<span class="text-muted-foreground ml-1 text-xs font-normal">{i18n.t('crews.owner')}</span>
 									{:else if memberRole(m) === 'admin'}
-										<span class="text-muted-foreground text-xs">· {i18n.t('crews.admin')}</span>
+										<span class="text-muted-foreground ml-1 text-xs font-normal">{i18n.t('crews.admin')}</span>
 									{/if}
 								</p>
 								<p class="text-muted-foreground text-xs">{i18n.tf('crews.streak', m.streak)}</p>

@@ -19,10 +19,8 @@
 </script>
 
 {#snippet body()}
-	<p class="text-muted-foreground text-xs">
-		{#each stats as s, i (i)}
-			{#if i > 0}<span aria-hidden="true">{' · '}</span>{/if}<span class="tabular-nums">{s}</span>
-		{/each}
+	<p class="text-muted-foreground flex flex-wrap gap-x-3 text-xs">
+		{#each stats as s, i (i)}<span class="tabular-nums">{s}</span>{' '}{/each}
 	</p>
 	{#if top.length > 0}
 		<ul class="mt-2 space-y-1">
@@ -41,7 +39,7 @@
 		<div class="mt-2 flex flex-wrap gap-1">
 			{#each card.exercises as e, i (i)}
 				{#if e.pr}
-					<Badge variant="secondary">{i18n.t('workoutcard.pr')} · {e.name}</Badge>
+					<Badge variant="secondary">{i18n.t('workoutcard.pr')}: {e.name}</Badge>
 				{/if}
 			{/each}
 		</div>

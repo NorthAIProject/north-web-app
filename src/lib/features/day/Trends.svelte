@@ -27,7 +27,7 @@
 	<p class="text-muted-foreground text-sm">{i18n.t('day.error')}</p>
 {:else if view}
 	<section class="space-y-3" aria-label={i18n.t('day.trends')} data-testid="trends">
-		<h2 class="text-muted-foreground text-xs font-medium tracking-wide uppercase">{i18n.t('day.trends')}</h2>
+		<h2 class="text-sm font-medium">{i18n.t('day.trends')}</h2>
 		{#if view.cards.length === 0 && view.fasts.length === 0}
 			<p class="text-muted-foreground text-sm">{i18n.t('day.trends.empty')}</p>
 		{/if}
@@ -35,11 +35,11 @@
 			{#each view.cards as c (c.key)}
 				<div class="border-hairline bg-surface rounded-2xl border p-4" data-testid="trend-{c.key}">
 					<div class="flex items-center justify-between gap-2">
-						<span class="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+						<span class="flex items-center gap-1.5 text-xs font-medium">
 							<Swatch color={c.color} />
 							{i18n.t(`day.trend.${c.key}`)}
 						</span>
-						<span class="text-muted-foreground text-[10px] tracking-wide uppercase">{trendMeta(i18n, c)}</span>
+						<span class="text-muted-foreground text-xs">{trendMeta(i18n, c)}</span>
 					</div>
 					<p class="mt-2 text-2xl font-semibold tabular-nums">
 						{c.value}<span class="text-muted-foreground text-xs font-normal"> {c.unit}</span>
@@ -60,7 +60,7 @@
 		</div>
 		{#if view.fasts.length > 0}
 			<div class="border-hairline bg-surface rounded-2xl border p-4" data-testid="trend-fasts">
-				<p class="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+				<p class="flex items-center gap-1.5 text-xs font-medium">
 					<Swatch color="var(--color-day-fat)" />
 					{i18n.t('day.trend.fasts')}
 				</p>

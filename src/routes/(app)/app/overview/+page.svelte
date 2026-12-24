@@ -2,7 +2,6 @@
 	import { invalidate } from '$app/navigation';
 	import { browserApi } from '#lib/api/client.js';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import RangeTabs from '#lib/components/khepri/RangeTabs.svelte';
 	import { onCheckInSaved } from '#lib/components/khepri/live.js';
 	import FirstWeekCard from '#lib/features/firstweek/FirstWeekCard.svelte';
@@ -51,11 +50,7 @@
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
 		<div>
-			<MonoLabel text={i18n.t('dash.mono')} />
-			<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.tf('dash.hello', firstName)}</h1>
-			<p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
-				{i18n.tf('dash.intro', rangeLabel(i18n, s.range))}
-			</p>
+			<h1 class="text-2xl font-medium tracking-tight">{i18n.tf('dash.hello', firstName)}</h1>
 		</div>
 		<RangeTabs
 			label={i18n.t('dash.range')}

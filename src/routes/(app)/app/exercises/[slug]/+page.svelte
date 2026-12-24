@@ -2,7 +2,7 @@
 	import { pageTitle } from '#lib/brand.js';
 	import ExerciseArt from '#lib/components/khepri/ExerciseArt.svelte';
 	import ExerciseArtCredit from '#lib/components/khepri/ExerciseArtCredit.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import MuscleViewer from '#lib/components/khepri/MuscleViewer.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -34,7 +34,7 @@
 {#snippet muscleCard(label: string, keys: string[])}
 	{#if keys.length > 0}
 		<div>
-			<MonoLabel text={label} />
+			<SectionLabel text={label} />
 			<div class="mt-2 flex flex-wrap gap-2">
 				{#each keys as key (key)}
 					<Badge variant="secondary">{muscleLabel(i18n, key)}</Badge>
@@ -48,7 +48,7 @@
 	<header>
 		<a
 			href="/app/exercises"
-			class="text-muted-foreground hover:text-foreground font-mono text-[10px] uppercase tracking-[0.14em]"
+			class="text-muted-foreground hover:text-foreground text-xs"
 		>
 			&larr; {i18n.t('nav.exercises')}
 		</a>
@@ -102,7 +102,7 @@
 		the plan with the exercise in it.
 	-->
 	<section data-exercise-next class="border-hairline bg-surface rounded-lg border p-4">
-		<MonoLabel text={i18n.t('exercises.next.label')} />
+		<SectionLabel text={i18n.t('exercises.next.label')} />
 		{#if !data.planId}
 			<p class="mt-2 text-sm leading-relaxed">{i18n.t('exercises.next.noplan')}</p>
 			<div class="mt-3">
@@ -136,7 +136,7 @@
 	{#if data.similar.length > 0 && e.primaryMuscles.length > 0}
 		<section class="space-y-2">
 			<div class="flex items-baseline justify-between gap-3">
-				<MonoLabel text={i18n.tf('exercises.similar.title', muscleLabel(i18n, e.primaryMuscles[0]))} />
+				<SectionLabel text={i18n.tf('exercises.similar.title', muscleLabel(i18n, e.primaryMuscles[0]))} />
 				<a href={pageURL({ muscle: e.primaryMuscles[0] }, 1)} class="text-signal text-xs hover:underline"
 					>{i18n.t('exercises.similar.all')}</a
 				>

@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 test('mind: empty instruments, then a journal entry with a mood', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/mind');
-	await expect(page.getByRole('heading', { name: "How you've been", level: 1 })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Mind', level: 1 })).toBeVisible();
 	await expect(page.getByText('No check-ins yet in this window.')).toBeVisible();
 	if (shots) await page.screenshot({ path: `${shots}/mind-empty.png`, fullPage: true });
 
@@ -27,7 +27,7 @@ test('mind: empty instruments, then a journal entry with a mood', async ({ page,
 	await page.getByRole('button', { name: 'Save entry' }).click();
 	await expect(page.locator('[data-journal-entry]')).toHaveCount(1);
 	await expect(page.locator('[data-journal-entry]')).toContainText('Calm day by the sea.');
-	await expect(page.locator('[data-journal-entry]')).toContainText('· mood 4/5');
+	await expect(page.locator('[data-journal-entry]')).toContainText(', mood 4/5');
 	await expect(page.getByLabel('Reflection')).toHaveValue('');
 });
 

@@ -64,7 +64,7 @@
 			</button>
 		{/each}
 	</div>
-	<div class="text-muted-foreground flex justify-between font-mono text-xs">
+	<div class="text-muted-foreground flex justify-between text-xs tabular-nums">
 		<span>0:00</span>
 		<span>{timestamp(durationSeconds)}</span>
 	</div>

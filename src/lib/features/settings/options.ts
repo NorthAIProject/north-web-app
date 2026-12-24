@@ -134,13 +134,3 @@ export const splitOptions = [
 	{ value: 'moderate_carb', key: 'settings.prefs.modcarb' },
 	{ value: 'low_carb', key: 'settings.prefs.lowcarb' }
 ];
-
-/** The instrument row (Go: buildSettingsSummary). Units are not translated there either. */
-export function settingsSummary(timezone: string, unitsSystem: string, dietCount: number, connectionCount: number) {
-	return {
-		timezone: timezone || '—',
-		units: unitsSystem === 'imperial' ? 'Imperial' : 'Metric',
-		dietCount,
-		connectionCount
-	};
-}

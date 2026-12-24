@@ -72,5 +72,5 @@ test('share copies the recap line where the share sheet is missing', async ({ pa
 	await page.getByRole('button', { name: 'Share' }).click();
 	await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
 	const copied = await page.evaluate(() => navigator.clipboard.readText());
-	expect(copied).toMatch(/^My last 7 days on Khepri — Active days: 1 · Workouts: 1 · Check-ins: 1 http/);
+	expect(copied).toMatch(/^My last 7 days on Khepri — Active days: 1, Workouts: 1, Check-ins: 1 http/);
 });

@@ -3,7 +3,6 @@
 	import { pageTitle } from '#lib/brand.js';
 	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
 	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { formatTime } from '#lib/components/khepri/dates.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -39,8 +38,7 @@
 
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('mind.title')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('mind.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('mind.title')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('mind.intro')}</p>
 	</header>
 	<KpiStrip>
@@ -135,7 +133,7 @@
 				<Card.Root class="border-hairline" data-journal-entry={e.id}>
 					<Card.Content class="py-4">
 						<p class="text-muted-foreground text-xs">
-							{formatTime(i18n.locale, e.createdAt, '2 Jan 2006', timeZone)}{#if e.mood != null}{' ' +
+							{formatTime(i18n.locale, e.createdAt, '2 Jan 2006', timeZone)}{#if e.mood != null}{', ' +
 									i18n.tf('mind.entry.mood', e.mood)}{/if}
 						</p>
 						<p class="mt-1 text-sm">{e.content}</p>

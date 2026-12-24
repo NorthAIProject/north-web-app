@@ -10,7 +10,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import LockIcon from '@lucide/svelte/icons/lock';
-	import SparklesIcon from '@lucide/svelte/icons/sparkles';
+	import ScanLineIcon from '@lucide/svelte/icons/scan-line';
 	import { browserApi } from '#lib/api/client.js';
 	import { isApiError } from '#lib/api/errors.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
@@ -152,7 +152,7 @@
 							disabled={estimating}
 							data-testid="progress-estimate"
 						>
-							<SparklesIcon class="size-4" />
+							<ScanLineIcon class="size-4" />
 							{estimating ? i18n.t('progress.estimate.working') : i18n.t('progress.estimate')}
 						</Button>
 						<p class="text-muted-foreground text-xs" data-testid="progress-assist-consent">
@@ -170,7 +170,7 @@
 				{#if estimate}
 					<Alert.Root data-testid="progress-estimate-note" role="status">
 						<Alert.Title class="line-clamp-none">
-							{i18n.t('progress.estimate.label')} · {i18n.t(`progress.confidence.${estimate.confidence}`)}
+							{i18n.t('progress.estimate.label')}, {i18n.t(`progress.confidence.${estimate.confidence}`)}
 						</Alert.Title>
 						<Alert.Description>
 							{#if estimate.notes}<p>{estimate.notes}</p>{/if}

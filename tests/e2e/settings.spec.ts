@@ -17,7 +17,7 @@ async function choose(page: Page, id: string, option: string) {
 test('settings page renders every card', async ({ page, request }) => {
 	const user = await createUser(request);
 	await signIn(page, user, '/app/settings');
-	await expect(page.getByRole('heading', { level: 1, name: 'Account' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
 	for (const button of ['Save profile', 'Save notifications', 'Save defaults', 'Save preferences']) {
 		await expect(page.getByRole('button', { name: button })).toBeVisible();
 	}
@@ -40,7 +40,7 @@ test('profile save: name, language re-renders, appearance applies', async ({ pag
 	// Language: the whole page comes back in Portuguese without a reload.
 	await choose(page, 'locale', 'Português (Portugal)');
 	await page.getByRole('button', { name: 'Save profile' }).click();
-	await expect(page.getByRole('heading', { level: 1, name: 'Conta' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Definições' })).toBeVisible();
 	expect((await api(request, user, 'GET', '/settings/profile')).locale).toBe('pt-PT');
 });
 
@@ -93,7 +93,7 @@ test('notifications, defaults and diets save', async ({ page, request }) => {
 	await expect(page.locator('input[name="units_system"]')).toHaveValue('imperial');
 	await page.getByRole('button', { name: 'Save defaults' }).click();
 	await expect.poll(async () => (await api(request, user, 'GET', '/settings/preferences')).unitsSystem).toBe('imperial');
-	await expect(page.getByText('Imperial', { exact: true }).first()).toBeVisible();
+	await expect(page.locator('#units_system')).toContainText('Imperial');
 
 	const diets = (await api(request, user, 'GET', '/settings/diets')).diets as { id: string; name: string }[];
 	if (diets.length > 0) {

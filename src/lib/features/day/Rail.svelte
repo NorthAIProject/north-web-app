@@ -93,7 +93,7 @@
 				<span class="min-w-0 flex-1 leading-tight">
 					<span class={cn('block truncate text-sm font-medium', it.faded && 'text-muted-foreground')}>{it.title}</span>
 					<span class="text-muted-foreground block truncate text-[11px] tabular-nums">
-						{it.time}{#if it.detail}{' '}· {it.detail}{/if}
+						{it.time}{#if it.detail}, {it.detail}{/if}
 					</span>
 				</span>
 			</a>

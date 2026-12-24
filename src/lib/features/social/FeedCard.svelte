@@ -43,8 +43,8 @@
 											<NameLink name={it.displayName} handle={it.handle} />
 										{/if}
 									</span>
-									<span class="text-muted-foreground"
-										>· {ago(i18n, it.occurredAt, now, timeZone)}</span
+									<span class="text-muted-foreground ml-1"
+										>{ago(i18n, it.occurredAt, now, timeZone)}</span
 									>
 								</p>
 								{#if it.badgeId}

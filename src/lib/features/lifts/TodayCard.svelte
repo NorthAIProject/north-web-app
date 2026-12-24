@@ -186,7 +186,7 @@
 					{#if next}
 						<!-- From the person's own last sessions; offered, never filled in for them. -->
 						<div
-							class="flex items-start justify-between gap-3 border-l-2 border-agent/40 pl-3"
+							class="flex items-start justify-between gap-3"
 							data-testid="next-set"
 							role="status"
 						>
@@ -289,18 +289,14 @@
 							>
 								<span class="min-w-0 truncate">
 									<span class="font-medium">{s.exerciseName}</span>
-									<span class="tabular-nums"> · {load}</span>
+									<span class="ml-2 tabular-nums">{load}</span>
 									{#if s.kind === 'warmup'}
-										<span class="font-mono text-[10px] tracking-[0.14em] uppercase">
-											· {i18n.t('lifts.kind.warmup')}</span
-										>
+										<span class="ml-2 text-xs">{i18n.t('lifts.kind.warmup')}</span>
 									{:else if s.kind === 'drop'}
-										<span class="font-mono text-[10px] tracking-[0.14em] uppercase">
-											· {i18n.t('lifts.list.drop')}</span
-										>
+										<span class="ml-2 text-xs">{i18n.t('lifts.list.drop')}</span>
 									{/if}
 									{#if rir}
-										<span class="text-muted-foreground"> · {rir}</span>
+										<span class="text-muted-foreground ml-2">{rir}</span>
 									{/if}
 								</span>
 								<Button

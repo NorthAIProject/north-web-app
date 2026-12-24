@@ -25,7 +25,7 @@
 	<header>
 		<h1 class="text-2xl font-medium tracking-tight">{c.name}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">
-			{data.profile.displayName} · {formatTime(i18n.locale, c.endedAt, '2 Jan 2006', data.user.timezone)}
+			{data.profile.displayName}, {formatTime(i18n.locale, c.endedAt, '2 Jan 2006', data.user.timezone)}
 		</p>
 	</header>
 	<!-- The card carries the stats row; the list below has every exercise. -->
@@ -40,15 +40,7 @@
 							<div class="min-w-0">
 								<p class="truncate font-medium">{e.name}</p>
 								<p class="text-muted-foreground text-xs tabular-nums">
-									{setsText(e.sets)}
-									{#if e.volumeKg > 0}
-										<span aria-hidden="true">{' · '}</span>
-										{volumeText(e.volumeKg)}
-									{/if}
-									{#if best}
-										<span aria-hidden="true">{' · '}</span>
-										{best}
-									{/if}
+									{setsText(e.sets)}{#if e.volumeKg > 0}, {volumeText(e.volumeKg)}{/if}{#if best}, {best}{/if}
 								</p>
 							</div>
 							{#if e.pr}

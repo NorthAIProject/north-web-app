@@ -46,7 +46,7 @@
 
 {#snippet section(key: string, body: import('svelte').Snippet)}
 	<section class="space-y-2">
-		<h3 class="text-muted-foreground text-xs font-medium tracking-wide uppercase">{i18n.t(key)}</h3>
+		<h3 class="text-sm font-medium">{i18n.t(key)}</h3>
 		{@render body()}
 	</section>
 {/snippet}

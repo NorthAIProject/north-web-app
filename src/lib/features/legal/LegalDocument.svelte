@@ -15,7 +15,7 @@
 <article class="mx-auto w-full max-w-2xl px-6 py-16">
 	<header class="mb-10">
 		<h1 class="text-3xl font-medium tracking-tight text-balance">{title}</h1>
-		<p class="text-muted-foreground mt-2 font-mono text-xs">
+		<p class="text-muted-foreground mt-2 text-xs">
 			Last updated {lastUpdated}
 		</p>
 		<!-- Translated, because somebody reading Khepri in Portuguese should be told why this page is not. -->
@@ -30,11 +30,9 @@
 	>
 		{@render children()}
 	</div>
-	<footer class="border-hairline text-muted-foreground mt-12 border-t pt-6 font-mono text-[10px]">
+	<footer class="border-hairline text-muted-foreground mt-12 flex gap-4 border-t pt-6 text-xs">
 		<a href="/privacy" class="hover:text-foreground">Privacy</a>
-		<span class="px-2">·</span>
 		<a href="/terms" class="hover:text-foreground">Terms</a>
-		<span class="px-2">·</span>
 		<a href="/" class="hover:text-foreground">Home</a>
 	</footer>
 </article>

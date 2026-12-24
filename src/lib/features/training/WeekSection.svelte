@@ -167,10 +167,7 @@
 					<div>
 						<Card.Title class="text-base">{weekText(i18n, 'workouts.week.title', nextWeek)}</Card.Title>
 						<p class="text-muted-foreground mt-1 text-sm">
-							{i18n.tf('workouts.week.summary', week.days.length, weekDate(i18n, week.weekStart))}
-							{#if week.custom}
-								· {i18n.t('workouts.week.custom')}
-							{/if}
+							{i18n.tf('workouts.week.summary', week.days.length, weekDate(i18n, week.weekStart))}{#if week.custom}, {i18n.t('workouts.week.custom')}{/if}
 						</p>
 					</div>
 					<Button variant="ghost" size="sm" disabled={busy} onclick={() => showWeek(!nextWeek)}>
@@ -189,11 +186,11 @@
 							<span class="min-w-0 flex-1 text-sm">
 								{d.focus}
 								{#if fromOtherPlan(d, activeID)}
-									<span class="text-muted-foreground">· {d.planName}</span>
+									<span class="text-muted-foreground ml-1">{d.planName}</span>
 								{/if}
 							</span>
 							{#if d.startTime}
-								<span class="text-muted-foreground font-mono text-xs">{d.startTime}</span>
+								<span class="text-muted-foreground text-xs tabular-nums">{d.startTime}</span>
 							{/if}
 							{#if d.completed}
 								<Badge variant="outline" class="border-signal/40 text-signal">{i18n.t('workouts.status.completed')}</Badge>
@@ -266,7 +263,7 @@
 								<SearchSelect
 									id="week-plan"
 									value={source}
-									items={plans.map((p) => ({ value: p.id, label: `${p.name} · ${i18n.tf('workouts.week.ndays', p.days.length)}` }))}
+									items={plans.map((p) => ({ value: p.id, label: `${p.name}, ${i18n.tf('workouts.week.ndays', p.days.length)}` }))}
 									search={false}
 									onValueChange={(v) => {
 										source = v;
@@ -308,7 +305,7 @@
 											<span class="text-sm">{d.focus}</span>
 											<Badge variant="outline" class="border-signal/40 text-signal">{i18n.t('workouts.status.completed')}</Badge>
 										{:else}
-											{@const nextLabel = `${i18n.t('workouts.week.nextinplan')} · ${d.focus}`}
+											{@const nextLabel = `${i18n.t('workouts.week.nextinplan')}: ${d.focus}`}
 											<div class="min-w-0 flex-1">
 												<SearchSelect
 													id="week-session-{wd}"

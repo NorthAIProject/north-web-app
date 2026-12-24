@@ -28,7 +28,6 @@ test('the range selector switches period', async ({ page, request }) => {
 	await expect(
 		page.getByRole('navigation', { name: 'Time period' }).locator('[aria-current="true"]')
 	).toHaveText('Last 7 days');
-	await expect(page.getByText('Everything across Khepri, for Last 7 days.')).toBeVisible();
 });
 
 test('a check-in shows on the Today card and the feed', async ({ page, request }) => {
@@ -39,7 +38,7 @@ test('a check-in shows on the Today card and the feed', async ({ page, request }
 	const today = page.locator('[data-today]');
 	await expect(today).toBeVisible();
 	await expect(today.locator('[data-today-item="checkin"]')).toHaveAttribute('data-done', 'true');
-	await expect(today.locator('[data-today-item="checkin"]')).toContainText('Mood 4 · energy 3');
+	await expect(today.locator('[data-today-item="checkin"]')).toContainText('Mood 4, energy 3');
 	await expect(page.getByTestId('overview-timeline')).toContainText('Checked in');
 	await expect(page.getByTestId('overview-mood-chart')).toBeVisible();
 });

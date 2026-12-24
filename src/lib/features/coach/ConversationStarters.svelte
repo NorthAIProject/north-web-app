@@ -4,7 +4,6 @@
 	makes it their own. No mascot: the header avatar sits directly above.
 -->
 <script lang="ts">
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { starters } from './copy.js';
 
@@ -14,7 +13,6 @@
 </script>
 
 <div class="flex flex-col items-center gap-4 py-8 text-center">
-	<MonoLabel text={i18n.t('chat.thread.mono')} />
 	<h2 class="text-lg font-medium tracking-tight">{i18n.t('chat.thread.heading')}</h2>
 	<p class="text-muted-foreground max-w-sm text-sm leading-relaxed">{i18n.t('chat.thread.body')}</p>
 	<div class="mt-2 grid w-full max-w-lg gap-2 sm:grid-cols-2">

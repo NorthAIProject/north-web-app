@@ -22,7 +22,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-8 p-6 md:p-8">
 	<header>
-		<a href="/app/settings" class="text-muted-foreground hover:text-foreground font-mono text-[10px] uppercase tracking-[0.14em]">
+		<a href="/app/settings" class="text-muted-foreground hover:text-foreground text-xs">
 			&larr; {i18n.t('settings.mono')}
 		</a>
 		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('settings.vault.heading')}</h1>

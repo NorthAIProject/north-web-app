@@ -6,7 +6,6 @@
 	import EmptyState from '#lib/components/khepri/EmptyState.svelte';
 	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
 	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -54,8 +53,7 @@
 
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('goals.mono')} />
-		<div class="mt-2 flex items-start justify-between gap-4">
+		<div class="flex items-start justify-between gap-4">
 			<div>
 				<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.goals')}</h1>
 				<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('goals.intro')}</p>
@@ -108,7 +106,7 @@
 		</Card.Root>
 	{/if}
 	{#if data.goals.length === 0}
-		<EmptyState mascot eyebrow={i18n.t('goals.mono')} title={i18n.t('goals.empty.title')} body={i18n.t('goals.empty.body')}>
+		<EmptyState mascot title={i18n.t('goals.empty.title')} body={i18n.t('goals.empty.body')}>
 			<Button onclick={() => (open = true)}>
 				{i18n.t('goals.add')}
 			</Button>
@@ -136,14 +134,11 @@
 								{/if}
 								<div class="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
 									<span>{categoryLabel(i18n, g.category)}</span>
-									<span>·</span>
 									<span class={[overdue(g) && 'text-destructive']}>{deadlineLabel(i18n, g)}</span>
 									{#if pct != null}
-										<span>·</span>
 										<span>{progressLabel(i18n, g)}</span>
 									{/if}
 									{#if g.latestUpdate}
-										<span>·</span>
 										<span>{i18n.tf('goals.lastnote', formatTime(i18n.locale, g.latestUpdate.createdAt, '2 Jan', timeZone))}</span>
 									{/if}
 								</div>

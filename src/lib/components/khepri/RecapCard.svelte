@@ -62,7 +62,7 @@
 						<span class="min-w-0 truncate font-medium">{e.name}</span>
 						<span class="text-muted-foreground shrink-0 text-xs tabular-nums">
 							{#if e.best}{e.best}{/if}
-							{#if e.e1rm}<span>· {i18n.tf('layout.recap.est', e.e1rm)}</span>{/if}
+							{#if e.e1rm}<span class="ml-1">{i18n.tf('layout.recap.est', e.e1rm)}</span>{/if}
 							{#if e.hasChange && e.change > 0}
 								<span class="text-signal">{changeLabel(i18n, e.change)}</span>
 							{:else if e.hasChange && e.change < 0}

@@ -63,16 +63,16 @@ export function issuesHeading(i18n: Translator, n: number): string {
 
 type BadgeView = { variant: BadgeVariant; label: string };
 
-/** The list row's badge (Go: issueCountBadge). */
-export function issueCountBadge(i18n: Translator, r: FormResult): BadgeView {
-	if (clean(r)) return { variant: 'secondary', label: i18n.t('form.badge.clean') };
-	if (!trustworthy(r)) return { variant: 'outline', label: i18n.t('form.badge.unclear') };
-	return { variant: 'secondary', label: i18n.tf('form.badge.tofix', r.issues.length) };
+/** What a check found, for its list row (Go: issueCountBadge). */
+export function issueCount(i18n: Translator, r: FormResult): string {
+	if (clean(r)) return i18n.t('form.badge.clean');
+	if (!trustworthy(r)) return i18n.t('form.badge.unclear');
+	return i18n.tf('form.badge.tofix', r.issues.length);
 }
 
-/** Go: confidenceBadge. */
-export function confidenceBadge(i18n: Translator, confidence: string): BadgeView {
-	if (confidence === 'high') return { variant: 'secondary', label: i18n.t('form.badge.clear') };
+/** Go: confidenceBadge. Clear footage is the normal case and carries no badge. */
+export function confidenceBadge(i18n: Translator, confidence: string): BadgeView | null {
+	if (confidence === 'high') return null;
 	if (confidence === 'medium') return { variant: 'outline', label: i18n.t('form.badge.mostly') };
 	return { variant: 'outline', label: i18n.t('form.badge.unclear') };
 }

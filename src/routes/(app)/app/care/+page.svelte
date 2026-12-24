@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import CareInstruments from '#lib/features/care/CareInstruments.svelte';
@@ -25,8 +24,7 @@
 
 <div id="care-panel" class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('care.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('care.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.care')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm leading-relaxed">{i18n.t('care.intro')}</p>
 	</header>
 	<CareInstruments {care} />

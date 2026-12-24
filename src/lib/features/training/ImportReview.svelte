@@ -5,7 +5,6 @@
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -56,8 +55,7 @@
 
 <div class="mx-auto w-full max-w-5xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('planimport.label')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('planimport.workout.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('planimport.workout.heading')}</h1>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('planimport.workout.intro')}</p>
 		{#if missingSets}
 			<p class="text-muted-foreground mt-2 text-sm">{i18n.t('planimport.workout.no_sets')}</p>

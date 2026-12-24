@@ -1,10 +1,8 @@
 <!-- Account settings (Go: web/settings/settings.templ Page). -->
 <script lang="ts">
 	import { discordUrl, pageTitle, productName } from '#lib/brand.js';
-	import KpiCell from '#lib/components/khepri/KpiCell.svelte';
-	import KpiStrip from '#lib/components/khepri/KpiStrip.svelte';
 	import Mascot from '#lib/components/khepri/Mascot.svelte';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import AIConsentCard from '#lib/features/settings/AIConsentCard.svelte';
@@ -13,21 +11,12 @@
 	import PreferencesCard from '#lib/features/settings/PreferencesCard.svelte';
 	import ProfileCard from '#lib/features/settings/ProfileCard.svelte';
 	import YourDataCard from '#lib/features/settings/YourDataCard.svelte';
-	import { settingsSummary } from '#lib/features/settings/options.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 	const i18n = useI18n();
 
-	const summary = $derived(
-		settingsSummary(
-			data.profile.timezone,
-			data.preferences.unitsSystem,
-			data.diets.filter((d) => d.selected).length,
-			data.connectionCount
-		)
-	);
 	// A rejected form comes back with what was typed and its messages; the
 	// other forms keep showing what is saved (Go: render with one form filled).
 	const failed = (name: string) => (form?.form === name ? form : undefined);
@@ -51,26 +40,9 @@
 
 <div class="mx-auto w-full max-w-6xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('settings.mono')} />
-		<h1 class="mt-2 text-2xl font-medium tracking-tight">{i18n.t('settings.heading')}</h1>
+		<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.settings')}</h1>
 		<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{i18n.t('settings.intro')}</p>
 	</header>
-	<KpiStrip>
-		<KpiCell label={i18n.t('settings.kpi.timezone')} value={summary.timezone} />
-		<KpiCell label={i18n.t('settings.kpi.units')} value={summary.units} />
-		<KpiCell
-			label={i18n.t('settings.kpi.diets')}
-			value={String(summary.dietCount)}
-			href="#diets"
-			cta={i18n.t('settings.kpi.edit')}
-		/>
-		<KpiCell
-			label={i18n.t('settings.kpi.connections')}
-			value={String(summary.connectionCount)}
-			href="/app/settings/connections"
-			cta={i18n.t('settings.kpi.manage')}
-		/>
-	</KpiStrip>
 	<ProfileCard values={profileValues} errors={errorsFor('profile')} />
 	<NotificationsCard values={notificationValues} errors={errorsFor('notifications')} />
 	<PreferencesCard values={preferenceValues} errors={errorsFor('preferences')} />
@@ -106,7 +78,7 @@
 			<div class="flex items-center gap-4">
 				<Mascot id="settings-mascot" size="md" />
 				<div class="space-y-1">
-					<MonoLabel text={i18n.t('settings.about.label')} />
+					<SectionLabel text={i18n.t('settings.about.label')} />
 					<p class="text-sm leading-relaxed">{i18n.tf('settings.about.body', productName)}</p>
 					<a
 						href={discordUrl}

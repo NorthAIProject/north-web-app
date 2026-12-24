@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { pageTitle } from '#lib/brand.js';
-	import MonoLabel from '#lib/components/khepri/MonoLabel.svelte';
+	import SectionLabel from '#lib/components/khepri/SectionLabel.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
@@ -34,8 +34,7 @@
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-6 md:p-8">
 	<header>
-		<MonoLabel text={i18n.t('nutrition.mono')} />
-		<div class="mt-2 flex items-center justify-between gap-4">
+		<div class="flex items-center justify-between gap-4">
 			<h1 class="text-2xl font-medium tracking-tight">{i18n.t('nav.meal-plans')}</h1>
 			<div class="flex flex-wrap justify-end gap-2">
 				<Button variant="outline" size="sm" href="/app/nutrition/import">{i18n.t('nutrition.plans.import')}</Button>
@@ -68,7 +67,7 @@
 						<Input id="description" name="description" value={values?.description ?? ''} />
 					</div>
 					<fieldset class="space-y-2">
-						<legend class="mb-2"><MonoLabel text={i18n.t('nutrition.field.mode')} /></legend>
+						<legend class="mb-2"><SectionLabel text={i18n.t('nutrition.field.mode')} /></legend>
 						<div class="flex items-center gap-2">
 							<input type="radio" id="new-mode-easy" name="mode" value="easy" bind:group={mode} class={radioClass} />
 							<Label for="new-mode-easy">{i18n.t('nutrition.mode.easy.desc')}</Label>
@@ -105,7 +104,7 @@
 					</div>
 					<div class:hidden={mode !== 'advanced'}>
 						<fieldset class="space-y-2" aria-describedby={describedBy('weekdays', errors.weekdays)}>
-							<legend class="mb-2"><MonoLabel text={i18n.t('nutrition.field.weekdays')} /></legend>
+							<legend class="mb-2"><SectionLabel text={i18n.t('nutrition.field.weekdays')} /></legend>
 							<div class="flex flex-wrap gap-4">
 								{#each WEEK_ORDER as wd (wd)}
 									<div class="flex items-center gap-2">
