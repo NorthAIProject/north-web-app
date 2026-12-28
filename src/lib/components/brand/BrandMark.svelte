@@ -1,7 +1,7 @@
 <!--
-	The Rumosol emblem at UI sizes (16–32 px): the small cut, just the ring,
-	its arrowhead and the sun, which survive at that scale. Ivory ring on the
-	dark shell, navy ring on ivory. docs/brand/README.md has the rules.
+	The Rumosol emblem at UI sizes (16–32 px): the small cut, just the
+	figure and its star, which survive at that scale. Brighter colours on the
+	dark shell, deeper ones on ivory. docs/brand/README.md has the rules.
 -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';

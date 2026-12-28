@@ -1,25 +1,27 @@
 # Rumosol brand — "A brighter you"
 
 The product was called Khepri until 2026-12. The name and the logo changed; the
-palette, the typography and the motto did not. The mark is the Turning Arc: an
-open ring that ends in an arrowhead, with a gold sun on its shoulder. The
-companion is a round navy robot with a sun orb over its head.
+palette, the typography and the motto did not. The mark is the Orbit: a figure
+with raised arms and a bright star at its core, held by ribbons that join four
+badges: training, food, sleep and plan. It replaced the Turning Arc, a ring and
+a sun, on 2026-12-28. The companion is a round navy robot with a sun orb over its head.
 
 The web theme (`src/lib/styles/app.css`) is the only source of colour. iOS
 generates its colour sets from it with `scripts/sync-theme.py` in north-ios-app.
 
 ## Provenance — what is original and what is not
 
-The files come from the Rumosol brand kit of 2026-12-17, kept with its generator
+The logo files come from the orbit kit of 2026-12-28, kept with its generator
 scripts outside this repository, in the North workspace's
-`marketing/assets/rumosol-kit/`. Its README says how each one was made and lists
-the app slots. Nothing here generates logo files any more: the old
+`marketing/assets/rumosol-orbit-kit/`. Its README says how each one was made and
+lists the app slots. The wordmark and the mascot come from the kit before it,
+`marketing/assets/rumosol-kit/`. Nothing here generates logo files any more: the old
 `scripts/brand/build.py` drew the Khepri emblem and was removed, so running it
 cannot put the old mark back.
 
 | Asset | Status |
 |---|---|
-| Emblem (`static/assets/brand/solar/rumosol-emblem-*`) | **Hand-built vector**, its geometry fitted to a generated comp ("The Turning Arc"). |
+| Emblem (`static/assets/brand/solar/rumosol-emblem-*`) | **Vector redraw** of a picture the owner supplied (`source/orbit-original.png` in the kit). Ribbons traced from it, badges and symbols redrawn. |
 | Wordmark | "Rumosol" set in Marcellus (OFL) and converted to outlines. |
 | App icon, favicon, PWA icons, OG card | Built from the emblem by the kit. |
 | Mascot (`static/assets/brand/solar/mascot/`, `hero/rumosol-mascot.webp`) | **Cut from a generated comp**, idle pose only. See "Mascot" below. |
@@ -77,17 +79,18 @@ they had when `agent` was violet.
 | `rumosol-lockup-vertical-{dark,light,mono}.svg` | Covers and splash. |
 | `rumosol-lockup-vertical-tagline-{dark,light}.svg` | The same, with the motto. |
 | `rumosol-emblem-{dark,light}.svg` | The detailed emblem, 48 px and up. |
-| `rumosol-emblem-small{,-light}.svg` | Ring, arrowhead and sun only, 16–32 px: ivory ring on dark, navy ring on ivory. |
+| `rumosol-emblem-small{,-light}.svg` | The figure and its star only, below 48 px: brighter colours on dark, deeper ones on ivory. |
 | `rumosol-emblem-mono.svg`, `rumosol-emblem-small-mono.svg`, `rumosol-wordmark-mono.svg` | One colour (`currentColor`). |
 | `rumosol-wordmark-{dark,light}.svg` | The name alone. |
-| `favicon.svg`, `favicon.ico` | The heaviest cut on an Obsidian tile. `/favicon.ico` redirects to the `.ico`. |
+| `favicon.svg`, `favicon.ico` | The small cut on a pale tile. `/favicon.ico` redirects to the `.ico`. |
 
-- **Clear space:** at least the sun's diameter on every side.
+- **Clear space:** at least the width of the figure's head on every side.
 - **Minimum size:** 24 px for the emblem (use the small cut below 48 px) and
   96 px wide for a lockup.
 - **Backgrounds:** use dark variants on Obsidian, Midnight or Armor, and light
   variants on Ivory or Stone. Don't place the emblem on photographs or gold.
-- **Never** recolour the emblem, stretch it, add glow, or rotate it.
+- **Never** recolour the emblem, stretch it, add glow, or rotate it. The soft
+  glow belongs to the app icons only.
 
 The 3D emblem of the login screen (ADR 0005) showed the Khepri mark. It is
 retired on the web since 2026-12-21: `EMBLEM_3D_MODEL_URL` is empty and the
