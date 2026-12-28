@@ -88,9 +88,9 @@ export function exercises(t: T): Exercise[] {
 export const figureRegion = (muscle: string) => regionOf(muscle) ?? muscle;
 
 export function roleShade(role: Role): string {
-	if (role === 'Primary') return 'bg-ember';
-	if (role === 'Secondary') return 'bg-ember/55';
-	return 'bg-ember/25';
+	if (role === 'Primary') return 'bg-heat-high';
+	if (role === 'Secondary') return 'bg-heat-high/55';
+	return 'bg-heat-high/25';
 }
 
 /**

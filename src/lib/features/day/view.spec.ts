@@ -7,13 +7,13 @@ import { bmiClass, sorenessClass } from './view';
 const fillAsText = /\btext-day-[a-z]+\b(?!-text)/;
 
 describe('tracker text classes', () => {
-	it('bmiClass uses a text step for every category', () => {
+	it('bmiClass uses a colour that reads as text for every category', () => {
 		for (const c of ['healthy', 'overweight', 'obese', 'underweight', '']) {
 			const cls = bmiClass(c);
-			expect(cls).toMatch(/\btext-day-[a-z]+-text\b/);
+			expect(cls).toMatch(/\btext-(day-[a-z]+-text|success|warning)\b/);
 			expect(cls).not.toMatch(fillAsText);
 		}
-		expect(bmiClass('healthy')).toBe('text-day-food-text');
+		expect(bmiClass('healthy')).toBe('text-success');
 		expect(bmiClass('obese')).toBe('text-day-move-text');
 	});
 

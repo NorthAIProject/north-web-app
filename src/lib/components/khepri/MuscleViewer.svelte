@@ -1,7 +1,7 @@
 <!--
 	The body figure (NOR-8): port of north-client web/shared/muscleviewer
 	(muscleviewer.templ + muscle-viewer/alpine.js). A 3D body whose muscles
-	are coloured from untrained grey-blue to ember, with the same regions as a
+	are coloured from untrained grey-blue to training teal, with the same regions as a
 	flat front/back SVG when the browser has no WebGL.
 
 	<MuscleViewer id="exercise-42" primary={ex.primary} secondary={ex.secondary} />
@@ -218,15 +218,15 @@
 	</div>
 	<div class={['mt-3 flex flex-wrap items-center gap-3', props.hideLegend && 'hidden']}>
 		<span class="flex items-center gap-1.5">
-			<span class="size-2 rounded-[2px] bg-ember"></span>
+			<span class="size-2 rounded-[2px] bg-heat-high"></span>
 			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.primary')}</span>
 		</span>
 		<span class="flex items-center gap-1.5">
-			<span class="size-2 rounded-[2px] bg-ember/55"></span>
+			<span class="size-2 rounded-[2px] bg-heat-high/55"></span>
 			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.secondary')}</span>
 		</span>
 		<span class="flex items-center gap-1.5">
-			<span class="size-2 rounded-[2px] bg-ember/25"></span>
+			<span class="size-2 rounded-[2px] bg-heat-high/25"></span>
 			<span class="text-xs text-muted-foreground">{i18n.t('layout.muscle.stabiliser')}</span>
 		</span>
 	</div>

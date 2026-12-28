@@ -14,7 +14,7 @@
  * key by the mesh's name.
  *
  * Untrained muscle is a cool grey-blue on a paler body of the same family;
- * trained muscle ramps from a pale amber to ember.
+ * trained muscle ramps from a pale to a deep training teal.
  *
  * This module imports three.js statically. MuscleViewer.svelte imports *this
  * module* lazily inside an effect, so three never loads during SSR or on a page
@@ -41,8 +41,8 @@ const FALLBACK = {
 	idle: 0x7d8ca1,
 	shell: 0xc9d3df,
 	base: 0xb9c0cb,
-	heatLow: 0xf0d6a0,
-	ember: 0xe8973c,
+	heatLow: 0xacdbd3,
+	heatHigh: 0x00746a,
 	soreLow: 0xb08584,
 	sore: 0xc8323a
 };
@@ -70,7 +70,7 @@ export type ViewerOptions = {
 
 export type MuscleViewerHandle = {
 	setHeat(next?: Record<string, number>): void;
-	/** Which ramp heat is drawn in: training's ember, or reported soreness's red. */
+	/** Which ramp heat is drawn in: training's teal, or reported soreness's red. */
 	setRamp(ramp: Ramp): void;
 	setMuscleGroups(groups?: { primary?: string[]; secondary?: string[]; stabilizers?: string[] }): void;
 	setShape(shape?: Partial<Record<string, number>>): void;
@@ -88,7 +88,7 @@ type Colours = {
 	shell: THREE.Color;
 	base: THREE.Color;
 	heatLow: THREE.Color;
-	ember: THREE.Color;
+	heatHigh: THREE.Color;
 	soreLow: THREE.Color;
 	sore: THREE.Color;
 };
@@ -160,7 +160,7 @@ function readColours(): Colours {
 		shell: readCSSColor(THREE, '--north-body-shell', FALLBACK.shell),
 		base: readCSSColor(THREE, '--north-body-base', FALLBACK.base),
 		heatLow: readCSSColor(THREE, '--north-heat-low', FALLBACK.heatLow),
-		ember: readCSSColor(THREE, '--north-ember', FALLBACK.ember),
+		heatHigh: readCSSColor(THREE, '--north-heat-high', FALLBACK.heatHigh),
 		soreLow: readCSSColor(THREE, '--north-sore-low', FALLBACK.soreLow),
 		sore: readCSSColor(THREE, '--north-sore-high', FALLBACK.sore)
 	};
@@ -402,7 +402,7 @@ export async function createViewer(canvas: HTMLCanvasElement, options: ViewerOpt
 
 	function colourFor(intensity: number): THREE.Color {
 		if (!(intensity > 0)) return colours.idle;
-		// Even a light touch reads as warm: start a little way up the ramp.
+		// Even a light touch shows: start a little way up the ramp.
 		const t = 0.15 + 0.85 * Math.min(1, intensity);
 		// Soreness blends in sRGB, as iOS and the flat figure do: in linear
 		// light a fifth of the way to red already reads red, and stiff and
@@ -410,7 +410,7 @@ export async function createViewer(canvas: HTMLCanvasElement, options: ViewerOpt
 		if (ramp === 'soreness') {
 			return scratch.copy(colours.soreLow).convertLinearToSRGB().lerp(soreHigh.copy(colours.sore).convertLinearToSRGB(), t).convertSRGBToLinear();
 		}
-		return scratch.copy(colours.heatLow).lerp(colours.ember, t);
+		return scratch.copy(colours.heatLow).lerp(colours.heatHigh, t);
 	}
 
 	function paintSkin() {

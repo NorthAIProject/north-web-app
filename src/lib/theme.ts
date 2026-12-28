@@ -10,6 +10,6 @@ export function isAppearance(value: unknown): value is Appearance {
 	return typeof value === 'string' && (appearances as readonly string[]).includes(value);
 }
 
-// Warm Ivory and Obsidian Navy, the --background of each mode.
-export const themeColorLight = '#F6F2EA';
+// Cool white and Obsidian Navy, the --background of each mode.
+export const themeColorLight = '#FBFAFF';
 export const themeColorDark = '#0B111C';

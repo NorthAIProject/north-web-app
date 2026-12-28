@@ -37,7 +37,7 @@
 	const links = [
 		{ href: '/app/nutrition/log', key: 'day.add.food', icon: UtensilsIcon, cls: 'text-day-food' },
 		{ href: '/app/care', key: 'day.add.sleep', icon: MoonIcon, cls: 'text-day-sleep' },
-		{ href: '/app/fitness/activities', key: 'day.add.workout', icon: DumbbellIcon, cls: 'text-day-fat' },
+		{ href: '/app/fitness/activities', key: 'day.add.workout', icon: DumbbellIcon, cls: 'text-train' },
 		{ href: '/app/calculator', key: 'day.add.weight', icon: ScaleIcon, cls: 'text-day-stand' },
 		{ href: '/app/check-ins', key: 'day.add.checkin', icon: SmileIcon, cls: 'text-ember' },
 		{ href: '/app/capture', key: 'day.add.capture', icon: ZapIcon, cls: 'text-signal' }

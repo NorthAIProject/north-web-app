@@ -130,9 +130,9 @@
 						</AspectRatio>
 						<div class="mt-3 flex flex-wrap items-center justify-between gap-3">
 							<div class="flex items-center gap-3">
-								{@render heatKey(t('land.muscle.role.primary'), 'bg-ember')}
-								{@render heatKey(t('land.muscle.role.secondary'), 'bg-ember/55')}
-								{@render heatKey(t('land.muscle.role.stabiliser'), 'bg-ember/25')}
+								{@render heatKey(t('land.muscle.role.primary'), 'bg-heat-high')}
+								{@render heatKey(t('land.muscle.role.secondary'), 'bg-heat-high/55')}
+								{@render heatKey(t('land.muscle.role.stabiliser'), 'bg-heat-high/25')}
 							</div>
 							<span class="text-xs text-muted-foreground">{t('land.muscle.drag')}</span>
 						</div>

@@ -6,8 +6,8 @@ import { capitalise, formatTime } from './dates.js';
 import { bestLabel } from './workout-card.js';
 import type { ChartJsDataset, ChartJsProps, LiftRecap, LiftRecapExercise, RecapView, StaleMuscle, Week, WeekDay } from './types.js';
 
-// Series colours for viz.GroupedBar.
-const barSeriesColours = ['var(--north-signal)', 'var(--muted-foreground)', 'var(--north-ember)'];
+// This session in the training colour, the one before in grey.
+const barSeriesColours = ['var(--north-train)', 'var(--muted-foreground)', 'var(--north-ember)'];
 
 /** "8,250 kg" / "80 kg" / "72.5 kg" in the reader's language (Go: kg). */
 export function kg(i18n: Translator, v: number): string {
