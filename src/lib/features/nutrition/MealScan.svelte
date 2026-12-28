@@ -20,7 +20,7 @@
 	import { useI18n } from '#lib/i18n/index.js';
 	import { lineItem, MAX_GRAMS, MIN_GRAMS, newPlate, plateRequest, plateTotals, type Plate } from './meal-scan.js';
 	import MealTotals from './MealTotals.svelte';
-	import { kcal } from './view.js';
+	import { kcal } from './numbers.js';
 
 	let { assist }: { assist: components['schemas']['ProgressAssist'] } = $props();
 	const i18n = useI18n();

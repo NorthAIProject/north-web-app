@@ -23,7 +23,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import MealTotals from '#lib/features/nutrition/MealTotals.svelte';
-	import { kcal } from '#lib/features/nutrition/view.js';
+	import { kcal } from '#lib/features/nutrition/numbers.js';
 	import { mealOf } from './approval.js';
 	import { museCaption } from './classes.js';
 	import { capitalise, humanSchedule } from './copy.js';

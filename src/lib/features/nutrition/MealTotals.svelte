@@ -2,7 +2,8 @@
 <script lang="ts">
 	import { useI18n } from '#lib/i18n/index.js';
 	import { provenanceKey } from './meal-scan.js';
-	import { tf, type Macros } from './view.js';
+	import { tf } from './numbers.js';
+	import type { Macros } from './view.js';
 
 	let { name, totals, confidence, notes = '' }: { name: string; totals: Macros; confidence: string; notes?: string } = $props();
 	const i18n = useI18n();
