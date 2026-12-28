@@ -690,7 +690,7 @@ export interface paths {
         /** Use your own AI provider key */
         put: operations["saveAIProvider"];
         post?: never;
-        /** Go back to Khepri's providers */
+        /** Go back to Rumosol's providers */
         delete: operations["removeAIProvider"];
         options?: never;
         head?: never;
@@ -2728,6 +2728,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/nutrition/log/estimates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a scanned plate to today, as one entry; answers with the day */
+        post: operations["logMealEstimate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/nutrition/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Estimate the calories and macros of a plate in a photo, storing nothing
+         * @description Multipart with one photo part: JPEG, PNG or WebP, at most 3.5 MB. The
+         *     photo goes only to the provider GET /progress/assist names. Nothing is
+         *     stored. estimate is absent when the photo shows a menu or no food; show
+         *     the rest as an estimate, let the person correct it, and add it with
+         *     logMealEstimate.
+         */
+        post: operations["scanMeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/nutrition/log/{entryID}": {
         parameters: {
             query?: never;
@@ -4461,7 +4502,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Find people already on Khepri among your contacts, by hashed email or phone number
+         * Find people already on Rumosol among your contacts, by hashed email or phone number
          * @description Send SHA-256 hex digests of lower-cased email addresses and of E.164 phone numbers ("+351912345678"), never the addresses or numbers. Only people who chose a handle can be found, and a phone number only finds an account that verified it. Blocks hide either way. The hashes are not stored. hashes and phoneHashes together hold at most 2000.
          */
         post: operations["matchContacts"];
@@ -4625,7 +4666,7 @@ export interface paths {
         put?: never;
         /**
          * Finish a web Facebook connection with the code Facebook returned
-         * @description Connects the Facebook account behind code and imports which of its friends are here. 409 when that Facebook account is connected to another Khepri account.
+         * @description Connects the Facebook account behind code and imports which of its friends are here. 409 when that Facebook account is connected to another Rumosol account.
          */
         post: operations["finishFacebookWeb"];
         delete?: never;
@@ -4643,7 +4684,7 @@ export interface paths {
         };
         /**
          * Facebook's OAuth return for connections begun in the app
-         * @description Public, called by Facebook; always redirects to khepri://friends/facebook. taken means that Facebook account is connected to a different Khepri account.
+         * @description Public, called by Facebook; always redirects to khepri://friends/facebook. taken means that Facebook account is connected to a different Rumosol account.
          */
         get: operations["facebookCallback"];
         put?: never;
@@ -5646,7 +5687,7 @@ export interface paths {
          * @description Multipart with the same front, side and back parts as createProgressCheck;
          *     front or side is required. Photos go only to the provider
          *     GET /progress/assist names — the person's own connected key when it reads
-         *     photos, otherwise Khepri's Anthropic client — and never to any other.
+         *     photos, otherwise Rumosol's Anthropic client — and never to any other.
          *     Nothing is stored. Show the result as an estimate; when the person saves,
          *     send source "assisted" with the confidence and notes. Each photo is JPEG,
          *     PNG or WebP, at most 3.5 MB.
@@ -7189,7 +7230,7 @@ export interface components {
             seq?: number;
             /** Format: uuid */
             channelId?: string;
-            /** @description text or system. Show other kinds as "Update Khepri to see this". */
+            /** @description text or system. Show other kinds as "Update Rumosol to see this". */
             kind?: string;
             /** @description Empty when deleted. A system message's body is already in the reader's language. */
             body?: string;
@@ -8871,7 +8912,7 @@ export interface components {
             timezone: string;
             needsOnboarding: boolean;
             /**
-             * @description BCP 47 tag the account reads Khepri in (en, pt-PT, pt-BR, es). A
+             * @description BCP 47 tag the account reads Rumosol in (en, pt-PT, pt-BR, es). A
              *     plain string rather than an enum, so a language added later does
              *     not break a shipped client's decode.
              */
@@ -9270,6 +9311,56 @@ export interface components {
             /** @description The call in words a person can judge. */
             summary: string;
             watch?: components["schemas"]["WatchProposal"];
+            meal?: components["schemas"]["MealEstimate"];
+        };
+        /**
+         * @description A plate of food read off a photo. On an approval it is set when the call
+         *     is log_meal_estimate and its arguments parse: show the plate, with
+         *     approve as "Add to today" and decline as "Not now". Always an estimate.
+         */
+        MealEstimate: {
+            name: string;
+            items: components["schemas"]["MealEstimateItem"][];
+            totals: components["schemas"]["Macros"];
+            /** @description low, medium or high, as an open string. */
+            confidence: string;
+            /** @description One short line on what was hard to judge, in the person's language. */
+            notes?: string;
+        };
+        /**
+         * @description One food and what this portion of it holds. When the person changes the
+         *     grams, scale the nutrients by the same factor.
+         */
+        MealEstimateItem: {
+            name: string;
+            grams: number;
+            /** @description Worked out from the nutrients. Ignored when sent back. */
+            calories: number;
+            proteinG: number;
+            carbG: number;
+            fatG: number;
+            /** @description Pure alcohol, counted in the calories. Absent when there is none. */
+            alcoholG?: number;
+        };
+        MealScan: {
+            /**
+             * @description What the photo shows: meal, packaged, menu or not_food, as an open
+             *     string.
+             */
+            kind: string;
+            estimate?: components["schemas"]["MealEstimate"];
+            providerLabel: string;
+            ownProvider: boolean;
+        };
+        LogEstimateRequest: {
+            /**
+             * Format: uuid
+             * @description Made up by the client, and the same on every retry of one Add: an id
+             *     already in the log is not added again.
+             */
+            id: string;
+            name: string;
+            items: components["schemas"]["MealEstimateItem"][];
         };
         /** @description A standing task create_watch proposes, set when its arguments parse. */
         WatchProposal: {
@@ -15819,6 +15910,64 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationError"];
+        };
+    };
+    logMealEstimate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogEstimateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodLog"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    scanMeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    photo: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealScan"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
         };
     };
     deleteFoodLogEntry: {

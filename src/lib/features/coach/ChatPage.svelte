@@ -4,7 +4,7 @@
 	The live exchange (the user's echoed turn and the streaming coach bubble)
 	is appended after the stored transcript while the coach writes; when the
 	stream closes the page re-reads the conversation, as Go's "done" refresh
-	did. A pending approval takes the composer's place, an answered one opens
+	did. A pending approval (but not a plate's) takes the composer's place, an answered one opens
 	the resume stream, and a fresh reflection opens with the coach's question.
 
 	The API returns every turn, so only the latest window is drawn; "Show
@@ -21,6 +21,7 @@
 	import ConversationMemories from '#lib/features/memories/ConversationMemories.svelte';
 	import { useI18n } from '#lib/i18n/index.js';
 	import type { components } from '#lib/api/generated/schema.js';
+	import { mealOf } from './approval.js';
 	import ApprovalCard from './ApprovalCard.svelte';
 	import AttachmentThumbs from './AttachmentThumbs.svelte';
 	import Bubble from './Bubble.svelte';
@@ -58,6 +59,7 @@
 	// Tool turns are what the model sees, not what the person reads.
 	const messages = $derived(detail.messages.filter((m) => !m.toolTurn));
 	const pending = $derived(detail.pendingApproval);
+	const meal = $derived(mealOf(pending));
 	let limit = $state(TRANSCRIPT_WINDOW);
 	const drawn = $derived(latest(messages, limit));
 
@@ -225,10 +227,12 @@
 				{/if}
 			</div>
 		</div>
-		<!-- The card takes the composer's place while it is up. -->
-		{#if pending}
+		<!-- The card takes the composer's place while it is up, except a plate's,
+		which is corrected by typing. That one goes as soon as a message does. -->
+		{#if pending && !(meal && chat.busy)}
 			<ApprovalCard conversationId={id} approval={pending} />
-		{:else if !ended}
+		{/if}
+		{#if !ended && (!pending || meal)}
 			<Composer
 				bind:value={composerText}
 				error={chat.composerError}

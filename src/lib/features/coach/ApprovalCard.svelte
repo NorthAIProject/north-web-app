@@ -1,7 +1,7 @@
 <!--
 	Asks before Rumosol changes anything (Go: ApprovalCard). One create_watch
-	whose arguments parse reads as a standing task; anything else shows the
-	calls in words.
+	whose arguments parse reads as a standing task, and one plate read off a
+	photo shows its calories and macros; anything else shows the calls in words.
 
 	The tools run inside the decide request, which can take minutes for a new
 	training plan, and finish server-side even if this request is dropped.
@@ -22,6 +22,9 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
+	import MealTotals from '#lib/features/nutrition/MealTotals.svelte';
+	import { kcal } from '#lib/features/nutrition/numbers.js';
+	import { mealOf } from './approval.js';
 	import { museCaption } from './classes.js';
 	import { capitalise, humanSchedule } from './copy.js';
 	import type { Approval } from './stream.js';
@@ -30,6 +33,7 @@
 
 	const i18n = useI18n();
 	const watch = $derived(approval.calls.length === 1 ? approval.calls[0].watch : undefined);
+	const meal = $derived(mealOf(approval));
 
 	let deciding: '' | 'approve' | 'decline' = $state('');
 	let waiting = $state(false);
@@ -98,6 +102,29 @@
 				</Card.Content>
 				<Card.Footer class="flex-wrap gap-2 p-4">
 					{@render decision('approve', i18n.t('chat.watch.confirm'), 'default', 'min-h-11 rounded-full px-5')}
+					{@render decision('decline', i18n.t('chat.watch.notnow'), 'ghost', 'min-h-11 rounded-full px-5')}
+				</Card.Footer>
+			</Card.Root>
+		</div>
+	</div>
+{:else if meal}
+	<div class="px-4 pb-4 sm:px-6" data-testid="meal-card">
+		<div class="mx-auto flex w-full max-w-3xl flex-col items-start gap-1">
+			<Card.Root class="bg-muse-agent text-foreground border-hairline w-full max-w-md rounded-2xl shadow-none dark:border-transparent">
+				<Card.Content class="space-y-3 p-4 pb-0">
+					<MealTotals name={meal.name} totals={meal.totals} confidence={meal.confidence} notes={meal.notes} />
+					<ul class="space-y-1 text-sm">
+						{#each meal.items as item, i (i)}
+							<li class="flex justify-between gap-4 tabular-nums">
+								<span>{item.name} <span class="text-muted-foreground">{Math.round(item.grams)} g</span></span>
+								<span class="text-muted-foreground">{kcal(item.calories)}</span>
+							</li>
+						{/each}
+					</ul>
+					<p class="text-muted-foreground text-xs">{i18n.t('chat.meal.correct')}</p>
+				</Card.Content>
+				<Card.Footer class="flex-wrap gap-2 p-4">
+					{@render decision('approve', i18n.t('nutrition.scan.add'), 'default', 'min-h-11 rounded-full px-5')}
 					{@render decision('decline', i18n.t('chat.watch.notnow'), 'ghost', 'min-h-11 rounded-full px-5')}
 				</Card.Footer>
 			</Card.Root>
