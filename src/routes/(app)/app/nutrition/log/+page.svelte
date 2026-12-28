@@ -6,6 +6,7 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import SearchSelect from '#lib/components/khepri/SearchSelect.svelte';
+	import MealScan from '#lib/features/nutrition/MealScan.svelte';
 	import { clearOnSuccess } from '#lib/features/nutrition/enhance.js';
 	import { kcal } from '#lib/features/nutrition/view.js';
 	import { useI18n } from '#lib/i18n/index.js';
@@ -53,6 +54,7 @@
 			<Button variant="outline" href="/app/capture?return_to=%2Fapp%2Fnutrition%2Flog">{i18n.t('capture.heading')}</Button>
 		</Card.Content>
 	</Card.Root>
+	<MealScan assist={data.assist} />
 	<Card.Root class="border-hairline bg-surface">
 		<Card.Header>
 			<Card.Title>{i18n.t('nutrition.log.ingredient.title')}</Card.Title>

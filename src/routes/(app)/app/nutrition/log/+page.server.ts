@@ -11,12 +11,14 @@ import { formText } from '#lib/forms.js';
 export const load: PageServerLoad = async (event) => {
 	event.depends('north:nutrition');
 	const api = serverApi(event);
-	const [log, ingredients, meals] = await Promise.all([
+	const [log, ingredients, meals, assist] = await Promise.all([
 		api.GET('/nutrition/log'),
 		api.GET('/nutrition/ingredients', { params: { query: { limit: 200 } } }),
-		api.GET('/nutrition/log/meal-options')
+		api.GET('/nutrition/log/meal-options'),
+		// Who would read a photo, named on the page before one is sent.
+		api.GET('/progress/assist')
 	]);
-	return { log: log.data!, ingredients: ingredients.data!.ingredients, mealOptions: meals.data!.options };
+	return { log: log.data!, ingredients: ingredients.data!.ingredients, mealOptions: meals.data!.options, assist: assist.data! };
 };
 
 /** Go's h.fail: a refusal is a plain error page with the API's sentence. */
