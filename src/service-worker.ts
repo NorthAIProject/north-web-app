@@ -52,6 +52,7 @@ const SHELL = [
 	'/assets/brand/solar/rumosol-emblem-small.svg',
 	'/assets/brand/solar/rumosol-emblem-small-light.svg',
 	'/assets/brand/pwa-192.png',
+	'/assets/brand/badge-96.png',
 	'/assets/brand/pwa-512.png'
 ];
 
@@ -174,7 +175,8 @@ sw.addEventListener('push', (event) => {
 	const options: NotificationOptions & { renotify?: boolean; actions?: { action: string; title: string }[] } = {
 		body: data.body || '',
 		icon: '/assets/brand/pwa-192.png',
-		badge: '/assets/brand/pwa-192.png',
+		// Android draws only the badge's alpha, so it has to be a one-colour cut-out.
+		badge: '/assets/brand/badge-96.png',
 		data: { href: data.href || '/app' },
 		// One notification per href: a person who has not opened the app sees the
 		// latest note about a thing, not a stack of them.
