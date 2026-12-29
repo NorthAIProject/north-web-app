@@ -24,6 +24,7 @@ cannot put the old mark back.
 | Emblem (`static/assets/brand/solar/rumosol-emblem-*`) | **Vector redraw** of a picture the owner supplied (`source/orbit-original.png` in the kit). Ribbons traced from it, badges and symbols redrawn. |
 | Wordmark | "Rumosol" set in Marcellus (OFL) and converted to outlines. |
 | App icon, favicon, PWA icons, OG card | Built from the emblem by the kit. |
+| Notification badge (`badge-96.png`) | The small figure and star in white on transparent. Android draws only its alpha, so a colour icon shows as a solid block. |
 | Mascot (`static/assets/brand/solar/mascot/`, `hero/rumosol-mascot.webp`) | **Cut from a generated comp**, idle pose only. See "Mascot" below. |
 | Legacy scarab mark and North marks | Kept in `static/assets/brand/legacy/`. They are no longer referenced. |
 
@@ -128,8 +129,8 @@ flat idle art. `src/lib/mascot3d/` stays, switched off.
 | View transition | 250–400 ms |
 | Mascot idle | slow (6 s cycle), small amplitude |
 
-The solar core, a sun inside a turning arc (`ui/spinner`), is the one loading
-motif. Everything honours `prefers-reduced-motion` and iOS Reduce Motion.
+The logo's star inside a turning arc (`ui/spinner`) is the one loading motif.
+Everything honours `prefers-reduced-motion` and iOS Reduce Motion.
 
 ## Checking and syncing
 
