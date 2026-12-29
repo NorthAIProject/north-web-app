@@ -119,7 +119,24 @@ const pairs = [
 			[`day-${k} ring / background`, `north-day-${k}`, 'background', 'ui']
 		]
 	),
-	['muse agent ring / background', 'north-agent', 'background', 'ui']
+	['muse agent ring / background', 'north-agent', 'background', 'ui'],
+	// The orbit palette: training, the coach's text step, and the 18% tints.
+	['train mark / card', 'north-train', 'card', 'ui'],
+	['train mark / surface', 'north-train', 'north-surface', 'ui'],
+	['train-text / card', 'north-train-text', 'card', 'text'],
+	['train-text / train/12 badge on surface', 'north-train-text', 'north-train/12@north-surface', 'text'],
+	['agent-text / agent/18 tint on surface', 'north-agent-text', 'north-agent/18@north-surface', 'text'],
+	['signal-text / signal/18 tint on surface', 'north-signal-text', 'north-signal/18@north-surface', 'text'],
+	['body text / signal/18 bubble on background', 'foreground', 'north-signal/18@background', 'text'],
+	['day-water-text / water/12 tint on surface', 'north-day-water-text', 'north-day-water/12@north-surface', 'text'],
+	['day-food-text / food/12 tint on surface', 'north-day-food-text', 'north-day-food/12@north-surface', 'text'],
+	['heat-high / background', 'north-heat-high', 'background', 'ui'],
+	// Text over the logo's wash. Each wash colour at full strength is worse than
+	// anywhere the three blend out, so passing here covers the whole field.
+	...['teal', 'orange', 'violet'].flatMap((k) => [
+		[`body text / ${k} wash`, 'foreground', `north-wash-${k}`, 'text'],
+		[`muted text / ${k} wash`, 'muted-foreground', `north-wash-${k}`, 'text']
+	])
 ];
 
 // Composites the theme cannot carry: shown so nobody reaches for them, not

@@ -37,13 +37,13 @@
 
 <section class="grid grid-cols-2 gap-3 sm:gap-4" aria-label={i18n.t('day.cards')}>
 	<!-- Fast -->
-	<DayCard id="fast" titleKey="day.card.fast" color="var(--color-day-fat)" icon={TimerIcon} meta={fastMeta(i18n, fast)}>
+	<DayCard id="fast" titleKey="day.card.fast" color="var(--color-day-food)" icon={TimerIcon} meta={fastMeta(i18n, fast)}>
 		<span class="flex w-full items-center justify-center">
 			{#if fast.shown}
 				<span class="relative flex size-24 items-center justify-center">
 					<svg viewBox="0 0 80 80" class="absolute inset-0 size-24" aria-hidden="true">
-						<circle cx="40" cy="40" r="33" fill="none" stroke="var(--color-day-fat)" stroke-opacity="0.18" stroke-width="7"></circle>
-						<circle cx="40" cy="40" r="33" fill="none" stroke="var(--color-day-fat)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray={ringDash(fast.fraction)} transform="rotate(-90 40 40)"></circle>
+						<circle cx="40" cy="40" r="33" fill="none" stroke="var(--color-day-food)" stroke-opacity="0.18" stroke-width="7"></circle>
+						<circle cx="40" cy="40" r="33" fill="none" stroke="var(--color-day-food)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray={ringDash(fast.fraction)} transform="rotate(-90 40 40)"></circle>
 					</svg>
 					<span class="text-xl font-semibold tabular-nums">{fast.elapsed}</span>
 				</span>
@@ -218,7 +218,7 @@
 	</DayCard>
 
 	<!-- Workouts -->
-	<DayCard id="workouts" titleKey="day.card.workouts" color="var(--color-day-fat)" icon={DumbbellIcon} meta={String(wo.count)}>
+	<DayCard id="workouts" titleKey="day.card.workouts" color="var(--color-train)" icon={DumbbellIcon} meta={String(wo.count)}>
 		<span class="w-full">
 			<span class="block text-2xl font-semibold tabular-nums sm:text-3xl">
 				{wo.minutes}<span class="text-muted-foreground text-sm font-normal"> min</span>

@@ -61,18 +61,18 @@
 		{#if view.fasts.length > 0}
 			<div class="border-hairline bg-surface rounded-2xl border p-4" data-testid="trend-fasts">
 				<p class="flex items-center gap-1.5 text-xs font-medium">
-					<Swatch color="var(--color-day-fat)" />
+					<Swatch color="var(--color-day-food)" />
 					{i18n.t('day.trend.fasts')}
 				</p>
 				<ul class="mt-3 space-y-2">
 					{#each view.fasts as f, i (i)}
 						<li class="grid grid-cols-[6rem_1fr_4rem] items-center gap-3 text-sm tabular-nums">
 							<span class="text-muted-foreground">{f.date}</span>
-							<span class="bg-day-fat/15 h-2 overflow-hidden rounded-full">
-								<span class="bg-day-fat block h-full rounded-full" style:width="{Math.round(f.fraction * 100)}%"></span>
+							<span class="bg-day-food/15 h-2 overflow-hidden rounded-full">
+								<span class="bg-day-food block h-full rounded-full" style:width="{Math.round(f.fraction * 100)}%"></span>
 							</span>
 							<!-- Met is a tick and a word for screen readers, not only a colour. -->
-							<span class={['flex items-center justify-end gap-1 text-right', f.met && 'text-day-food-text']}>
+							<span class={['flex items-center justify-end gap-1 text-right', f.met && 'text-success']}>
 								{#if f.met}
 									<CheckIcon class="size-3.5 shrink-0" aria-hidden="true" />
 									<span class="sr-only">{i18n.t('day.trend.fast_met')}</span>

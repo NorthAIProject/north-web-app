@@ -85,7 +85,7 @@
 										<td class="px-2 py-2 text-right tabular-nums">
 											{e.e1rm}
 											{#if e.changeKg > 0}
-												<span class="text-signal ml-1 text-xs">{changeLabel(i18n, e.changeKg)}</span>
+												<span class="text-train-text ml-1 text-xs">{changeLabel(i18n, e.changeKg)}</span>
 											{:else if e.changeKg < 0}
 												<span class="text-muted-foreground ml-1 text-xs">{changeLabel(i18n, e.changeKg)}</span>
 											{/if}
@@ -114,7 +114,7 @@
 								<li class="py-2">
 									<div class="flex items-baseline justify-between gap-2">
 										<span class="truncate text-sm font-medium">{r.exercise}</span>
-										<span class="text-signal shrink-0 text-xs tabular-nums">+{r.gain}</span>
+										<span class="text-train-text shrink-0 text-xs tabular-nums">+{r.gain}</span>
 									</div>
 									<p class="text-muted-foreground text-xs tabular-nums">
 										{r.lift}, {i18n.tf('insights.lifting.records.est', r.e1rm)}, {r.on}
@@ -159,7 +159,7 @@
 										<span class="text-muted-foreground tabular-nums">{formatCount(m.sets)}</span>
 									</div>
 									<div class="bg-muted mt-1 h-1.5 rounded-full">
-										<div class="bg-signal h-1.5 rounded-full" style="width:{formatCount(m.pct)}%"></div>
+										<div class="bg-train h-1.5 rounded-full" style="width:{formatCount(m.pct)}%"></div>
 									</div>
 								</li>
 							{/each}

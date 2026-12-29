@@ -389,7 +389,7 @@ export function kindColor(kind: string): string {
 		case 'sleep':
 			return 'var(--color-day-sleep)';
 		case 'activity':
-			return 'var(--color-day-fat)';
+			return 'var(--color-train)';
 		case 'checkin':
 		case 'habit':
 			return 'var(--color-ember)';
@@ -400,7 +400,7 @@ export function kindColor(kind: string): string {
 		case 'supplement':
 			return 'var(--color-day-protein)';
 		case 'fasting':
-			return 'var(--color-day-fat)';
+			return 'var(--color-day-food)';
 		default:
 			return 'var(--color-signal)';
 	}
@@ -703,13 +703,13 @@ export function bodyCaption(i18n: Translator, m: BodyMap | null): string {
 	return '';
 }
 
-/** The BMI word's colour: a tracker's text step, never its fill (4.5:1). */
+/** The BMI word's colour: a state or a tracker's text step, never a fill (4.5:1). */
 export function bmiClass(category: string): string {
 	switch (category) {
 		case 'healthy':
-			return 'text-day-food-text';
+			return 'text-success';
 		case 'overweight':
-			return 'text-day-fat-text';
+			return 'text-warning';
 		case 'obese':
 			return 'text-day-move-text';
 		default:

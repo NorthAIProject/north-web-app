@@ -121,14 +121,14 @@ export function detailsOf(i18n: Translator, p: MuscleViewerProps): Record<string
 
 /**
  * One muscle of the flat figure, coloured the way the 3D one is: untrained
- * grey-blue, else a mix from muted ochre toward ember (colourFor in the viewer).
+ * grey-blue, else a mix from pale to deep training teal (colourFor in the viewer).
  */
 export function regionStyle(h: Record<string, number>, region: string, sore = false): string {
 	const stroke = '; stroke: var(--north-surface); stroke-width: 0.8';
 	const v = h[region];
 	if (v === undefined || v <= 0) return 'fill: var(--north-body-idle)' + stroke;
 	const t = 0.15 + 0.85 * Math.min(v, 1);
-	const [high, low] = sore ? ['--north-sore-high', '--north-sore-low'] : ['--north-ember', '--north-heat-low'];
+	const [high, low] = sore ? ['--north-sore-high', '--north-sore-low'] : ['--north-heat-high', '--north-heat-low'];
 	return `fill: color-mix(in oklch, var(${high}) ${(t * 100).toFixed(0)}%, var(${low}))` + stroke;
 }
 

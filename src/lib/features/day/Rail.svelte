@@ -19,7 +19,7 @@
 	const bandVars = (kind: string) =>
 		kind === 'sleep'
 			? '--band:var(--color-day-sleep);--band-text:var(--color-day-sleep-text)'
-			: '--band:var(--color-day-fat);--band-text:var(--color-day-fat-text)';
+			: '--band:var(--color-day-food);--band-text:var(--color-day-food-text)';
 	const bandStyle = (b: RailBand) => `top:${b.topPx + 12}px;height:${b.heightPx}px;${bandVars(b.kind)}`;
 
 	$effect(() => {

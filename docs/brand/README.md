@@ -30,39 +30,39 @@ cannot put the old mark back.
 
 ## Palette
 
-Proportion: about 70% navy and neutrals, 20% ivory and silver, 10% gold.
+Taken from the orbit emblem on 2026-12-28; it replaced the navy, ivory and gold
+of the solar brand. `src/lib/styles/app.css` is the source, and iOS and Android
+generate their colours from it.
 
-| Name | Hex | Role |
-|---|---|---|
-| Obsidian Navy | `#0B111C` | dark `--background` |
-| Midnight Steel | `#121C2B` | dark `--card`, `--north-surface` |
-| Armor Navy | `#1B2A40` | dark `--secondary`/`--muted`, light `--primary`, the ring on light |
-| Titanium Slate | `#344258` | dark `--border` (at 70%) |
-| Solar Gold | `#E8B65C` | dark `--north-signal`: the accent |
-| Radiant Amber | `#FFC978` | highlights, focus on the offline page |
-| Solar Core | `#FFE0A1` | the sun's highlight, the mascot's orb |
-| Warm Ivory | `#F6F2EA` | dark `--foreground`, light `--background`, the ring on dark |
-| Muted Silver | `#A6AFBD` | dark `--muted-foreground` |
-| Antique Gold | `#8A6118` | light `--north-signal` |
-| Steel Blue | `#7FAACB` / `#3F6C8F` | `--north-agent` (the coach's voice), dark / light |
-| Copper | `#E08A4F` / `#A8572A` | `--north-ember` (effort, streaks), dark / light |
-| Success / Warning / Error / Info | `#69BFA0` / `#E6A45B` / `#E07979` / `#7FAACB` | semantic |
+| Name | Light | Dark | Role |
+|---|---|---|---|
+| Cool White / Obsidian Navy | `#FBFAFF` | `#0B111C` | `--background` |
+| Ink | `#10172B` | `#F3F3F9` | `--foreground` |
+| Ocean | `#076798` | `#5FBCF4` | `--north-signal`: actions, links, selection, focus |
+| Coach Violet | `#863ECD` | `#C284F5` | `--north-agent`: the coach's voice, and the plans it writes |
+| Training Teal | `#16867A` | `#4CDFC4` | `--north-train`: training data, never a control |
+| Food Orange | `#D76900` | `#FFA54B` | `--north-day-food`: food and fasting |
+| Sleep Blue | `#1E38AF` | `#5D7BF1` | `--north-day-sleep` |
+| Ember | `#C6195F` | `#F97096` | `--north-ember`: streaks, effort, runs |
+| Success / Warning | `#197036` / `#905211` | `#68CA80` / `#F8A052` | semantic |
 
-**Gold is spent on one thing per view:** the primary action, where you are in
-the navigation, the focus ring, or the number that matters. It is not used for
-borders, headings or secondary buttons. The user's chat bubble is navy, not
-gold.
+**Ocean is the only control colour.** It is not used for borders or headings.
+A chart with no area of its own (mood, steps) also draws in it; training, food
+and sleep use their own colour, each matched to a badge on the emblem.
 
-**Light mode** uses Antique Gold rather than Solar Gold. Signal is also link
-and number text, and Solar Gold on ivory is 1.7:1.
+**Colour never carries meaning alone.** Violet sits close to sleep blue and
+teal close to water for some colour-blind people, so every use keeps a symbol,
+label or value beside it.
+
+**Gradients are for brand moments only:** the `--north-brand-*` ribbon and the
+`--north-wash-*` tints. Cards, lists, charts and buttons stay flat.
 
 **Contrast:** `node scripts/brand/contrast.mjs src/lib/styles/app.css` prints
-every text and control pair in both modes. All pass WCAG AA as of 2026-10-30
-(text ≥ 4.5:1, control boundaries ≥ 3:1).
+every text and control pair in both modes, and CI runs it. Text needs 4.5:1,
+marks and control edges 3:1. Fills such as `day-food` and `train` are marks;
+words take the `-text` step.
 
-Data colours (the `sport-*` and `day-*` tokens, the body figure) are a separate
-palette for legibility and were not changed. Strength and sleep keep the violet
-they had when `agent` was violet.
+Gold remains only in the award coins and the mascot.
 
 ## Typography
 
@@ -80,7 +80,7 @@ they had when `agent` was violet.
 | `rumosol-lockup-vertical-{dark,light,mono}.svg` | Covers and splash. |
 | `rumosol-lockup-vertical-tagline-{dark,light}.svg` | The same, with the motto. |
 | `rumosol-emblem-{dark,light}.svg` | The detailed emblem, 48 px and up. |
-| `rumosol-emblem-small{,-light}.svg` | The figure and its star only, below 48 px: brighter colours on dark, deeper ones on ivory. |
+| `rumosol-emblem-small{,-light}.svg` | The figure and its star only, below 48 px: brighter colours on dark, deeper ones on light. |
 | `rumosol-emblem-mono.svg`, `rumosol-emblem-small-mono.svg`, `rumosol-wordmark-mono.svg` | One colour (`currentColor`). |
 | `rumosol-wordmark-{dark,light}.svg` | The name alone. |
 | `favicon.svg`, `favicon.ico` | The small cut on a pale tile. `/favicon.ico` redirects to the `.ico`. |
@@ -89,7 +89,7 @@ they had when `agent` was violet.
 - **Minimum size:** 24 px for the emblem (use the small cut below 48 px) and
   96 px wide for a lockup.
 - **Backgrounds:** use dark variants on Obsidian, Midnight or Armor, and light
-  variants on Ivory or Stone. Don't place the emblem on photographs or gold.
+  variants on Cool White. Don't place the emblem on photographs or its own colours.
 - **Never** recolour the emblem, stretch it, add glow, or rotate it. The soft
   glow belongs to the app icons only.
 
@@ -107,10 +107,10 @@ curious, calm and supportive. `components/khepri/Mascot.svelte` (web) and
 internal and keep the old name. Motion is gentle hovering, static under reduced
 motion.
 
-**Always on a dark ground.** The orb and its glow wash out on ivory. In light
+**Always on a dark ground.** The orb and its glow wash out on white. In light
 mode the mascot stands on a dark plate, Midnight to Obsidian like the app icon:
 `.north-mascot`, the coach avatar and the landing card's `.mascot-plate` in
-`app.css`. Dark mode needs none. Never place it straight on ivory.
+`app.css`. Dark mode needs none. Never place it straight on white.
 
 Only the **idle** pose exists. Every other mood is the idle art moved and lit
 differently: tilt, core glow, dimming. A new pose needs the owner's approval

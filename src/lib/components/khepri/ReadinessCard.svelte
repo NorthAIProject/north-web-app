@@ -48,9 +48,9 @@
 			hideLegend
 		/>
 		<div class="mt-3 flex flex-wrap items-center gap-3">
-			{@render legendSwatch('bg-ember', i18n.t('layout.readiness.fatigued'))}
-			{@render legendSwatch('bg-ember/55', i18n.t('layout.readiness.recovering'))}
-			{@render legendSwatch('bg-ember/25', i18n.t('layout.readiness.trained'))}
+			{@render legendSwatch('bg-heat-high', i18n.t('layout.readiness.fatigued'))}
+			{@render legendSwatch('bg-heat-high/55', i18n.t('layout.readiness.recovering'))}
+			{@render legendSwatch('bg-heat-high/25', i18n.t('layout.readiness.trained'))}
 		</div>
 		{#if readiness.stale.length > 0}
 			<p class="text-muted-foreground mt-3 text-sm">

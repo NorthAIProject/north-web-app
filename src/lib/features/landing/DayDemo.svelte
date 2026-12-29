@@ -22,7 +22,7 @@
 	const day = $derived([
 		{ time: '21:10', title: t('land.day.mock.1.title'), detail: t('land.day.mock.1.detail'), color: 'var(--color-day-protein)', Icon: PillIcon },
 		{ time: '19:40', title: t('land.day.mock.2.title'), detail: t('land.day.mock.2.detail'), color: 'var(--color-day-food)', Icon: UtensilsIcon },
-		{ time: '18:05', title: t('land.day.mock.3.title'), detail: t('land.day.mock.3.detail'), color: 'var(--color-day-fat)', Icon: DumbbellIcon },
+		{ time: '18:05', title: t('land.day.mock.3.title'), detail: t('land.day.mock.3.detail'), color: 'var(--color-train)', Icon: DumbbellIcon },
 		{ time: '13:10', title: t('land.day.mock.4.title'), detail: '500 ml', color: 'var(--color-day-water)', Icon: DropletIcon },
 		{ time: '12:30', title: t('land.day.mock.5.title'), detail: '650 kcal', color: 'var(--color-day-food)', Icon: UtensilsIcon },
 		{ time: '10:05', title: t('land.day.mock.6.title'), detail: t('land.day.mock.6.detail'), color: 'var(--color-day-caffeine)', Icon: CoffeeIcon },
@@ -50,9 +50,9 @@
 			<Card.Content class="relative space-y-2 py-5">
 				<div
 					aria-hidden="true"
-					class="absolute inset-y-4 left-[4.6rem] border-l-2 border-dashed border-[var(--color-day-fat)] opacity-60"
+					class="absolute inset-y-4 left-[4.6rem] border-l-2 border-dashed border-[var(--color-day-food)] opacity-60"
 				></div>
-				<p class="text-day-fat-text relative mb-1 pl-16 text-[11px] font-medium">{t('land.day.fasting')}</p>
+				<p class="text-day-food-text relative mb-1 pl-16 text-[11px] font-medium">{t('land.day.fasting')}</p>
 				{#each day as e (e.time)}
 					<div class="relative flex items-center gap-3">
 						<span class="text-muted-foreground w-10 shrink-0 text-right text-[11px] tabular-nums">{e.time}</span>

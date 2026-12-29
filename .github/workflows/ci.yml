@@ -36,6 +36,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Emblem motion copies match design/
         run: scripts/brand/emblem-guard.sh
+      - name: Theme meets WCAG AA in light and dark
+        run: node scripts/brand/contrast.mjs src/lib/styles/app.css
       - uses: ./.github/actions/setup
       # oxlint runs everything except Svelte template rules, type-aware rules
       # included. Its backlog rules report as warnings; only errors fail.
