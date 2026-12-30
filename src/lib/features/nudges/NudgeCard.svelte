@@ -17,11 +17,10 @@
 			<ul class="space-y-3">
 				{#each nudges as n (n.id)}
 					<li>
-						<!-- Followed by the browser, never preloaded on hover: loading it is the open. -->
+						<!-- A plain load: the router would preload it on hover, and loading it is the open. -->
 						<a
 							href={openHref(n.id)}
 							data-sveltekit-reload
-							data-sveltekit-preload-data="off"
 							class="hover:text-foreground block text-sm font-medium">{n.title}</a
 						>
 						<p class="text-muted-foreground mt-0.5 text-sm">{n.body}</p>

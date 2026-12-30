@@ -120,7 +120,6 @@
 		hidden={!toast}
 		href={toast?.href ?? '/app'}
 		data-sveltekit-reload
-		data-sveltekit-preload-data="off"
 		class="bg-signal text-signal-foreground fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 max-w-xs rounded-lg px-4 py-3 text-sm shadow-lg"
 	>{toast?.title ?? ''}</a>
 </div>
