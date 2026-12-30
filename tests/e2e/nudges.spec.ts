@@ -79,6 +79,19 @@ test('the push open route reads the nudge and redirects; an unknown one goes hom
 	await expect(page).toHaveURL(/\/app$/);
 });
 
+test('following a note from the overview card opens it', async ({ page, request }) => {
+	const user = await createUser(request);
+	seedNudge(user, 'From the card', '/app/inbox');
+	await signIn(page, user, '/app/overview');
+	const before = await unread(page);
+	const link = page.getByTestId('nudge-card').getByRole('link', { name: 'From the card' });
+	await link.hover();
+	await expect(bell(page)).toHaveAttribute('data-unread', String(before));
+	await link.click();
+	await expect(page).toHaveURL(/\/app\/inbox$/);
+	await expect(bell(page)).toHaveAttribute('data-unread', String(before - 1));
+});
+
 test('a nudge arriving while the page is open shows a toast', async ({ page, request }) => {
 	test.setTimeout(60_000);
 	const user = await createUser(request);
@@ -88,4 +101,8 @@ test('a nudge arriving while the page is open shows a toast', async ({ page, req
 	await expect(page.locator('[data-nudge-toast]')).toContainText('Fresh from the coach', {
 		timeout: 30_000
 	});
+	const before = await unread(page);
+	await page.locator('[data-nudge-toast]').click();
+	await expect(page).toHaveURL(/\/app\/inbox$/);
+	await expect(bell(page)).toHaveAttribute('data-unread', String(before - 1));
 });
