@@ -16,7 +16,10 @@
 	const bounds = $derived(composition.targetPct!);
 	const lean = $derived(composition.leanKg!);
 	const fat = $derived(composition.bodyFat!);
-	const start = $derived(Math.min(Math.max(Math.round((fat.low + fat.high) / 2), bounds.low), bounds.high));
+	const start = $derived(Math.round((fat.low + fat.high) / 2));
+	// Someone outside the usual bounds still starts where they are.
+	const low = $derived(Math.min(bounds.low, start));
+	const high = $derived(Math.max(bounds.high, start));
 	let moved = $state<number | undefined>();
 	const pct = $derived(moved ?? start);
 	const weight = $derived(massRange(i18n, weightAt(lean, pct), units));
@@ -30,14 +33,14 @@
 	<Slider
 		id="target-pct"
 		type="single"
-		min={bounds.low}
-		max={bounds.high}
+		min={low}
+		max={high}
 		step={1}
 		value={pct}
 		onValueChange={(v: number) => (moved = v)}
 	/>
 	<div class="text-muted-foreground flex justify-between text-xs tabular-nums" aria-hidden="true">
-		<span>{bounds.low}%</span><span>{bounds.high}%</span>
+		<span>{low}%</span><span>{high}%</span>
 	</div>
 	<p class="text-muted-foreground text-xs">
 		{#if pct <= bounds.low + 2}{i18n.t('progress.target.low')}{:else}{i18n.t('progress.target.note')}{/if}

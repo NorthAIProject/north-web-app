@@ -9,9 +9,9 @@
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { useI18n } from '#lib/i18n/index.js';
 	import { lengthUnit, massUnit } from '#lib/units.js';
-	import { profiles, type Profile } from './bodycomp.js';
-	import { fields, layout, liveLine, toField, type Errors, type FieldName, type Values } from './form.js';
-	import type { Units } from './view.js';
+	import { profiles, tapeRange, type Profile } from './bodycomp.js';
+	import { boundsIn, fields, layout, liveLine, toField, type Errors, type FieldName, type Values } from './form.js';
+	import { percentRange, type Units } from './view.js';
 
 	let {
 		values = $bindable(),
@@ -40,9 +40,18 @@
 
 	const groups = $derived(layout(profile));
 	const line = $derived(liveLine(values, profile, units, { ...known, adult: ageGate === '' }));
-	const moreOpen = $derived(groups.more.some((n) => values[n] !== '' || errors[byName(n).field]));
+	// Opened by hand, it stays open while a number in it is cleared; a number or a refusal inside opens it.
+	let opened = $state(false);
+	const moreOpen = $derived(opened || groups.more.some((n) => values[n] !== '' || errors[byName(n).field]));
 
 	const byName = (name: FieldName) => fields.find((f) => f.name === name)!;
+	/** A refusal in words; one about size names the bounds in the unit on screen. */
+	function refusal(f: (typeof fields)[number]): string | undefined {
+		const msg = errors[f.field];
+		if (msg !== 'progress.error.range') return tr(msg);
+		const { low, high } = boundsIn(f, units);
+		return i18n.tf(msg, i18n.decimal(low, 0), i18n.decimal(high, 0));
+	}
 	const onFile = (name: FieldName) =>
 		name === 'weight' && known.weightKg
 			? toField('mass', known.weightKg, units)
@@ -68,7 +77,7 @@
 			aria-invalid={errors[f.field] ? 'true' : undefined}
 			aria-describedby={describedBy(`m_${name}`, errors[f.field], help)}
 		/>
-		<FieldMessage id="m_{name}" error={tr(errors[f.field])} hint={help} />
+		<FieldMessage id="m_{name}" error={refusal(f)} hint={help} />
 	</div>
 {/snippet}
 
@@ -113,7 +122,7 @@
 		</div>
 	</div>
 
-	<details open={moreOpen}>
+	<details open={moreOpen} ontoggle={(e) => (opened = e.currentTarget.open)}>
 		<summary class="cursor-pointer text-sm font-medium underline-offset-4 hover:underline" data-testid="more-measurements">{i18n.t('progress.more')}</summary>
 		<p class="text-muted-foreground mt-1 text-sm">{i18n.t('progress.more.help')}</p>
 		<div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -125,7 +134,7 @@
 		<p class="bg-secondary flex flex-wrap gap-x-5 gap-y-1 rounded-md px-3 py-2 text-sm tabular-nums" role="status" data-testid="progress-live">
 			{#if line.bmi != null}<span>{i18n.t('progress.bmi')} {i18n.decimal(line.bmi, 1)}</span>{/if}
 			{#if line.waistToHeight != null}<span>{i18n.t('progress.whtr')} {i18n.decimal(line.waistToHeight, 2)}</span>{/if}
-			{#if line.tapePct != null}<span>{i18n.tf('progress.live.tape', `${i18n.decimal(Math.round(line.tapePct), 0)}%`)}</span>{/if}
+			{#if line.tapePct != null}<span>{i18n.tf('progress.live.tape', percentRange(i18n, tapeRange(line.tapePct, profile)))}</span>{/if}
 		</p>
 	{/if}
 

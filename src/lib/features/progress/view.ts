@@ -91,7 +91,8 @@ export function delta(i18n: Translator, d: number): string {
 
 /** "18–21%": body fat is only ever shown as a range. */
 export function percentRange(i18n: Translator, r: { low: number; high: number }): string {
-	return `${i18n.decimal(r.low, 0)}–${i18n.decimal(r.high, 0)}%`;
+	// Rounded here, as the API rounds the combined range: i18n.decimal takes a half to the even number.
+	return `${i18n.decimal(Math.round(r.low), 0)}–${i18n.decimal(Math.round(r.high), 0)}%`;
 }
 
 /** "76.6–83.4 kg", in the person's unit. */

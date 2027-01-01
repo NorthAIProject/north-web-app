@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { moveBox, sizeBox, startBox, type Box } from './face-box.js';
+import { moveBox, sizeBox, startBox, startBoxFor, type Box } from './face-box.js';
 
 const inside = (b: Box) => b.x >= 0 && b.y >= 0 && b.x + b.w <= 1.000001 && b.y + b.h <= 1.000001;
+
+/** Width over height of the starting box, in pixels of the photo. */
+const shape = (w: number, h: number) => (startBoxFor(w, h).w * w) / (startBoxFor(w, h).h * h);
+
+describe('startBoxFor', () => {
+	it('is as wide for its height on any shape of photo', () => {
+		expect(startBoxFor(600, 800).w).toBeCloseTo(startBox.w);
+		expect(shape(800, 600)).toBeCloseTo(shape(600, 800));
+		for (const [w, h] of [[900, 1600], [1600, 900], [300, 3000]] as const) expect(inside(startBoxFor(w, h))).toBe(true);
+	});
+});
 
 describe('moveBox', () => {
 	it('stops at every edge', () => {

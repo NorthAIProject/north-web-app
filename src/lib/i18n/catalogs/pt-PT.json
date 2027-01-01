@@ -3632,6 +3632,7 @@
 	"progress.error.invalid": "Não foi possível ler o pedido.",
 	"progress.error.notfound": "Esse registo não foi encontrado.",
 	"progress.error.number": "Introduz um número.",
+	"progress.error.range": "Introduz um número entre %s e %s.",
 	"progress.face.bigger": "Caixa maior",
 	"progress.face.box": "Caixa que esconde a tua cara",
 	"progress.face.help": "Arrasta a caixa para cima da tua cara ou move-a com as setas. Fica escondida na própria fotografia antes de qualquer envio.",

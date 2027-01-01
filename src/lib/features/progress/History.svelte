@@ -15,7 +15,6 @@
 	let { checks }: { checks: Check[] } = $props();
 
 	const i18n = useI18n();
-	const keepsPhotos = $derived(checks.some((c) => c.photos.length > 0));
 </script>
 
 <section class="space-y-3" aria-labelledby="progress-history" data-testid="progress-history">
@@ -74,7 +73,8 @@
 			</Card.Content>
 		</Card.Root>
 	{/each}
-	{#if keepsPhotos}
+	<!-- Always offered with a history: this list is only the newest checks, and older ones may still hold photos. -->
+	{#if checks.length > 0}
 		<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
 			<p class="text-muted-foreground max-w-prose text-sm">{i18n.t('progress.private')}</p>
 			<ConfirmDelete

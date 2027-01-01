@@ -38,7 +38,8 @@
 	<Card.Content class="space-y-4">
 		{#if fat}
 			<p class="text-4xl font-medium tracking-tight tabular-nums" data-testid="result-range">{percentRange(i18n, fat)}</p>
-			<FatRange low={fat.low} high={fat.high} tape={comp?.tapePct} differs={fat.agreement === 'differs'} />
+			<!-- Alone, the tape is the range; its own number is only worth a mark beside the photos. -->
+			<FatRange low={fat.low} high={fat.high} tape={photo ? comp?.tapePct : undefined} differs={fat.agreement === 'differs'} />
 			{#if fat.agreement === 'differs' && photo}
 				<Alert.Root data-testid="result-conflict">
 					<CircleAlertIcon class="text-warning!" />

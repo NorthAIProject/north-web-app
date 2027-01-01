@@ -9,6 +9,12 @@ const MAX_WIDTH = 0.9;
 /** Where a head usually is when someone fills the frame; the person moves it from there. */
 export const startBox: Box = { x: 0.37, y: 0.03, w: 0.26, h: 0.17 };
 
+/** The same box on a photo of any shape: as tall, and as wide as that height needs. */
+export function startBoxFor(width: number, height: number): Box {
+	const w = Math.min(0.4, (startBox.w * 0.75 * height) / width);
+	return { ...startBox, x: (1 - w) / 2, w };
+}
+
 const clamp = (v: number, low: number, high: number) => Math.min(Math.max(v, low), high);
 
 /** Moves the box, keeping all of it on the photo. */

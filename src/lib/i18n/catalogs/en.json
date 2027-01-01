@@ -3632,6 +3632,7 @@
 	"progress.error.invalid": "That request could not be read.",
 	"progress.error.notfound": "That check was not found.",
 	"progress.error.number": "Enter a number.",
+	"progress.error.range": "Enter a number from %s to %s.",
 	"progress.face.bigger": "Bigger box",
 	"progress.face.box": "Box that hides your face",
 	"progress.face.help": "Drag the box over your face, or move it with the arrow keys. It is hidden in the photo itself before anything is sent.",

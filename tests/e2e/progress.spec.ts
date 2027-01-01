@@ -109,15 +109,16 @@ test('tape only: the live line, then a range and never a single number', async (
 	const user = await createUser(request);
 	await measured(request, user);
 	await open(page, request, user, '/app/progress/new');
-	// Height and equation start from what is on file; the weight on file counts until one is typed.
-	await expect(page.locator('#m_height')).toHaveValue('182');
+	// The equation starts from what is on file; the height and weight on file count until others are typed.
+	await expect(page.locator('#m_height')).toHaveAttribute('placeholder', '182');
+	await expect(page.locator('#m_height')).toHaveValue('');
 	await expect(page.getByTestId('equation-male')).toHaveAttribute('data-state', 'on');
 	await page.locator('#m_waist').fill('89');
 	await page.locator('#m_neck').fill('39,5');
 	const line = page.getByTestId('progress-live');
 	await expect(line).toContainText('BMI 29.3');
 	await expect(line).toContainText('Waist to height 0.49');
-	await expect(line).toContainText('Tape about 18%');
+	await expect(line).toContainText('Tape about 14–21%');
 	await page.locator('#m_weight').fill('97');
 	await page.getByTestId('progress-save').click();
 
@@ -150,7 +151,7 @@ test("the women's equation asks for its own waist", async ({ page, request }) =>
 	// The navel waist is not a stand-in for the narrow one.
 	await expect(page.getByTestId('progress-live')).not.toContainText('Tape about');
 	await page.locator('#m_waist_narrow').fill('70');
-	await expect(page.getByTestId('progress-live')).toContainText('Tape about 25%');
+	await expect(page.getByTestId('progress-live')).toContainText('Tape about 21–29%');
 	await page.getByTestId('progress-save').click();
 	await expect(page.getByTestId('result-range')).toHaveText('21–29%');
 });
@@ -161,14 +162,18 @@ test('pounds and inches in, the same check out', async ({ page, request }) => {
 	const prefs = await api(request, user, 'GET', '/settings/preferences');
 	await api(request, user, 'PUT', '/settings/preferences', { ...prefs, unitsSystem: 'imperial' });
 	await open(page, request, user, '/app/progress/new');
-	await expect(page.locator('#m_height')).toHaveValue('71.7');
+	await expect(page.locator('#m_height')).toHaveAttribute('placeholder', '71.7');
+	// A refusal is in the unit on screen.
+	await page.locator('#m_waist').fill('5');
+	await page.getByTestId('progress-save').click();
+	await expect(page.getByText('Enter a number from 16 to 98.')).toBeVisible();
 	await page.locator('#m_weight').fill('213.8');
 	await page.locator('#m_waist').fill('35');
 	await page.locator('#m_neck').fill('15.6');
 	await page.getByTestId('progress-save').click();
 	await expect(page.getByTestId('result-tiles')).toContainText('lb');
 	const { checks } = await api(request, user, 'GET', '/progress/checks');
-	expect(checks[0]).toMatchObject({ weightKg: 97, waistCm: 88.9, neckCm: 39.6, equationProfile: 'male' });
+	expect(checks[0]).toMatchObject({ heightCm: 182, weightKg: 97, waistCm: 88.9, neckCm: 39.6, equationProfile: 'male' });
 	await page.goto('/app/progress');
 	await expect(page.getByTestId('progress-check').first()).toContainText('35 in');
 });
@@ -194,6 +199,9 @@ test('history: chips, deltas, and the other measurements', async ({ page, reques
 	await open(page, request, user, '/app/progress/new');
 	await page.locator('#m_waist').fill('88.5');
 	await page.getByTestId('more-measurements').click();
+	await page.locator('#m_chest').fill('9');
+	await page.locator('#m_chest').fill('');
+	await expect(page.locator('#m_chest')).toBeVisible();
 	await page.locator('#m_chest').fill('101');
 	await page.getByTestId('progress-save').click();
 	await expect(page.getByTestId('progress-result')).toContainText('−1.5');
@@ -205,6 +213,24 @@ test('history: chips, deltas, and the other measurements', async ({ page, reques
 	await expect(newest).toContainText('−1.5');
 	await newest.getByTestId('progress-open').click();
 	await expect(page.getByTestId('progress-result')).toBeVisible();
+});
+
+test('a pose without photos is not kept, and someone over the usual range starts where they are', async ({ page, request }) => {
+	const user = await createUser(request);
+	await measured(request, user);
+	await open(page, request, user, '/app/progress/new');
+	await page.locator('#m_weight').fill('130');
+	await page.locator('#m_waist').fill('128');
+	await page.locator('#m_neck').fill('42');
+	await toPhotos(page);
+	await page.getByText('Flexed', { exact: true }).click();
+	await page.getByTestId('progress-save').click();
+	await expect(page.getByTestId('result-range')).toBeVisible();
+	const { checks } = await api(request, user, 'GET', '/progress/checks');
+	expect(checks[0].poseState ?? '').toBe('');
+	const { low, high } = checks[0].composition.bodyFat;
+	expect(low).toBeGreaterThan(28);
+	await expect(page.getByTestId('target-slider')).toContainText(`Weight at ${Math.round((low + high) / 2)}% body fat`);
 });
 
 test('reminder cadence saves and says when the next check is', async ({ page, request }) => {
@@ -272,7 +298,9 @@ test('delete all photos: the photos go, the numbers stay', async ({ page, reques
 	await page.getByRole('dialog').getByRole('button', { name: 'Delete all photos' }).click();
 	await expect(check.locator('a[href^="/app/media/"]')).toHaveCount(0);
 	await expect(check).toContainText('79 kg');
-	await expect(page.getByRole('button', { name: 'Delete all photos' })).toHaveCount(0);
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	// Still offered: photos on checks older than this list would not show here.
+	await expect(page.getByRole('button', { name: 'Delete all photos' })).toBeVisible();
 });
 
 test('trends: a band, a scan as its own point, and a table of both', async ({ page, request }) => {
@@ -430,10 +458,10 @@ test('the face box moves by mouse, by keyboard and in size', async ({ page, requ
 	await page.getByRole('button', { name: 'Bigger box' }).click();
 	expect((await box.boundingBox())!.width).toBeGreaterThan(dragged.width);
 
-	// A back photo has no face, and the switch turns the box off.
+	// A back photo has a box too, for a head turned to a mirror; the switch turns them all off.
 	await page.locator('#photo-back').setInputFiles(photo());
 	await expect(page.getByTestId('pose-back').locator('canvas')).toBeVisible();
-	await expect(box).toHaveCount(1);
+	await expect(box).toHaveCount(2);
 	await page.locator('#hide-face').click();
 	await expect(box).toHaveCount(0);
 

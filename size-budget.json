@@ -30,7 +30,7 @@
 		"/(app)/app/goals": 650503,
 		"/(app)/app/goals/[id]": 650585,
 		"/(app)/app/horizon": 620754,
-		"/(app)/app/horizon/lifts/[key]": 581195,
+		"/(app)/app/horizon/lifts/[key]": 581219,
 		"/(app)/app/inbox": 623556,
 		"/(app)/app/insights": 1014167,
 		"/(app)/app/insights/body": 1016652,
@@ -65,10 +65,10 @@
 		"/(app)/app/onboarding/done": 576601,
 		"/(app)/app/ops/moderation": 570393,
 		"/(app)/app/overview": 764063,
-		"/(app)/app/progress": 606550,
-		"/(app)/app/progress/[id]": 613223,
-		"/(app)/app/progress/new": 620519,
-		"/(app)/app/progress/trends": 651327,
+		"/(app)/app/progress": 606542,
+		"/(app)/app/progress/[id]": 613373,
+		"/(app)/app/progress/new": 621256,
+		"/(app)/app/progress/trends": 651351,
 		"/(app)/app/recap": 1002109,
 		"/(app)/app/reports": 574802,
 		"/(app)/app/reports/[id]": 672969,
@@ -105,5 +105,5 @@
 		"/(public)/reset-password": 318295,
 		"/(public)/signup": 326772
 	},
-	"totalJs": 5047529
+	"totalJs": 5048496
 }

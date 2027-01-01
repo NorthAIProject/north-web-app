@@ -11,17 +11,17 @@ type Schemas = components['schemas'];
 export type CheckRequest = Omit<Schemas['ProgressCheckInput'], 'cadence'>;
 export type BodyFatSetup = Schemas['BodyFatSetup'];
 
-/** One number field: form name, the API's field-error key, label key. */
+/** One number field: form name, the API's field-error key, label key, and the metric bounds the API accepts. */
 export const fields = [
-	{ name: 'height', field: 'height_cm', key: 'progress.m.height', kind: 'length', api: 'heightCm' },
-	{ name: 'weight', field: 'weight_kg', key: 'progress.m.weight', kind: 'mass', api: 'weightKg' },
-	{ name: 'waist', field: 'waist_cm', key: 'progress.m.waist', kind: 'length', api: 'waistCm' },
-	{ name: 'waist_narrow', field: 'waist_narrow_cm', key: 'progress.m.waist_narrow', kind: 'length', api: 'waistNarrowCm' },
-	{ name: 'neck', field: 'neck_cm', key: 'progress.m.neck', kind: 'length', api: 'neckCm' },
-	{ name: 'hips', field: 'hips_cm', key: 'progress.m.hips', kind: 'length', api: 'hipsCm' },
-	{ name: 'chest', field: 'chest_cm', key: 'progress.m.chest', kind: 'length', api: 'chestCm' },
-	{ name: 'thigh', field: 'thigh_cm', key: 'progress.m.thigh', kind: 'length', api: 'thighCm' },
-	{ name: 'arm', field: 'arm_cm', key: 'progress.m.arm', kind: 'length', api: 'armCm' }
+	{ name: 'height', field: 'height_cm', key: 'progress.m.height', kind: 'length', api: 'heightCm', min: 50, max: 250 },
+	{ name: 'weight', field: 'weight_kg', key: 'progress.m.weight', kind: 'mass', api: 'weightKg', min: 20, max: 400 },
+	{ name: 'waist', field: 'waist_cm', key: 'progress.m.waist', kind: 'length', api: 'waistCm', min: 40, max: 250 },
+	{ name: 'waist_narrow', field: 'waist_narrow_cm', key: 'progress.m.waist_narrow', kind: 'length', api: 'waistNarrowCm', min: 40, max: 250 },
+	{ name: 'neck', field: 'neck_cm', key: 'progress.m.neck', kind: 'length', api: 'neckCm', min: 20, max: 80 },
+	{ name: 'hips', field: 'hips_cm', key: 'progress.m.hips', kind: 'length', api: 'hipsCm', min: 50, max: 250 },
+	{ name: 'chest', field: 'chest_cm', key: 'progress.m.chest', kind: 'length', api: 'chestCm', min: 50, max: 250 },
+	{ name: 'thigh', field: 'thigh_cm', key: 'progress.m.thigh', kind: 'length', api: 'thighCm', min: 25, max: 120 },
+	{ name: 'arm', field: 'arm_cm', key: 'progress.m.arm', kind: 'length', api: 'armCm', min: 15, max: 80 }
 ] as const;
 
 export type FieldName = (typeof fields)[number]['name'];
@@ -57,6 +57,12 @@ export function toField(kind: 'mass' | 'length', v: number, units: Units): strin
 	return shown.toFixed(1).replace(/\.0$/, '');
 }
 
+/** A field's bounds as whole numbers in the person's unit, just inside what the API accepts. */
+export function boundsIn(f: (typeof fields)[number], units: Units): { low: number; high: number } {
+	const shown = (v: number) => (f.kind === 'mass' ? massFromKg(v, units) : lengthFromCm(v, units));
+	return { low: Math.ceil(shown(f.min)), high: Math.floor(shown(f.max)) };
+}
+
 type Numbers = Partial<Record<(typeof fields)[number]['api'], number>>;
 
 /**
@@ -72,8 +78,10 @@ export function readValues(values: Values, profile: Profile, units: Units): { nu
 		if (!shown.has(f.name)) continue;
 		const v = typed(values[f.name]);
 		if (v === undefined) continue;
+		const metric = Math.round(toMetric(f.kind, v, units) * 10) / 10;
 		if (Number.isNaN(v)) errors[f.field] = 'progress.error.number';
-		else numbers[f.api] = Math.round(toMetric(f.kind, v, units) * 10) / 10;
+		else if (metric < f.min || metric > f.max) errors[f.field] = 'progress.error.range';
+		else numbers[f.api] = metric;
 	}
 	return { numbers, errors };
 }

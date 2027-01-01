@@ -57,6 +57,16 @@ function navy(t: LiveInput, height: number): number | undefined {
 	return pct >= MIN_PCT && pct <= MAX_PCT ? pct : undefined;
 }
 
+/** The equations' published standard errors, in points, as in bodycomp.go. */
+const MALE_ERROR = 3.5;
+const FEMALE_ERROR = 4;
+
+/** A tape estimate as the range it stands for. */
+export function tapeRange(pct: number, profile: Profile): { low: number; high: number } {
+	const error = profile === 'female' ? FEMALE_ERROR : MALE_ERROR;
+	return { low: Math.max(MIN_PCT, pct - error), high: Math.min(MAX_PCT, pct + error) };
+}
+
 /** What someone would weigh at a body fat level if only fat changed. */
 export function weightAt(leanKg: { low: number; high: number }, pct: number): { low: number; high: number } {
 	const keep = 1 - pct / 100;

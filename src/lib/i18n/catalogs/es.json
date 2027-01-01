@@ -3632,6 +3632,7 @@
 	"progress.error.invalid": "No se pudo leer la solicitud.",
 	"progress.error.notfound": "No se encontró ese registro.",
 	"progress.error.number": "Escribe un número.",
+	"progress.error.range": "Escribe un número entre %s y %s.",
 	"progress.face.bigger": "Recuadro más grande",
 	"progress.face.box": "Recuadro que oculta tu cara",
 	"progress.face.help": "Arrastra el recuadro sobre tu cara o muévelo con las flechas. Se oculta en la propia foto antes de enviar nada.",

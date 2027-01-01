@@ -22,8 +22,8 @@
 	import { useI18n } from '#lib/i18n/index.js';
 	import { readBodyFat, saveCheck, type BodyFatResult, type PhotoFiles } from './api.js';
 	import type { Profile } from './bodycomp.js';
-	import { startBox, type Box } from './face-box.js';
-	import { bodyFatSetup, checkRequest, emptyValues, readValues, splitErrors, toField, type Errors } from './form.js';
+	import { startBox, startBoxFor, type Box } from './face-box.js';
+	import { bodyFatSetup, checkRequest, emptyValues, readValues, splitErrors, type Errors } from './form.js';
 	import NumbersStep from './NumbersStep.svelte';
 	import PhotoSlot from './PhotoSlot.svelte';
 	import { openText, poses, type Photo, type Pose, type Units } from './view.js';
@@ -54,9 +54,8 @@
 	const i18n = useI18n();
 	const tr = (msg: string) => (i18n.has(msg) ? i18n.t(msg) : msg);
 
-	// Starting values only: what someone has typed is not overwritten by a reload of the page's data.
-	// svelte-ignore state_referenced_locally
-	let values = $state({ ...emptyValues(), height: known.heightCm ? toField('length', known.heightCm, units) : '' });
+	let values = $state(emptyValues());
+	// A starting value only: a choice made here is not overwritten by a reload of the page's data.
 	// svelte-ignore state_referenced_locally
 	let profile = $state<Profile>(startProfile);
 	let measuredOn = $state('');
@@ -78,10 +77,10 @@
 	const chosen = $derived(poses.map((p) => p.name).filter((p) => sources[p]));
 	const readable = $derived(!!sources.front || !!sources.side);
 
-	/** Copies of the chosen photos. A back photo shows no face, so it has no box. */
+	/** Copies of the chosen photos, faces hidden. A back photo has a box too: a head can be turned to a mirror. */
 	async function files(side: number): Promise<PhotoFiles> {
 		const out: PhotoFiles = {};
-		for (const p of chosen) out[p] = await photoFile(sources[p]!, hideFace && p !== 'back' ? boxes[p] : null, side, p);
+		for (const p of chosen) out[p] = await photoFile(sources[p]!, hideFace ? boxes[p] : null, side, p);
 		return out;
 	}
 
@@ -117,6 +116,8 @@
 		const result = await readBodyFat(setup, await files(READ_SIDE));
 		if (!result.estimate) {
 			rejected = result;
+			// The photos take focus again before the refusal among them is given it.
+			busy = '';
 			await tick();
 			root?.querySelector<HTMLElement>('[data-testid="photo-rejected"]')?.focus();
 			return false;
@@ -154,7 +155,8 @@
 					measuredOn,
 					numbers,
 					profile,
-					poseState: what === 'numbers' ? undefined : pose,
+					// A pose belongs to photos; on a check without any it would only move it to another trend.
+					poseState: what === 'numbers' || chosen.length === 0 ? undefined : pose,
 					photoEstimateId: what === 'estimate' ? held?.id : undefined
 				}),
 				withPhotos ? await files(KEEP_SIDE) : {}
@@ -168,6 +170,8 @@
 	}
 
 	async function explain(err: unknown) {
+		const reading = busy === 'reading';
+		busy = '';
 		if (!isApiError(err)) {
 			photoErrors = [i18n.t('progress.error')];
 			return;
@@ -179,7 +183,7 @@
 		}
 		// A limit and a missing consent come with their own sentence; anything else says what still works.
 		const said = err.status === 429 || err.code === 'ai_consent_required';
-		photoErrors = [said ? err.message : i18n.t(busy === 'reading' ? 'progress.read.failed' : 'progress.error')];
+		photoErrors = [said ? err.message : i18n.t(reading ? 'progress.read.failed' : 'progress.error')];
 	}
 
 	function retake() {
@@ -201,7 +205,8 @@
 	{#if step === 1}
 		<NumbersStep bind:values bind:measuredOn bind:profile {today} {units} {known} {ageGate} errors={numberErrors} />
 	{:else}
-		<div class="space-y-6" data-testid="progress-photos">
+		<!-- Fixed while they are being sent, so the estimate and the kept photos are of the same ones. -->
+		<div class="space-y-6" data-testid="progress-photos" inert={!!busy}>
 			<div class="space-y-2">
 				<p id="pose-label" class="text-sm font-medium">{i18n.t('progress.posestate')}</p>
 				<ToggleGroup.Root
@@ -225,11 +230,12 @@
 						pose={p.name}
 						bind:source={() => sources[p.name], (v) => {
 							sources = { ...sources, [p.name]: v };
+							if (v) boxes = { ...boxes, [p.name]: startBoxFor(v.width, v.height) };
 							// Other photos, so what was said about the last ones no longer holds.
 							rejected = null;
 						}}
 						bind:box={() => boxes[p.name], (v) => (boxes = { ...boxes, [p.name]: v })}
-						hideFace={hideFace && p.name !== 'back'}
+						{hideFace}
 						last={last.find((x) => x.pose === p.name)}
 						note={noteFor(p)}
 					/>

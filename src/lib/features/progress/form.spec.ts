@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bodyFatSetup, checkRequest, emptyValues, layout, liveLine, readValues, splitErrors, toField, typed } from './form.js';
+import { bodyFatSetup, boundsIn, checkRequest, emptyValues, fields, layout, liveLine, readValues, splitErrors, toField, typed } from './form.js';
 
 const values = (v: Partial<ReturnType<typeof emptyValues>>) => ({ ...emptyValues(), ...v });
 
@@ -78,5 +78,20 @@ describe('toField', () => {
 	it('shows a stored number in the unit it will be read in', () => {
 		expect(toField('length', 182, 'metric')).toBe('182');
 		expect(toField('length', 182, 'imperial')).toBe('71.7');
+	});
+});
+
+describe('bounds', () => {
+	it('refuses what the API would, and names bounds it would take, in either unit', () => {
+		for (const units of ['metric', 'imperial']) {
+			for (const f of fields) {
+				const { low, high } = boundsIn(f, units);
+				for (const [typedIn, ok] of [[low, true], [high, true], [low - 2, false], [high + 2, false]] as const) {
+					const { numbers, errors } = readValues(values({ [f.name]: String(typedIn) }), 'female', units);
+					expect(errors[f.field], `${f.name} ${typedIn} ${units}`).toBe(ok ? undefined : 'progress.error.range');
+					expect(f.api in numbers).toBe(ok);
+				}
+			}
+		}
 	});
 });
