@@ -35,6 +35,11 @@
 				readings you record or a connected device pushes.
 			</li>
 			<li>
+				<strong>Body photos</strong> — only the photos you choose to keep with a progress check, as private
+				files only you can open. If you have body fat estimated from photos, the estimate is saved and the
+				photos are not, unless you ask for that on the check.
+			</li>
+			<li>
 				<strong>Activity and location</strong> — workouts, training plans, activity sessions, and, if
 				you connect Strava, your activities including the route traces they carry. A route trace is location
 				data about where you actually were.
@@ -95,6 +100,12 @@
 					and files and photos you choose to send.
 				</p>
 				<p>
+					Body photos are sent only when you press the button that reads or compares them. To estimate
+					body fat, they go with your height, weight, pose and the tape equation you chose. You can hide
+					your face first, and then it is hidden in the photo itself before it leaves your device.
+					Anthropic normally deletes what it receives within 30 days.
+				</p>
+				<p>
 					Who receives it: Anthropic, which runs the Claude models. The app shows this before you
 					answer.
 				</p>
@@ -139,6 +150,10 @@
 			Until you delete it. Long conversations are summarised rather than discarded, because the
 			point of the product is that it remembers — so a thread you had months ago may survive as a
 			summary after its individual messages are compacted.
+		</p>
+		<p>
+			Kept body photos can be deleted one check at a time, or all at once from the progress check
+			page, without losing your measurements.
 		</p>
 		<p>
 			Deleting your account removes your data. Backups and logs containing incidental records may

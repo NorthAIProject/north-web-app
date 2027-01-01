@@ -5699,6 +5699,37 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/progress/checks/body-fat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read an approximate body fat range from photos
+         * @description Multipart with the same front, side and back parts as
+         *     createProgressCheck, front or side required, and an optional setup part
+         *     with what is known about the person. Each photo is JPEG, PNG or WebP, at
+         *     most 3.5 MB. The photos are not stored and go only to the provider
+         *     GET /progress/assist names. Tape measurements are not accepted here, so
+         *     the two kinds of evidence stay independent.
+         *
+         *     A result with an estimate is kept without its photos. Save the check
+         *     with its id as photoEstimateId; an estimate nobody saves is deleted
+         *     after a day. A rejected result keeps nothing: show its retake tips.
+         *     Refused without a birth date or under 18. Shares the photo-estimate
+         *     quota.
+         */
+        post: operations["estimateBodyFat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/progress/compare": {
         parameters: {
             query?: never;
@@ -5760,6 +5791,66 @@ export interface paths {
         post?: never;
         /** Delete a check and its photos */
         delete: operations["deleteProgressCheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/progress/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete every kept progress photo, and what models wrote about them
+         * @description Measurements, ranges and dates stay. The comparison, visual cues and
+         *     estimate notes go with the photos. Answers with the checks as they are
+         *     now.
+         */
+        delete: operations["deleteProgressPhotos"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/progress/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Body fat from real scans the person entered, newest first */
+        get: operations["listBodyScans"];
+        put?: never;
+        /**
+         * Add a scan as its own dated point
+         * @description It changes no estimate, and is never sent to the model that reads photos.
+         */
+        post: operations["addBodyScan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/progress/scans/{scanID}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete one scan */
+        delete: operations["deleteBodyScan"];
         options?: never;
         head?: never;
         patch?: never;
@@ -8025,6 +8116,37 @@ export interface components {
             thighCm?: number;
             /** Format: double */
             armCm?: number;
+            /**
+             * Format: double
+             * @description Just below the larynx, tape sloping slightly down to the front. Both tape equations need it.
+             */
+            neckCm?: number;
+            /**
+             * Format: double
+             * @description The waist at its narrowest, between ribs and navel. The female equation needs it; waistCm is always at the navel.
+             */
+            waistNarrowCm?: number;
+            /**
+             * Format: double
+             * @description Kept with the check so a later change does not rewrite it. Omitted, the height on file is used.
+             */
+            heightCm?: number;
+            /** @description Which tape equation applies — male, female or skip. Omitted, there is no tape estimate. */
+            equationProfile?: string;
+            /** @description relaxed or flexed. The two are never put on one trend. */
+            poseState?: string;
+            /**
+             * @description Which of waist, hips and chest a photo filled in and the person did
+             *     not retype. These never count as tape readings. Send an empty list
+             *     when there were none: omitted, an assisted check's three numbers are
+             *     all treated as coming from the photo.
+             */
+            estimatedFields?: string[];
+            /**
+             * Format: uuid
+             * @description The estimate from POST /progress/checks/body-fat to save with this check. It can be used once, within a day, and not on a check dated before yesterday. The check takes the pose the photos were read in.
+             */
+            photoEstimateId?: string;
             /** @description manual (default) or assisted, when the numbers began as a photo estimate the person accepted or edited. */
             source?: string;
             /** @description low, medium or high, from the estimate. */
@@ -8062,6 +8184,22 @@ export interface components {
             thighCm?: number;
             /** Format: double */
             armCm?: number;
+            /** Format: double */
+            neckCm?: number;
+            /**
+             * Format: double
+             * @description The waist at its narrowest point.
+             */
+            waistNarrowCm?: number;
+            /**
+             * Format: double
+             * @description Height on the day. Absent on checks saved before it was kept.
+             */
+            heightCm?: number;
+            /** @description male, female or skip, as an open string. Absent when nobody chose. */
+            equationProfile?: string;
+            /** @description relaxed or flexed, as an open string. Absent when nobody said. */
+            poseState?: string;
             /** @description manual or assisted, as an open string. */
             source: string;
             assistConfidence?: string;
@@ -8071,6 +8209,123 @@ export interface components {
             photos: components["schemas"]["ProgressPhoto"][];
             /** Format: date-time */
             createdAt: string;
+            composition?: components["schemas"]["BodyComposition"];
+            photoEstimate?: components["schemas"]["PhotoEstimate"];
+        };
+        BodyScanInput: {
+            /**
+             * Format: date
+             * @description Defaults to today.
+             */
+            scannedOn?: string;
+            /** @description dexa, bod_pod, hydrostatic, mri or other. */
+            method: string;
+            /**
+             * Format: double
+             * @description 1 to 75.
+             */
+            bodyFatPct: number;
+        };
+        BodyScan: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            scannedOn: string;
+            /** @description dexa, bod_pod, hydrostatic, mri or other, as an open string. */
+            method: string;
+            /** Format: double */
+            bodyFatPct: number;
+        };
+        BodyScans: {
+            scans: components["schemas"]["BodyScan"][];
+        };
+        BodyFatSetup: {
+            /** Format: double */
+            heightCm?: number;
+            /** Format: double */
+            weightKg?: number;
+            /** @description male, female or skip. */
+            equationProfile?: string;
+            /** @description relaxed (the default) or flexed. A flexed reading is always limited. */
+            poseState?: string;
+        };
+        /** @description A body fat range read from photos, which are not stored with it. Show composition.bodyFat as the result; this is what the photos alone said. */
+        PhotoEstimate: {
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            low: number;
+            /** Format: double */
+            high: number;
+            /** @description usable or limited, as an open string. */
+            quality: string;
+            /** @description neutral, harsh_downlight, backlit, dim or unknown, as an open string. */
+            lighting: string;
+            photoCount: number;
+            /** @description Up to four neutral observations, in the person's language. */
+            visualCues: string[];
+            uncertaintyFactors: string[];
+            providerLabel: string;
+            /** @description What read the photos. Mark the trend where it changes. Absent when the provider did not say. */
+            model?: string;
+        };
+        BodyFatResult: {
+            /** @description usable, limited or rejected, as an open string. */
+            status: string;
+            estimate?: components["schemas"]["PhotoEstimate"];
+            /** @description Open strings — too_dark, overexposed, blurry, loose_clothing, torso_obscured, extreme_angle, multiple_subjects, non_adult_or_uncertain, not_body_photo or not_readable. Have a general message for one you do not know, and for none. */
+            rejectionReasons: string[];
+            /** @description Up to three, in the person's language. May be empty. */
+            retakeTips: string[];
+            providerLabel: string;
+            ownProvider: boolean;
+        };
+        /**
+         * @description What a check's numbers work out to, done again on every read. Anything
+         *     absent could not be worked out. Wellness estimates, not a medical scan
+         *     or a diagnosis.
+         */
+        BodyComposition: {
+            /** Format: double */
+            bmi?: number;
+            /** @description underweight, healthy, overweight or obese, as an open string. Absent without a birth date or under 18, because the bands are for adults. Show it in a neutral colour. */
+            bmiBand?: string;
+            /**
+             * Format: double
+             * @description Waist at the navel over height.
+             */
+            waistToHeight?: number;
+            /**
+             * Format: double
+             * @description The tape equation's own answer, for a marker beside the range. Never show it without the range, and round it to a whole point as the range is, so the two agree.
+             */
+            tapePct?: number;
+            bodyFat?: components["schemas"]["BodyFatRange"];
+            leanKg?: components["schemas"]["ValueRange"];
+            ffmi?: components["schemas"]["ValueRange"];
+            targetPct?: components["schemas"]["ValueRange"];
+            /** @description birth_date or under_18, as an open string, when that is why there is no body fat. */
+            unavailable?: string;
+        };
+        /** @description An estimated body fat range in whole percentage points. Always shown as a range with its confidence. */
+        BodyFatRange: {
+            /** Format: double */
+            low: number;
+            /** Format: double */
+            high: number;
+            /** @description tape, photo or hybrid, as an open string. */
+            source: string;
+            /** @description tape_only, low, moderate or moderate_high, as an open string. */
+            confidence: string;
+            /** @description agrees or differs, as an open string, when there is both a tape estimate and a photo reading. differs means they are more than three points apart and the range was widened to hold both. */
+            agreement?: string;
+        };
+        /** @description A low and a high, in the unit its field names. */
+        ValueRange: {
+            /** Format: double */
+            low: number;
+            /** Format: double */
+            high: number;
         };
         ProgressSchedule: {
             /** @description weekly, biweekly or monthly, as an open string. Absent when no reminder is set. */
@@ -8114,6 +8369,10 @@ export interface components {
             providerLabel?: string;
             /** @description The person's own connected key, billed to their account. */
             ownProvider: boolean;
+            /** @description Whether these photos can also be read for a body fat range. */
+            bodyFat?: boolean;
+            /** @description birth_date, under_18 or off, as an open string, when they cannot. */
+            bodyFatUnavailable?: string;
         };
         ProgressEstimate: {
             /** @description Absent when the photos did not show it. */
@@ -11332,7 +11591,7 @@ export interface components {
             workouts?: components["schemas"]["HealthWorkout"][];
         };
         HealthReading: {
-            /** @description e.g. resting_heart_rate, hrv_sdnn, steps, active_calories, sleep_asleep, body_mass */
+            /** @description e.g. resting_heart_rate, hrv_sdnn (Apple Health) or hrv_rmssd (Health Connect), steps, active_calories, sleep_asleep, body_mass */
             metric: string;
             value: number;
             unit: string;
@@ -20366,6 +20625,43 @@ export interface operations {
             503: components["responses"]["Unavailable"];
         };
     };
+    estimateBodyFat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    setup?: components["schemas"]["BodyFatSetup"];
+                    /** Format: binary */
+                    front?: string;
+                    /** Format: binary */
+                    side?: string;
+                    /** Format: binary */
+                    back?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BodyFatResult"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
     compareProgressChecks: {
         parameters: {
             query?: never;
@@ -20431,6 +20727,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProgressChecks"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteProgressPhotos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressChecks"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listBodyScans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BodyScans"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    addBodyScan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BodyScanInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BodyScans"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteBodyScan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scanID: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BodyScans"];
                 };
             };
             401: components["responses"]["Unauthorized"];

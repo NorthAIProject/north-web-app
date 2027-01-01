@@ -1,5 +1,10 @@
 # progresschecks → SvelteKit
 
+> This records the move from Go. Since January 2027 a check is made on
+> `/app/progress/new` and read on `/app/progress/{id}`, with charts and scans on
+> `/app/progress/trends`. The `?/create` action and the "Estimate from photos"
+> button below are gone; photos are read through `POST /progress/checks/body-fat`.
+
 Go: `internal/progresschecks/handler.go`, `web/progress/{progress.templ,view.go}`,
 `web/assets/js/shared/progress-photo.js`.
 
