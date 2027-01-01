@@ -19,7 +19,17 @@
 // in the chat needs ANTHROPIC_FIRST=true, and E2E_STUB_CHAT=1 for its test.
 
 export const transcript = 'Two eggs and a slice of toast';
-export const estimate = { notes: 'Clear photos.', confidence: 'medium', waist_cm: 81.5, hips_cm: 97, chest_cm: 99.5 };
+/**
+ * What the photos are said to show, chosen by the weight sent with them so
+ * that tests running side by side do not share a setting.
+ */
+export const bodyFat = {
+	rejectWeight: 61,
+	differsWeight: 62,
+	failWeight: 63,
+	cue: 'Waist outline visible from the front.',
+	tip: 'Wear fitted clothing.'
+};
 export const comparison = {
 	limits: '',
 	confidence: 'medium',
@@ -87,10 +97,44 @@ function message(text: string): Response {
 	});
 }
 
+/**
+ * A body fat reading: 18 to 21 unless the weight asks for something else. The
+ * weight is looked for in every message, because a second try ends with the
+ * correction and not with the question.
+ */
+function readBodyFat(said: unknown): Response {
+	const weight = Number(/weight_kg\\?":\s*([\d.]+)/.exec(JSON.stringify(said))?.[1]);
+	const reply = {
+		quality_status: 'usable',
+		rejection_reasons: [] as string[],
+		retake_tips: [] as string[],
+		lighting_bias: 'neutral',
+		visual_cues: [bodyFat.cue],
+		uncertainty_factors: ['No back photo.'],
+		bf_low_pct: 18,
+		bf_high_pct: 21,
+		confidence: 'moderate'
+	};
+	if (weight === bodyFat.differsWeight) Object.assign(reply, { bf_low_pct: 27, bf_high_pct: 30 });
+	if (weight === bodyFat.failWeight) Object.assign(reply, { bf_low_pct: 25, bf_high_pct: 20 });
+	if (weight === bodyFat.rejectWeight) {
+		Object.assign(reply, {
+			quality_status: 'rejected',
+			rejection_reasons: ['loose_clothing', 'too_dark'],
+			retake_tips: [bodyFat.tip],
+			visual_cues: [],
+			bf_low_pct: 0,
+			bf_high_pct: 0,
+			confidence: 'low'
+		});
+	}
+	return message(JSON.stringify(reply));
+}
+
 async function messages(request: Request): Promise<Response> {
 	const body = await request.json();
 	const properties = body?.output_config?.format?.schema?.properties ?? {};
-	if ('waist_cm' in properties) return message(JSON.stringify(estimate));
+	if ('bf_low_pct' in properties) return readBodyFat(body.messages);
 	if ('summary' in properties) return message(JSON.stringify(comparison));
 	if ('kind' in properties && 'items' in properties) return message(JSON.stringify({ kind: 'meal', ...plate }));
 	if (body.stream) return chat(lastSaid(body.messages));

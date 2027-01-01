@@ -1,51 +1,84 @@
 /**
- * One pose slot of a progress check: a port of north-client
- * web/assets/js/shared/progress-photo.js (northProgressPhoto).
+ * The photos of a progress check, prepared in the browser before anything is
+ * sent.
  *
- * On change the chosen photo is redrawn onto a canvas at most 1600 px on its
- * long side and the JPEG put back in the same <input type="file">, so the
- * ordinary multipart form submits it: a phone photo fits under the server's
- * 8 MB cap, a canvas export carries no EXIF (no location leaves the device),
- * and HEIC becomes JPEG. If any step is unsupported the original is kept and
- * the server still checks it.
+ * A chosen file is drawn once, upright, onto a canvas that stays in memory.
+ * Every copy is painted from that canvas with the face already hidden, so the
+ * preview, the copy that is read and the copy that is kept show the same
+ * thing. A canvas export carries no EXIF, so no location leaves the device.
+ *
+ * A file the browser cannot draw is refused. Sending the original instead
+ * would send its location and an unhidden face.
  */
 
-const MAX_SIDE = 1600;
+export type HiddenArea = { x: number; y: number; w: number; h: number };
+
+/** A kept photo's long side: a phone photo lands well under the API's 8 MB. */
+export const KEEP_SIDE = 1600;
+/** The long side of the copy that is read for an estimate. */
+export const READ_SIDE = 1024;
+
 const QUALITY = 0.85;
 
-export async function shrinkPhoto(file: File): Promise<File> {
+/** How many blocks a hidden face is reduced to across its width: too few to tell who it is. */
+const BLOCKS = 6;
+
+/** Draws a chosen file upright, at most KEEP_SIDE long. Throws when the browser cannot read it. */
+export async function loadPhoto(file: File): Promise<HTMLCanvasElement> {
 	const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-	const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+	try {
+		const scale = Math.min(1, KEEP_SIDE / Math.max(bitmap.width, bitmap.height));
+		const canvas = document.createElement('canvas');
+		canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+		canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+		context(canvas).drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+		return canvas;
+	} finally {
+		bitmap.close();
+	}
+}
+
+/** Paints the photo onto target at most side long, with the area reduced to a few flat blocks. */
+export function paintPhoto(target: HTMLCanvasElement, source: HTMLCanvasElement, hide: HiddenArea | null, side: number): void {
+	const scale = Math.min(1, side / Math.max(source.width, source.height));
+	target.width = Math.max(1, Math.round(source.width * scale));
+	target.height = Math.max(1, Math.round(source.height * scale));
+	const ctx = context(target);
+	ctx.drawImage(source, 0, 0, target.width, target.height);
+	if (!hide) return;
+
+	const x = Math.floor(hide.x * target.width);
+	const y = Math.floor(hide.y * target.height);
+	const w = Math.ceil(hide.w * target.width);
+	const h = Math.ceil(hide.h * target.height);
+	const blocks = document.createElement('canvas');
+	blocks.width = BLOCKS;
+	blocks.height = Math.max(1, Math.round((BLOCKS * h) / w));
+	const small = context(blocks);
+	small.drawImage(target, x, y, w, h, 0, 0, blocks.width, blocks.height);
+	ctx.imageSmoothingEnabled = false;
+	ctx.drawImage(blocks, 0, 0, blocks.width, blocks.height, x, y, w, h);
+	ctx.imageSmoothingEnabled = true;
+}
+
+/** The photo as a JPEG file, the area hidden in its pixels. */
+export async function photoFile(source: HTMLCanvasElement, hide: HiddenArea | null, side: number, name: string): Promise<File> {
 	const canvas = document.createElement('canvas');
-	canvas.width = Math.round(bitmap.width * scale);
-	canvas.height = Math.round(bitmap.height * scale);
-	const ctx = canvas.getContext('2d');
-	if (!ctx) throw new Error('no 2d context');
-	ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-	bitmap.close();
+	paintPhoto(canvas, source, hide, side);
 	const blob = await new Promise<Blob | null>((resolve) => {
 		canvas.toBlob(resolve, 'image/jpeg', QUALITY);
 	});
-	if (!blob) throw new Error('toBlob failed');
-	const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
-	return new File([blob], name, { type: 'image/jpeg' });
+	if (!blob) throw new Error('the photo could not be encoded');
+	return new File([blob], `${name}.jpg`, { type: 'image/jpeg' });
 }
 
-/**
- * Shrinks the input's chosen file in place and returns an object URL for the
- * preview ("" when nothing is chosen). The caller revokes the previous URL.
- */
-export async function pickProgressPhoto(input: HTMLInputElement): Promise<string> {
-	const file = input.files?.[0];
-	if (!file) return '';
-	try {
-		const small = await shrinkPhoto(file);
-		const list = new DataTransfer();
-		list.items.add(small);
-		input.files = list.files;
-		return URL.createObjectURL(small);
-	} catch {
-		// Unsupported here: keep the original, the server decides.
-		return URL.createObjectURL(file);
-	}
+/** A photo redrawn at most KEEP_SIDE long, for a caller with no face to hide (a plate of food). */
+export async function shrinkPhoto(file: File): Promise<File> {
+	return photoFile(await loadPhoto(file), null, KEEP_SIDE, file.name.replace(/\.[^.]+$/, ''));
+}
+
+function context(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
+	const ctx = canvas.getContext('2d');
+	if (!ctx) throw new Error('no 2d context');
+	return ctx;
 }
