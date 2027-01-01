@@ -22,7 +22,7 @@
 	import { useI18n } from '#lib/i18n/index.js';
 	import { readBodyFat, saveCheck, type BodyFatResult, type PhotoFiles } from './api.js';
 	import type { Profile } from './bodycomp.js';
-	import { startBox, startBoxFor, type Box } from './face-box.js';
+	import { startBox, type Box } from './face-box.js';
 	import { bodyFatSetup, checkRequest, emptyValues, readValues, splitErrors, type Errors } from './form.js';
 	import NumbersStep from './NumbersStep.svelte';
 	import PhotoSlot from './PhotoSlot.svelte';
@@ -224,13 +224,12 @@
 				<p class="text-muted-foreground text-sm">{i18n.t('progress.posestate.help')}</p>
 			</div>
 
-			<div class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
+			<div class="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
 				{#each poses as p (p.name)}
 					<PhotoSlot
 						pose={p.name}
 						bind:source={() => sources[p.name], (v) => {
 							sources = { ...sources, [p.name]: v };
-							if (v) boxes = { ...boxes, [p.name]: startBoxFor(v.width, v.height) };
 							// Other photos, so what was said about the last ones no longer holds.
 							rejected = null;
 						}}

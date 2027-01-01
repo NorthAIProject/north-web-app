@@ -11,7 +11,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { loadPhoto, paintPhoto, READ_SIDE } from '#lib/components/khepri/progress-photo.js';
 	import { useI18n } from '#lib/i18n/index.js';
-	import { moveBox, sizeBox, startBox, type Box } from './face-box.js';
+	import { moveBox, sizeBox, startBoxFor, type Box } from './face-box.js';
 	import type { Photo, Pose } from './view.js';
 
 	let {
@@ -48,8 +48,9 @@
 		busy = true;
 		failed = false;
 		try {
-			source = await loadPhoto(file);
-			box = startBox;
+			const photo = await loadPhoto(file);
+			source = photo;
+			box = startBoxFor(photo.width, photo.height);
 		} catch {
 			failed = true;
 		} finally {

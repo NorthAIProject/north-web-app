@@ -458,6 +458,10 @@ test('the face box moves by mouse, by keyboard and in size', async ({ page, requ
 	await page.getByRole('button', { name: 'Bigger box' }).click();
 	expect((await box.boundingBox())!.width).toBeGreaterThan(dragged.width);
 
+	// On a photo lying on its side the box is as narrow as its height needs.
+	await page.locator('#photo-front').setInputFiles(photo(800, 600));
+	await expect.poll(async () => (await box.boundingBox())!.width / (await page.getByTestId('pose-front').locator('canvas').boundingBox())!.width).toBeLessThan(0.18);
+
 	// A back photo has a box too, for a head turned to a mirror; the switch turns them all off.
 	await page.locator('#photo-back').setInputFiles(photo());
 	await expect(page.getByTestId('pose-back').locator('canvas')).toBeVisible();

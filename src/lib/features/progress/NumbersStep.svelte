@@ -105,6 +105,7 @@
 			<ToggleGroup.Root
 				type="single"
 				variant="outline"
+				class="max-w-full flex-wrap"
 				value={profile}
 				onValueChange={(v: string) => (profile = v as Profile)}
 				aria-labelledby="equation-label"
