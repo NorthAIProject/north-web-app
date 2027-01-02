@@ -439,6 +439,56 @@ test('photo reading off: photos are kept for comparing, faces hidden', async ({ 
 	await expect(page.getByTestId('pose-front').locator('figure img')).toHaveAttribute('src', /\/app\/media\//);
 });
 
+test('a swipe that starts on the face box scrolls, and only a hold moves it', async ({ page, request }) => {
+	const user = await createUser(request);
+	await page.setViewportSize({ width: 390, height: 700 });
+	await open(page, request, user, '/app/progress/new');
+	await toPhotos(page);
+	await page.locator('#photo-front').setInputFiles(photo());
+	const box = page.getByTestId('face-box');
+	await box.scrollIntoViewIfNeeded();
+	const cdp = await page.context().newCDPSession(page);
+	await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+	const style = () => box.evaluate((el) => [el.style.left, el.style.top].join(' '));
+	const scrolled = () => page.evaluate(() => window.scrollY);
+	async function finger(holdMs: number, dy: number) {
+		const at = (await box.boundingBox())!;
+		const x = at.x + at.width / 2;
+		const y = at.y + at.height / 2;
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+		await page.waitForTimeout(holdMs);
+		for (let i = 1; i <= 8; i++) {
+			await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + (dy * i) / 8 }] });
+			await page.waitForTimeout(16);
+		}
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+		await page.waitForTimeout(300);
+	}
+
+	// A phone that is asked to capture never offers the photos it has.
+	await expect(page.locator('#photo-front')).not.toHaveAttribute('capture');
+
+	const place = await style();
+	const top = await scrolled();
+	await finger(0, -90);
+	expect(await style()).toBe(place);
+	expect(await scrolled()).toBeGreaterThan(top + 30);
+
+	await box.scrollIntoViewIfNeeded();
+	const still = await scrolled();
+	// Past the browser's own long press, which would otherwise open a menu.
+	await finger(800, 60);
+	expect(await style()).not.toBe(place);
+	expect(await scrolled()).toBe(still);
+
+	// And without holding anything.
+	const held = (await box.boundingBox())!;
+	await page.getByRole('button', { name: 'Move box right' }).click();
+	expect((await box.boundingBox())!.x).toBeGreaterThan(held.x);
+	await page.getByRole('button', { name: 'Move box up' }).click();
+	expect((await box.boundingBox())!.y).toBeLessThan(held.y);
+});
+
 test('the face box moves by mouse, by keyboard and in size', async ({ page, request }) => {
 	const user = await createUser(request);
 	await open(page, request, user, '/app/progress/new');

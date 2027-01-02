@@ -2,9 +2,14 @@
 	One pose: the last check's photo to match, then the new one. What the new
 	one shows is painted by the same code that makes the copies that are sent,
 	so the hidden face here is the hidden face there. The box is moved by
-	dragging, by the arrow keys, and sized by the two buttons (or + and −).
+	dragging (by a finger or a pen, after a short hold), by the arrow keys or
+	the four arrow buttons, and sized by the two buttons (or + and −).
 -->
 <script lang="ts">
+	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
+	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
+	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 	import CameraIcon from '@lucide/svelte/icons/camera';
 	import MinusIcon from '@lucide/svelte/icons/minus';
 	import PlusIcon from '@lucide/svelte/icons/plus';
@@ -60,18 +65,51 @@
 		}
 	}
 
-	let grabbed: { x: number; y: number } | null = null;
+	// A finger or a pen has to rest on the box before it moves: a swipe that
+	// starts on it scrolls the page, and must not slide the box off the face.
+	const HOLD_MS = 250;
+	const SLOP = 10;
+	let grabbed = $state<{ x: number; y: number } | null>(null);
+	let pressed: { x: number; y: number } | null = null;
+	let hold: ReturnType<typeof setTimeout> | undefined;
 	function grab(event: PointerEvent) {
-		(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-		grabbed = { x: event.clientX, y: event.clientY };
+		if (!event.isPrimary) return;
+		drop();
+		const at = { x: event.clientX, y: event.clientY };
+		if (event.pointerType === 'mouse') {
+			(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+			grabbed = at;
+			return;
+		}
+		pressed = at;
+		hold = setTimeout(() => (grabbed = at), HOLD_MS);
 	}
 	function drag(event: PointerEvent) {
+		if (!event.isPrimary) return;
+		// The button was let go while the box was not there to hear of it.
+		if (event.pointerType === 'mouse' && event.buttons === 0) drop();
+		if (!grabbed && pressed && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > SLOP) drop();
 		if (!grabbed || !preview) return;
 		const shown = preview.getBoundingClientRect();
 		box = moveBox(box, (event.clientX - grabbed.x) / shown.width, (event.clientY - grabbed.y) / shown.height);
 		grabbed = { x: event.clientX, y: event.clientY };
 	}
-	const drop = () => (grabbed = null);
+	function drop() {
+		clearTimeout(hold);
+		pressed = null;
+		grabbed = null;
+	}
+	$effect(() => () => clearTimeout(hold));
+
+	/** While the box is held, the finger moves it and not the page. */
+	function keepPage(event: TouchEvent) {
+		if (grabbed && event.cancelable) event.preventDefault();
+	}
+	/** Svelte's own touch handlers are passive, and a passive one cannot hold the page. */
+	function holdsPage(node: HTMLElement) {
+		node.addEventListener('touchmove', keepPage, { passive: false });
+		return () => node.removeEventListener('touchmove', keepPage);
+	}
 
 	const STEP = 0.02;
 	const keys: Record<string, (b: Box) => Box> = {
@@ -83,6 +121,13 @@
 		'=': (b) => sizeBox(b, 1.15),
 		'-': (b) => sizeBox(b, 1 / 1.15)
 	};
+	// Without these, somebody on a phone could only hold and drag.
+	const nudges = [
+		{ name: 'left', icon: ArrowLeftIcon, x: -0.04, y: 0 },
+		{ name: 'right', icon: ArrowRightIcon, x: 0.04, y: 0 },
+		{ name: 'up', icon: ArrowUpIcon, x: 0, y: -0.04 },
+		{ name: 'down', icon: ArrowDownIcon, x: 0, y: 0.04 }
+	] as const;
 	function key(event: KeyboardEvent) {
 		const act = keys[event.key];
 		if (!act) return;
@@ -104,7 +149,9 @@
 				<!-- A move target, not a button: pressing it does nothing, so it is a labelled group that takes the arrow keys. -->
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 				<div
-					class="border-background outline-foreground focus-visible:ring-ring absolute cursor-move touch-none rounded-sm border-2 outline-2 focus-visible:ring-4"
+					class="border-background outline-foreground focus-visible:ring-ring absolute cursor-move rounded-sm border-2 select-none [-webkit-touch-callout:none] outline-2 focus-visible:ring-4"
+					class:ring-4={grabbed}
+					{@attach holdsPage}
 					style:left="{box.x * 100}%"
 					style:top="{box.y * 100}%"
 					style:width="{box.w * 100}%"
@@ -117,6 +164,8 @@
 					onpointermove={drag}
 					onpointerup={drop}
 					onpointercancel={drop}
+					onlostpointercapture={drop}
+					oncontextmenu={(event) => event.preventDefault()}
 					onkeydown={key}
 					data-testid="face-box"
 				></div>
@@ -126,13 +175,18 @@
 			<Button type="button" variant="outline" size="sm" onclick={() => input?.click()}>{i18n.t('progress.photo.change')}</Button>
 			<Button type="button" variant="ghost" size="sm" onclick={() => (source = null)} data-testid="photo-remove-{pose}">{i18n.t('progress.photo.remove')}</Button>
 			{#if hideFace}
-				<span class="-ml-2 flex">
+				<span class="-ml-2 flex flex-wrap">
 					<Button type="button" variant="ghost" size="icon" aria-label={i18n.t('progress.face.smaller')} onclick={() => (box = sizeBox(box, 1 / 1.15))}>
 						<MinusIcon class="size-4" />
 					</Button>
 					<Button type="button" variant="ghost" size="icon" aria-label={i18n.t('progress.face.bigger')} onclick={() => (box = sizeBox(box, 1.15))}>
 						<PlusIcon class="size-4" />
 					</Button>
+					{#each nudges as nudge (nudge.name)}
+						<Button type="button" variant="ghost" size="icon" aria-label={i18n.t(`progress.face.${nudge.name}`)} onclick={() => (box = moveBox(box, nudge.x, nudge.y))}>
+							<nudge.icon class="size-4" />
+						</Button>
+					{/each}
 				</span>
 			{/if}
 		</div>
@@ -163,6 +217,7 @@
 			</label>
 		</div>
 	{/if}
-	<input bind:this={input} id="photo-{pose}" type="file" accept="image/*" capture="environment" class="sr-only" tabindex={source ? -1 : 0} onchange={pick} />
+	<!-- No capture attribute: with one, a phone opens its camera and never offers the library. -->
+	<input bind:this={input} id="photo-{pose}" type="file" accept="image/*" class="sr-only" tabindex={source ? -1 : 0} onchange={pick} />
 	{#if failed}<p class="text-destructive text-sm" role="alert">{i18n.t('progress.photo.unreadable')}</p>{/if}
 </div>
