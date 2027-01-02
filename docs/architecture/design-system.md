@@ -30,7 +30,7 @@ Light mode is supported as a theme, but dark mode is the design baseline. Use `c
 
 Use one highly legible sans family for interface text, with a tabular-number treatment for metrics. Establish a compact scale rather than styling each widget independently. Use a 4px base spacing rhythm, with larger layout gaps at section boundaries. Metric values should have enough size and weight to scan quickly; labels should remain readable at 200% zoom.
 
-Use a small radius for controls and a slightly larger radius for cards and dialogs. Borders carry most of the hierarchy; shadows are reserved for overlays and should be subtle in dark mode.
+Use a small radius for controls and a slightly larger radius for cards and dialogs. Whitespace and type carry most of the hierarchy, then hairline dividers. A border marks one level only, never a box inside a bordered card. Shadows are reserved for overlays and should be subtle in dark mode.
 
 ## Layout and responsive behavior
 
