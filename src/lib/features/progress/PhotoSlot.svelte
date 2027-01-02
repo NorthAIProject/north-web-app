@@ -2,9 +2,14 @@
 	One pose: the last check's photo to match, then the new one. What the new
 	one shows is painted by the same code that makes the copies that are sent,
 	so the hidden face here is the hidden face there. The box is moved by
-	dragging (on a touch screen, after a short hold), by the arrow keys, and sized by the two buttons (or + and −).
+	dragging (by a finger or a pen, after a short hold), by the arrow keys or
+	the four arrow buttons, and sized by the two buttons (or + and −).
 -->
 <script lang="ts">
+	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
+	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
+	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 	import CameraIcon from '@lucide/svelte/icons/camera';
 	import MinusIcon from '@lucide/svelte/icons/minus';
 	import PlusIcon from '@lucide/svelte/icons/plus';
@@ -60,17 +65,18 @@
 		}
 	}
 
-	// A finger has to rest on the box before it moves: a swipe that starts on
-	// it scrolls the page, and must not slide the box off the face.
+	// A finger or a pen has to rest on the box before it moves: a swipe that
+	// starts on it scrolls the page, and must not slide the box off the face.
 	const HOLD_MS = 250;
 	const SLOP = 10;
 	let grabbed = $state<{ x: number; y: number } | null>(null);
 	let pressed: { x: number; y: number } | null = null;
 	let hold: ReturnType<typeof setTimeout> | undefined;
 	function grab(event: PointerEvent) {
+		if (!event.isPrimary) return;
 		drop();
 		const at = { x: event.clientX, y: event.clientY };
-		if (event.pointerType !== 'touch') {
+		if (event.pointerType === 'mouse') {
 			(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
 			grabbed = at;
 			return;
@@ -79,6 +85,9 @@
 		hold = setTimeout(() => (grabbed = at), HOLD_MS);
 	}
 	function drag(event: PointerEvent) {
+		if (!event.isPrimary) return;
+		// The button was let go while the box was not there to hear of it.
+		if (event.pointerType === 'mouse' && event.buttons === 0) drop();
 		if (!grabbed && pressed && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > SLOP) drop();
 		if (!grabbed || !preview) return;
 		const shown = preview.getBoundingClientRect();
@@ -112,6 +121,13 @@
 		'=': (b) => sizeBox(b, 1.15),
 		'-': (b) => sizeBox(b, 1 / 1.15)
 	};
+	// Without these, somebody on a phone could only hold and drag.
+	const nudges = [
+		{ name: 'left', icon: ArrowLeftIcon, x: -0.04, y: 0 },
+		{ name: 'right', icon: ArrowRightIcon, x: 0.04, y: 0 },
+		{ name: 'up', icon: ArrowUpIcon, x: 0, y: -0.04 },
+		{ name: 'down', icon: ArrowDownIcon, x: 0, y: 0.04 }
+	] as const;
 	function key(event: KeyboardEvent) {
 		const act = keys[event.key];
 		if (!act) return;
@@ -148,6 +164,7 @@
 					onpointermove={drag}
 					onpointerup={drop}
 					onpointercancel={drop}
+					onlostpointercapture={drop}
 					oncontextmenu={(event) => event.preventDefault()}
 					onkeydown={key}
 					data-testid="face-box"
@@ -158,13 +175,18 @@
 			<Button type="button" variant="outline" size="sm" onclick={() => input?.click()}>{i18n.t('progress.photo.change')}</Button>
 			<Button type="button" variant="ghost" size="sm" onclick={() => (source = null)} data-testid="photo-remove-{pose}">{i18n.t('progress.photo.remove')}</Button>
 			{#if hideFace}
-				<span class="-ml-2 flex">
+				<span class="-ml-2 flex flex-wrap">
 					<Button type="button" variant="ghost" size="icon" aria-label={i18n.t('progress.face.smaller')} onclick={() => (box = sizeBox(box, 1 / 1.15))}>
 						<MinusIcon class="size-4" />
 					</Button>
 					<Button type="button" variant="ghost" size="icon" aria-label={i18n.t('progress.face.bigger')} onclick={() => (box = sizeBox(box, 1.15))}>
 						<PlusIcon class="size-4" />
 					</Button>
+					{#each nudges as nudge (nudge.name)}
+						<Button type="button" variant="ghost" size="icon" aria-label={i18n.t(`progress.face.${nudge.name}`)} onclick={() => (box = moveBox(box, nudge.x, nudge.y))}>
+							<nudge.icon class="size-4" />
+						</Button>
+					{/each}
 				</span>
 			{/if}
 		</div>
@@ -195,6 +217,7 @@
 			</label>
 		</div>
 	{/if}
-	<input bind:this={input} id="photo-{pose}" type="file" accept="image/*" capture="environment" class="sr-only" tabindex={source ? -1 : 0} onchange={pick} />
+	<!-- No capture attribute: with one, a phone opens its camera and never offers the library. -->
+	<input bind:this={input} id="photo-{pose}" type="file" accept="image/*" class="sr-only" tabindex={source ? -1 : 0} onchange={pick} />
 	{#if failed}<p class="text-destructive text-sm" role="alert">{i18n.t('progress.photo.unreadable')}</p>{/if}
 </div>

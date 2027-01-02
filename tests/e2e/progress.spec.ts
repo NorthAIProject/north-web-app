@@ -465,6 +465,9 @@ test('a swipe that starts on the face box scrolls, and only a hold moves it', as
 		await page.waitForTimeout(300);
 	}
 
+	// A phone that is asked to capture never offers the photos it has.
+	await expect(page.locator('#photo-front')).not.toHaveAttribute('capture');
+
 	const place = await style();
 	const top = await scrolled();
 	await finger(0, -90);
@@ -473,9 +476,17 @@ test('a swipe that starts on the face box scrolls, and only a hold moves it', as
 
 	await box.scrollIntoViewIfNeeded();
 	const still = await scrolled();
-	await finger(450, 60);
+	// Past the browser's own long press, which would otherwise open a menu.
+	await finger(800, 60);
 	expect(await style()).not.toBe(place);
 	expect(await scrolled()).toBe(still);
+
+	// And without holding anything.
+	const held = (await box.boundingBox())!;
+	await page.getByRole('button', { name: 'Move box right' }).click();
+	expect((await box.boundingBox())!.x).toBeGreaterThan(held.x);
+	await page.getByRole('button', { name: 'Move box up' }).click();
+	expect((await box.boundingBox())!.y).toBeLessThan(held.y);
 });
 
 test('the face box moves by mouse, by keyboard and in size', async ({ page, request }) => {

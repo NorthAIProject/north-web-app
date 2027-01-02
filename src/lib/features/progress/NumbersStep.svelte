@@ -84,9 +84,11 @@
 <div class="space-y-6" data-testid="progress-numbers">
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 		<div class="space-y-2">
+			<!-- Drawn by Safari itself, a date field runs off a phone's page. -->
 			<Label for="measured_on">{i18n.t('progress.date')}</Label>
 			<Input
 				id="measured_on"
+				class="appearance-none [&::-webkit-date-and-time-value]:text-left"
 				type="date"
 				value={measuredOn || today}
 				oninput={(e) => (measuredOn = e.currentTarget.value)}

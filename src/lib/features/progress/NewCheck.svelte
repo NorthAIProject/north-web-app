@@ -87,7 +87,10 @@
 	async function toStep(to: 1 | 2) {
 		step = to;
 		await tick();
-		root?.querySelector<HTMLElement>('h2')?.focus();
+		const heading = root?.querySelector<HTMLElement>('h2');
+		heading?.focus();
+		// Safari on a phone focuses it without bringing it into view.
+		heading?.scrollIntoView({ block: 'center' });
 	}
 
 	async function showErrors(errors: Errors) {

@@ -62,6 +62,7 @@
 			<Label for="scanned_on">{i18n.t('progress.date')}</Label>
 			<Input
 				id="scanned_on"
+				class="appearance-none [&::-webkit-date-and-time-value]:text-left"
 				name="scanned_on"
 				type="date"
 				max={today}
