@@ -3711,7 +3711,7 @@
 	"progress.private": "As tuas fotografias são privadas. Só tu as podes ver.",
 	"progress.read": "Estimar e guardar",
 	"progress.read.consent": "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %s. As medidas com fita não são enviadas. O Rumosol não guarda as fotografias a não ser que o escolhas acima, e a Anthropic normalmente apaga-as no prazo de 30 dias.",
-	"progress.read.consent.own": "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %s, com a tua própria chave. Os termos desse fornecedor dizem durante quanto tempo as guarda. As medidas com fita não são enviadas, e a Rumosol não guarda as fotografias a não ser que o escolhas acima.",
+	"progress.read.consent.own": "Ao estimar, estas fotografias são enviadas com a tua altura, peso, equação e pose para %s, com a tua própria chave. Os termos desse fornecedor dizem durante quanto tempo as guarda. As medidas com fita não são enviadas, e o Rumosol não guarda as fotografias a não ser que o escolhas acima.",
 	"progress.read.consent_needed": "A estimativa de gordura corporal por fotografia está desligada porque desligaste a partilha de dados com IA.",
 	"progress.read.consent_needed.link": "Alterar nas Definições",
 	"progress.read.failed": "Não foi possível ler as fotografias agora. Tenta outra vez ou guarda só os números.",
