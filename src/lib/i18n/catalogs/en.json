@@ -3635,7 +3635,7 @@
 	"progress.error.range": "Enter a number from %s to %s.",
 	"progress.face.bigger": "Bigger box",
 	"progress.face.box": "Box that hides your face",
-	"progress.face.help": "Drag the box over your face, or move it with the arrow keys. It is hidden in the photo itself before anything is sent.",
+	"progress.face.help": "Drag the box over your face (on a phone, hold it first), or move it with the arrow keys. It is hidden in the photo itself before anything is sent.",
 	"progress.face.hide": "Hide my face",
 	"progress.face.smaller": "Smaller box",
 	"progress.fat.agrees": "The photos and the tape agree.",

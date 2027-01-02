@@ -3635,7 +3635,7 @@
 	"progress.error.range": "Escribe un número entre %s y %s.",
 	"progress.face.bigger": "Recuadro más grande",
 	"progress.face.box": "Recuadro que oculta tu cara",
-	"progress.face.help": "Arrastra el recuadro sobre tu cara o muévelo con las flechas. Se oculta en la propia foto antes de enviar nada.",
+	"progress.face.help": "Arrastra el recuadro sobre tu cara (en el móvil, mantenlo pulsado primero) o muévelo con las flechas. Se oculta en la propia foto antes de enviar nada.",
 	"progress.face.hide": "Ocultar mi cara",
 	"progress.face.smaller": "Recuadro más pequeño",
 	"progress.fat.agrees": "Las fotos y la cinta coinciden.",

@@ -2,7 +2,7 @@
 	One pose: the last check's photo to match, then the new one. What the new
 	one shows is painted by the same code that makes the copies that are sent,
 	so the hidden face here is the hidden face there. The box is moved by
-	dragging, by the arrow keys, and sized by the two buttons (or + and −).
+	dragging (on a touch screen, after a short hold), by the arrow keys, and sized by the two buttons (or + and −).
 -->
 <script lang="ts">
 	import CameraIcon from '@lucide/svelte/icons/camera';
@@ -60,18 +60,47 @@
 		}
 	}
 
-	let grabbed: { x: number; y: number } | null = null;
+	// A finger has to rest on the box before it moves: a swipe that starts on
+	// it scrolls the page, and must not slide the box off the face.
+	const HOLD_MS = 250;
+	const SLOP = 10;
+	let grabbed = $state<{ x: number; y: number } | null>(null);
+	let pressed: { x: number; y: number } | null = null;
+	let hold: ReturnType<typeof setTimeout> | undefined;
 	function grab(event: PointerEvent) {
-		(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-		grabbed = { x: event.clientX, y: event.clientY };
+		drop();
+		const at = { x: event.clientX, y: event.clientY };
+		if (event.pointerType !== 'touch') {
+			(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+			grabbed = at;
+			return;
+		}
+		pressed = at;
+		hold = setTimeout(() => (grabbed = at), HOLD_MS);
 	}
 	function drag(event: PointerEvent) {
+		if (!grabbed && pressed && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > SLOP) drop();
 		if (!grabbed || !preview) return;
 		const shown = preview.getBoundingClientRect();
 		box = moveBox(box, (event.clientX - grabbed.x) / shown.width, (event.clientY - grabbed.y) / shown.height);
 		grabbed = { x: event.clientX, y: event.clientY };
 	}
-	const drop = () => (grabbed = null);
+	function drop() {
+		clearTimeout(hold);
+		pressed = null;
+		grabbed = null;
+	}
+	$effect(() => () => clearTimeout(hold));
+
+	/** While the box is held, the finger moves it and not the page. */
+	function keepPage(event: TouchEvent) {
+		if (grabbed && event.cancelable) event.preventDefault();
+	}
+	/** Svelte's own touch handlers are passive, and a passive one cannot hold the page. */
+	function holdsPage(node: HTMLElement) {
+		node.addEventListener('touchmove', keepPage, { passive: false });
+		return () => node.removeEventListener('touchmove', keepPage);
+	}
 
 	const STEP = 0.02;
 	const keys: Record<string, (b: Box) => Box> = {
@@ -104,7 +133,9 @@
 				<!-- A move target, not a button: pressing it does nothing, so it is a labelled group that takes the arrow keys. -->
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 				<div
-					class="border-background outline-foreground focus-visible:ring-ring absolute cursor-move touch-none rounded-sm border-2 outline-2 focus-visible:ring-4"
+					class="border-background outline-foreground focus-visible:ring-ring absolute cursor-move rounded-sm border-2 select-none [-webkit-touch-callout:none] outline-2 focus-visible:ring-4"
+					class:ring-4={grabbed}
+					{@attach holdsPage}
 					style:left="{box.x * 100}%"
 					style:top="{box.y * 100}%"
 					style:width="{box.w * 100}%"
@@ -117,6 +148,7 @@
 					onpointermove={drag}
 					onpointerup={drop}
 					onpointercancel={drop}
+					oncontextmenu={(event) => event.preventDefault()}
 					onkeydown={key}
 					data-testid="face-box"
 				></div>

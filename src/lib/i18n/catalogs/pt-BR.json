@@ -3635,7 +3635,7 @@
 	"progress.error.range": "Digite um número entre %s e %s.",
 	"progress.face.bigger": "Caixa maior",
 	"progress.face.box": "Caixa que esconde seu rosto",
-	"progress.face.help": "Arraste a caixa para cima do seu rosto ou mova com as setas. Ele é escondido na própria foto antes de qualquer envio.",
+	"progress.face.help": "Arraste a caixa para cima do seu rosto (no celular, segure-a primeiro) ou mova com as setas. Ele é escondido na própria foto antes de qualquer envio.",
 	"progress.face.hide": "Esconder meu rosto",
 	"progress.face.smaller": "Caixa menor",
 	"progress.fat.agrees": "As fotos e a fita concordam.",
